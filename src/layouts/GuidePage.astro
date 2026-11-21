@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import AdSlot from '../components/AdSlot.astro';
 
 /**
  * Renders one state-level informational guide. Like DepotPage, everything is props — no state
@@ -25,28 +26,41 @@ if (guide.faq?.length) {
 }
 ---
 <Base title={guide.title} description={guide.description} path={path} jsonLd={jsonLd}>
-  <p><a href={`/${state.slug}`}>&larr; All {state.name} bus info</a></p>
-  <h1 set:html={guide.h1} />
-  <Fragment set:html={guide.bodyHtml} />
+  <div class="wrap" style="padding-top:1rem;padding-bottom:3rem;">
+    <p><a href={`/${state.slug}`} style="font-weight:600;color:var(--primary-blue);">&larr; All {state.name} bus info</a></p>
+    <h1 set:html={guide.h1} style="margin-top:0.5rem;margin-bottom:1.5rem;" />
+    
+    <Fragment set:html={guide.bodyHtml} />
 
-  <div class="ad-slot-wrap">
-    <p class="ad-label">Advertisement</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7164999486301748" data-ad-slot="5213571252" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <!-- Mid-Content High-RPM AdSlot -->
+    <AdSlot slotId="5213571252" label="Advertisement" />
+
+    {guide.faq && guide.faq.length > 0 && (
+      <section style="margin:2.5rem 0;" aria-labelledby="guide-faq-heading">
+        <h2 class="section-title" id="guide-faq-heading" style="font-size:1.45rem;margin-bottom:1rem;">Questions people ask</h2>
+        <div class="faq-group">
+          {guide.faq.map(({ q, a }) => (
+            <details class="faq-item">
+              <summary>{q}</summary>
+              <div class="faq-answer">
+                <p>{a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Pre-Footer AdSlot -->
+    <AdSlot slotId="4042767848" label="Sponsored" />
+
+    {otherGuides.length > 0 && (
+      <section style="margin:2.5rem 0;" aria-labelledby="other-guides-heading">
+        <h2 class="section-title" id="other-guides-heading" style="font-size:1.35rem;margin-bottom:0.75rem;">More {state.name} guides</h2>
+        <ul class="sibling-grid">
+          {otherGuides.map((g) => <li><a class="sibling-link" href={g.href}>{g.label}</a></li>)}
+        </ul>
+      </section>
+    )}
   </div>
-
-  {guide.faq && guide.faq.length > 0 && (
-    <>
-      <h2>Questions people ask</h2>
-      {guide.faq.map(({ q, a }) => (
-        <div class="card"><p style="margin:0 0 .4rem;font-weight:600;">{q}</p><p style="margin:0;">{a}</p></div>
-      ))}
-    </>
-  )}
-
-  {otherGuides.length > 0 && (
-    <>
-      <h2>More {state.name} guides</h2>
-      <ul class="plain">{otherGuides.map((g) => <li><a href={g.href}>{g.label}</a></li>)}</ul>
-    </>
-  )}
 </Base>
