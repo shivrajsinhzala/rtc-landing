@@ -18,8 +18,31 @@ import { DEPOTS as UK_DEPOTS } from '../src/data/uttarakhand/depots.data.mjs';
 import { DEPOTS as PB_DEPOTS } from '../src/data/punjab/depots.data.mjs';
 import { DEPOTS as KA_DEPOTS } from '../src/data/karnataka/depots.data.mjs';
 import { DEPOTS as MP_DEPOTS } from '../src/data/madhya-pradesh/depots.data.mjs';
+import { DEPOTS as TN_DEPOTS } from '../src/data/tamil-nadu/depots.data.mjs';
+import { DEPOTS as AP_DEPOTS } from '../src/data/andhra-pradesh/depots.data.mjs';
+import { DEPOTS as TG_DEPOTS } from '../src/data/telangana/depots.data.mjs';
+import { DEPOTS as KL_DEPOTS } from '../src/data/kerala/depots.data.mjs';
+import { DEPOTS as BR_DEPOTS } from '../src/data/bihar/depots.data.mjs';
+import { DEPOTS as DL_DEPOTS } from '../src/data/delhi/depots.data.mjs';
+import { DEPOTS as GJ_DEPOTS } from '../src/data/gujarat/depots.data.mjs';
+
 import { GUIDES as UP_GUIDES } from '../src/data/uttar-pradesh/guides.data.mjs';
 import { GUIDES as MH_GUIDES } from '../src/data/maharashtra/guides.data.mjs';
+import { GUIDES as RJ_GUIDES } from '../src/data/rajasthan/guides.data.mjs';
+import { GUIDES as HR_GUIDES } from '../src/data/haryana/guides.data.mjs';
+import { GUIDES as HP_GUIDES } from '../src/data/himachal-pradesh/guides.data.mjs';
+import { GUIDES as UK_GUIDES } from '../src/data/uttarakhand/guides.data.mjs';
+import { GUIDES as PB_GUIDES } from '../src/data/punjab/guides.data.mjs';
+import { GUIDES as KA_GUIDES } from '../src/data/karnataka/guides.data.mjs';
+import { GUIDES as MP_GUIDES } from '../src/data/madhya-pradesh/guides.data.mjs';
+import { GUIDES as TN_GUIDES } from '../src/data/tamil-nadu/guides.data.mjs';
+import { GUIDES as AP_GUIDES } from '../src/data/andhra-pradesh/guides.data.mjs';
+import { GUIDES as TG_GUIDES } from '../src/data/telangana/guides.data.mjs';
+import { GUIDES as KL_GUIDES } from '../src/data/kerala/guides.data.mjs';
+import { GUIDES as BR_GUIDES } from '../src/data/bihar/guides.data.mjs';
+import { GUIDES as DL_GUIDES } from '../src/data/delhi/guides.data.mjs';
+import { GUIDES as GJ_GUIDES } from '../src/data/gujarat/guides.data.mjs';
+
 import { ROUTES } from '../src/data/routes.data.mjs';
 
 const DEPOT_SOURCES = {
@@ -32,6 +55,13 @@ const DEPOT_SOURCES = {
   'punjab': PB_DEPOTS,
   'karnataka': KA_DEPOTS,
   'madhya-pradesh': MP_DEPOTS,
+  'tamil-nadu': TN_DEPOTS,
+  'andhra-pradesh': AP_DEPOTS,
+  'telangana': TG_DEPOTS,
+  'kerala': KL_DEPOTS,
+  'bihar': BR_DEPOTS,
+  'delhi': DL_DEPOTS,
+  'gujarat': GJ_DEPOTS,
 };
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -119,11 +149,24 @@ for (const p of corePages) {
   }
 }
 
-// Utility guides: each must build and be linked from its state hub. Only states with a sourced
-// guides file are checked (UP today).
+// Utility guides: each must build and be linked from its state hub.
 const GUIDE_SOURCES = {
   'uttar-pradesh': UP_GUIDES,
   'maharashtra': MH_GUIDES,
+  'rajasthan': RJ_GUIDES,
+  'haryana': HR_GUIDES,
+  'himachal-pradesh': HP_GUIDES,
+  'uttarakhand': UK_GUIDES,
+  'punjab': PB_GUIDES,
+  'karnataka': KA_GUIDES,
+  'madhya-pradesh': MP_GUIDES,
+  'tamil-nadu': TN_GUIDES,
+  'andhra-pradesh': AP_GUIDES,
+  'telangana': TG_GUIDES,
+  'kerala': KL_GUIDES,
+  'bihar': BR_GUIDES,
+  'delhi': DL_GUIDES,
+  'gujarat': GJ_GUIDES,
 };
 for (const [stateId, guides] of Object.entries(GUIDE_SOURCES)) {
   const hubFile = fileFor(`/${stateId}`);

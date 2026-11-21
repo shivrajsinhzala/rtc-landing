@@ -11,10 +11,31 @@ import { DEPOTS as UK_DEPOTS } from '../../data/uttarakhand/depots.data.mjs';
 import { DEPOTS as PB_DEPOTS } from '../../data/punjab/depots.data.mjs';
 import { DEPOTS as KA_DEPOTS } from '../../data/karnataka/depots.data.mjs';
 import { DEPOTS as MP_DEPOTS } from '../../data/madhya-pradesh/depots.data.mjs';
+import { DEPOTS as TN_DEPOTS } from '../../data/tamil-nadu/depots.data.mjs';
+import { DEPOTS as AP_DEPOTS } from '../../data/andhra-pradesh/depots.data.mjs';
+import { DEPOTS as TG_DEPOTS } from '../../data/telangana/depots.data.mjs';
+import { DEPOTS as KL_DEPOTS } from '../../data/kerala/depots.data.mjs';
+import { DEPOTS as BR_DEPOTS } from '../../data/bihar/depots.data.mjs';
+import { DEPOTS as DL_DEPOTS } from '../../data/delhi/depots.data.mjs';
+import { DEPOTS as GJ_DEPOTS } from '../../data/gujarat/depots.data.mjs';
 import { ROUTES } from '../../data/routes.data.mjs';
-// Utility guides exist for states with a sourced guides file.
+// Utility guides exist for all 16 states
 import { GUIDES as UP_GUIDES } from '../../data/uttar-pradesh/guides.data.mjs';
 import { GUIDES as MH_GUIDES } from '../../data/maharashtra/guides.data.mjs';
+import { GUIDES as RJ_GUIDES } from '../../data/rajasthan/guides.data.mjs';
+import { GUIDES as HR_GUIDES } from '../../data/haryana/guides.data.mjs';
+import { GUIDES as HP_GUIDES } from '../../data/himachal-pradesh/guides.data.mjs';
+import { GUIDES as UK_GUIDES } from '../../data/uttarakhand/guides.data.mjs';
+import { GUIDES as PB_GUIDES } from '../../data/punjab/guides.data.mjs';
+import { GUIDES as KA_GUIDES } from '../../data/karnataka/guides.data.mjs';
+import { GUIDES as MP_GUIDES } from '../../data/madhya-pradesh/guides.data.mjs';
+import { GUIDES as TN_GUIDES } from '../../data/tamil-nadu/guides.data.mjs';
+import { GUIDES as AP_GUIDES } from '../../data/andhra-pradesh/guides.data.mjs';
+import { GUIDES as TG_GUIDES } from '../../data/telangana/guides.data.mjs';
+import { GUIDES as KL_GUIDES } from '../../data/kerala/guides.data.mjs';
+import { GUIDES as BR_GUIDES } from '../../data/bihar/guides.data.mjs';
+import { GUIDES as DL_GUIDES } from '../../data/delhi/guides.data.mjs';
+import { GUIDES as GJ_GUIDES } from '../../data/gujarat/guides.data.mjs';
 
 export function getStaticPaths() {
   const sources = {
@@ -27,10 +48,31 @@ export function getStaticPaths() {
     'punjab': PB_DEPOTS,
     'karnataka': KA_DEPOTS,
     'madhya-pradesh': MP_DEPOTS,
+    'tamil-nadu': TN_DEPOTS,
+    'andhra-pradesh': AP_DEPOTS,
+    'telangana': TG_DEPOTS,
+    'kerala': KL_DEPOTS,
+    'bihar': BR_DEPOTS,
+    'delhi': DL_DEPOTS,
+    'gujarat': GJ_DEPOTS,
   };
   const guideSources: Record<string, any[]> = {
     'uttar-pradesh': UP_GUIDES,
     'maharashtra': MH_GUIDES,
+    'rajasthan': RJ_GUIDES,
+    'haryana': HR_GUIDES,
+    'himachal-pradesh': HP_GUIDES,
+    'uttarakhand': UK_GUIDES,
+    'punjab': PB_GUIDES,
+    'karnataka': KA_GUIDES,
+    'madhya-pradesh': MP_GUIDES,
+    'tamil-nadu': TN_GUIDES,
+    'andhra-pradesh': AP_GUIDES,
+    'telangana': TG_GUIDES,
+    'kerala': KL_GUIDES,
+    'bihar': BR_GUIDES,
+    'delhi': DL_GUIDES,
+    'gujarat': GJ_GUIDES,
   };
   return Object.keys(sources).map((stateId) => ({
     params: { state: stateId },
@@ -53,6 +95,13 @@ const stateCodes: Record<string, string> = {
   'punjab': 'PB',
   'karnataka': 'KA',
   'madhya-pradesh': 'MP',
+  'tamil-nadu': 'TN',
+  'andhra-pradesh': 'AP',
+  'telangana': 'TG',
+  'kerala': 'KL',
+  'bihar': 'BR',
+  'delhi': 'DL',
+  'gujarat': 'GJ',
 };
 
 const code = stateCodes[state.id] || 'IN';

@@ -11,9 +11,16 @@ import { DEPOTS as UK_DEPOTS } from '../../data/uttarakhand/depots.data.mjs';
 import { DEPOTS as PB_DEPOTS } from '../../data/punjab/depots.data.mjs';
 import { DEPOTS as KA_DEPOTS } from '../../data/karnataka/depots.data.mjs';
 import { DEPOTS as MP_DEPOTS } from '../../data/madhya-pradesh/depots.data.mjs';
+import { DEPOTS as TN_DEPOTS } from '../../data/tamil-nadu/depots.data.mjs';
+import { DEPOTS as AP_DEPOTS } from '../../data/andhra-pradesh/depots.data.mjs';
+import { DEPOTS as TG_DEPOTS } from '../../data/telangana/depots.data.mjs';
+import { DEPOTS as KL_DEPOTS } from '../../data/kerala/depots.data.mjs';
+import { DEPOTS as BR_DEPOTS } from '../../data/bihar/depots.data.mjs';
+import { DEPOTS as DL_DEPOTS } from '../../data/delhi/depots.data.mjs';
+import { DEPOTS as GJ_DEPOTS } from '../../data/gujarat/depots.data.mjs';
 
 const title = 'State Road Transport Corporations (RTCs) Directory — India';
-const description = 'Complete directory of Indian State Road Transport Corporations (RTCs). Directory references for UPSRTC, MSRTC, RSRTC, KSRTC, MPRTC, Haryana Roadways, HRTC, UTC, PUNBUS.';
+const description = 'Complete directory of Indian State Road Transport Corporations (RTCs). Directory references for UPSRTC, MSRTC, RSRTC, KSRTC, MPRTC, Haryana Roadways, HRTC, UTC, PUNBUS, TNSTC, APSRTC, TGSRTC, Kerala RTC, BSRTC, Delhi ISBT, and GSRTC.';
 
 const depotCounts: Record<string, number> = {
   'uttar-pradesh': UP_DEPOTS.length,
@@ -25,6 +32,13 @@ const depotCounts: Record<string, number> = {
   'punjab': PB_DEPOTS.length,
   'karnataka': KA_DEPOTS.length,
   'madhya-pradesh': MP_DEPOTS.length,
+  'tamil-nadu': TN_DEPOTS.length,
+  'andhra-pradesh': AP_DEPOTS.length,
+  'telangana': TG_DEPOTS.length,
+  'kerala': KL_DEPOTS.length,
+  'bihar': BR_DEPOTS.length,
+  'delhi': DL_DEPOTS.length,
+  'gujarat': GJ_DEPOTS.length,
 };
 
 const stateCodes: Record<string, string> = {
@@ -37,6 +51,13 @@ const stateCodes: Record<string, string> = {
   'punjab': 'PB',
   'karnataka': 'KA',
   'madhya-pradesh': 'MP',
+  'tamil-nadu': 'TN',
+  'andhra-pradesh': 'AP',
+  'telangana': 'TG',
+  'kerala': 'KL',
+  'bihar': 'BR',
+  'delhi': 'DL',
+  'gujarat': 'GJ',
 };
 
 const breadcrumbs = [
