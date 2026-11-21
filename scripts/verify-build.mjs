@@ -16,6 +16,8 @@ import { DEPOTS as HR_DEPOTS } from '../src/data/haryana/depots.data.mjs';
 import { DEPOTS as HP_DEPOTS } from '../src/data/himachal-pradesh/depots.data.mjs';
 import { DEPOTS as UK_DEPOTS } from '../src/data/uttarakhand/depots.data.mjs';
 import { DEPOTS as PB_DEPOTS } from '../src/data/punjab/depots.data.mjs';
+import { DEPOTS as KA_DEPOTS } from '../src/data/karnataka/depots.data.mjs';
+import { DEPOTS as MP_DEPOTS } from '../src/data/madhya-pradesh/depots.data.mjs';
 import { GUIDES as UP_GUIDES } from '../src/data/uttar-pradesh/guides.data.mjs';
 import { GUIDES as MH_GUIDES } from '../src/data/maharashtra/guides.data.mjs';
 import { ROUTES } from '../src/data/routes.data.mjs';
@@ -28,6 +30,8 @@ const DEPOT_SOURCES = {
   'himachal-pradesh': HP_DEPOTS,
   'uttarakhand': UK_DEPOTS,
   'punjab': PB_DEPOTS,
+  'karnataka': KA_DEPOTS,
+  'madhya-pradesh': MP_DEPOTS,
 };
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');

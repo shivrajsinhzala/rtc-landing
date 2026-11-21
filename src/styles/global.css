@@ -959,11 +959,16 @@ header.site-header {
 /* ------------------------------------------------------------------ Tables & Timetable Responsive Styling */
 .table-container {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-surface);
   margin: 1rem 0;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
 }
 
 .depot-table {

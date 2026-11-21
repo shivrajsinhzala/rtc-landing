@@ -61,8 +61,8 @@ const {
 
 const tel = (n: string) => n.replace(/[^0-9]/g, '');
 
-const title = `${originCity} to ${destinationCity} Bus Timetable, Ticket Price & Schedule — ${route.corporation}`;
-const metaDesc = `Timetable reference for ${route.corporation} ${originCity} to ${destinationCity} buses: First departure ${firstBus}, night service ${lastBus}. Distance ${distanceKm} km (${durationHours}). Starting fares from ${fares[0].price}. Station enquiry numbers & booking details.`;
+const title = `${originCity} to ${destinationCity} Bus Timetable & Ticket Price (${route.corporation}) — Fares from ${fares[0].price} (2026)`;
+const metaDesc = `${route.corporation} ${originCity} to ${destinationCity} bus timetable, departure timings & ticket prices (starting ${fares[0].price}). First bus ${firstBus}, last bus ${lastBus}. Distance ${distanceKm} km (${durationHours}). Station enquiry phone & schedule.`;
 
 const breadcrumbs = [
   { label: 'State RTCs', href: '/states' },

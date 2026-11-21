@@ -9,6 +9,8 @@ import { DEPOTS as HR_DEPOTS } from '../../data/haryana/depots.data.mjs';
 import { DEPOTS as HP_DEPOTS } from '../../data/himachal-pradesh/depots.data.mjs';
 import { DEPOTS as UK_DEPOTS } from '../../data/uttarakhand/depots.data.mjs';
 import { DEPOTS as PB_DEPOTS } from '../../data/punjab/depots.data.mjs';
+import { DEPOTS as KA_DEPOTS } from '../../data/karnataka/depots.data.mjs';
+import { DEPOTS as MP_DEPOTS } from '../../data/madhya-pradesh/depots.data.mjs';
 // Utility guides live per state; only states with a sourced guides file appear here. Depot and
 // guide pages share the /<state>/<slug> namespace, so they must share this one route.
 import { GUIDES as UP_GUIDES } from '../../data/uttar-pradesh/guides.data.mjs';
@@ -28,6 +30,8 @@ export function getStaticPaths() {
     'himachal-pradesh': HP_DEPOTS,
     'uttarakhand': UK_DEPOTS,
     'punjab': PB_DEPOTS,
+    'karnataka': KA_DEPOTS,
+    'madhya-pradesh': MP_DEPOTS,
   };
   const guideSources = {
     'uttar-pradesh': UP_GUIDES,

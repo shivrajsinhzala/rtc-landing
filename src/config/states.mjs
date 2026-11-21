@@ -120,6 +120,30 @@ export const STATES = {
     lang: 'en',
     htmlLang: 'en-IN',
   },
+  'karnataka': {
+    id: 'karnataka',
+    slug: 'karnataka',
+    name: 'Karnataka',
+    corporation: 'KSRTC',
+    corporationFull: 'Karnataka State Road Transport Corporation',
+    brand: 'KSRTC Karnataka Sarige Info',
+    officialSite: 'https://ksrtc.in',
+    helpline: { primary: '080-49596666', label: '24x7 KSRTC passenger helpline' },
+    lang: 'en',
+    htmlLang: 'en-IN',
+  },
+  'madhya-pradesh': {
+    id: 'madhya-pradesh',
+    slug: 'madhya-pradesh',
+    name: 'Madhya Pradesh',
+    corporation: 'MPRTC',
+    corporationFull: 'Madhya Pradesh State Transport Intercity Directory',
+    brand: 'MP Roadways & Bus Info',
+    officialSite: 'https://mptransport.org',
+    helpline: { primary: '0755-2460144', label: 'MP State Transport Helpline' },
+    lang: 'en',
+    htmlLang: 'en-IN',
+  },
 };
 
 export const stateList = Object.values(STATES);
