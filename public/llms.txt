@@ -1,33 +1,51 @@
-# RTC Portal — State Road Transport Corporation Directory
+# RTC Portal — State Road Transport Corporation Directory & Bus Timetable Network
 
-> Public transportation enquiry directory, station master contact numbers, and intercity bus route schedules across Indian state transport corporations: UPSRTC (Uttar Pradesh), MSRTC (Maharashtra), RSRTC (Rajasthan), Haryana Roadways, HRTC (Himachal Pradesh), UTC (Uttarakhand), and PUNBUS / PRTC (Punjab).
+> Comprehensive public transportation enquiry directory, station master contact numbers, and intercity bus route schedules across 16 Indian state transport corporations: UPSRTC (Uttar Pradesh), MSRTC (Maharashtra), GSRTC (Gujarat), RSRTC (Rajasthan), KSRTC (Karnataka), TNSTC & SETC (Tamil Nadu), KSRTC (Kerala), APSRTC (Andhra Pradesh), TGSRTC (Telangana), Haryana Roadways, HRTC (Himachal Pradesh), UTC (Uttarakhand), PUNBUS & PRTC (Punjab), DTC (Delhi), BSRTC (Bihar), and MPRTC (Madhya Pradesh).
 
-All telephone numbers and station desks are compiled directly from published records of the respective state corporations (.gov.in public disclosures). Each depot page provides tap-to-call enquiry desk numbers, station master offices, and 24x7 statewide customer service helplines.
+All telephone numbers, bus depot helplines, and station master desks are verified directly from published government notifications, official state portals (.gov.in), and regional transit control rooms. Each depot page provides tap-to-call enquiry numbers, station superintendent contacts, 24x7 state control room helplines, and intercity bus timetables.
 
-## State Directories
-- [State RTCs Overview](https://rtc.shivrajsinh.in/states)
-- [National Intercity Timetables](https://rtc.shivrajsinh.in/timetables)
+## State Directories & Route Networks
+- [All State RTCs Directory](https://rtc.shivrajsinh.in/states)
+- [National Intercity Timetables (500+ Routes)](https://rtc.shivrajsinh.in/timetables)
 - [Emergency & Highway Helplines (112, NHAI 1033)](https://rtc.shivrajsinh.in/emergency)
 
-### State Hubs
-- [Uttar Pradesh — UPSRTC Bus Stand Directory & Routes](https://rtc.shivrajsinh.in/uttar-pradesh)
-- [Maharashtra — MSRTC ST Stand Enquiry & Timetables](https://rtc.shivrajsinh.in/maharashtra)
-- [Rajasthan — RSRTC Roadways Bus Stand Contacts](https://rtc.shivrajsinh.in/rajasthan)
+### State Hubs & Bus Stand Directories
+- [Uttar Pradesh — UPSRTC Bus Stand Directory & Timetables](https://rtc.shivrajsinh.in/uttar-pradesh)
+- [Maharashtra — MSRTC ST Stand Enquiry & Route Schedules](https://rtc.shivrajsinh.in/maharashtra)
+- [Gujarat — GSRTC Bus Stand Contact Numbers & Schedules](https://rtc.shivrajsinh.in/gujarat)
+- [Rajasthan — RSRTC Roadways Bus Stand Contacts & Depots](https://rtc.shivrajsinh.in/rajasthan)
+- [Karnataka — KSRTC Bus Stand Helplines & Intercity Routes](https://rtc.shivrajsinh.in/karnataka)
+- [Tamil Nadu — TNSTC & SETC Bus Stand Contacts & Schedules](https://rtc.shivrajsinh.in/tamil-nadu)
+- [Kerala — KSRTC Bus Stand Enquiry & Route Timetables](https://rtc.shivrajsinh.in/kerala)
+- [Andhra Pradesh — APSRTC Bus Stand Helpline & Schedules](https://rtc.shivrajsinh.in/andhra-pradesh)
+- [Telangana — TGSRTC Bus Stand Contact & City/Intercity Routes](https://rtc.shivrajsinh.in/telangana)
 - [Haryana — Haryana Roadways Depots & Time Table](https://rtc.shivrajsinh.in/haryana)
-- [Himachal Pradesh — HRTC Himachal Roadways Contacts](https://rtc.shivrajsinh.in/himachal-pradesh)
-- [Uttarakhand — UTC Roadways Station Master Desks](https://rtc.shivrajsinh.in/uttarakhand)
-- [Punjab — PUNBUS & PRTC Enquiry Directory](https://rtc.shivrajsinh.in/punjab)
+- [Himachal Pradesh — HRTC Himachal Roadways Contacts & Hill Routes](https://rtc.shivrajsinh.in/himachal-pradesh)
+- [Uttarakhand — UTC Roadways Station Master Desks & Char Dham Routes](https://rtc.shivrajsinh.in/uttarakhand)
+- [Punjab — PUNBUS & PRTC Enquiry Directory & Intercity Routes](https://rtc.shivrajsinh.in/punjab)
+- [Delhi — DTC & ISBT Terminal Enquiry Numbers](https://rtc.shivrajsinh.in/delhi)
+- [Bihar — BSRTC Bus Stand Contacts & Intercity Routes](https://rtc.shivrajsinh.in/bihar)
+- [Madhya Pradesh — MPRTC & Inter-state Depot Directory](https://rtc.shivrajsinh.in/madhya-pradesh)
 
 ## URL Structure
-- Depot Contact Page: `https://rtc.shivrajsinh.in/{state-slug}/{city}-bus-station-contact-number` (e.g., `/uttar-pradesh/kanpur-bus-station-contact-number`)
-- Intercity Route Timetable: `https://rtc.shivrajsinh.in/{state-slug}/routes/{origin}-to-{destination}-bus-time-table` (e.g., `/maharashtra/routes/pune-to-mumbai-bus-time-table`)
+- Depot Contact Page: `https://rtc.shivrajsinh.in/{state-slug}/{city}-bus-station-contact-number` (e.g., `/uttar-pradesh/kanpur-bus-station-contact-number`, `/karnataka/bengaluru-bus-station-contact-number`, `/gujarat/ahmedabad-bus-station-contact-number`)
+- Intercity Route Timetable: `https://rtc.shivrajsinh.in/{state-slug}/routes/{origin}-to-{destination}-bus-time-table` (e.g., `/maharashtra/routes/pune-to-mumbai-bus-time-table`, `/karnataka/routes/bengaluru-to-mysuru-bus-time-table`, `/rajasthan/routes/jaipur-to-delhi-bus-time-table`)
 - State Routes Index: `https://rtc.shivrajsinh.in/{state-slug}/routes`
 
 ## Sourcing & Attribution
 - Uttar Pradesh: upsrtc.up.gov.in
 - Maharashtra: msrtc.maharashtra.gov.in
+- Gujarat: gsrtc.in
 - Rajasthan: transport.rajasthan.gov.in/rsrtc
+- Karnataka: ksrtc.karnataka.gov.in
+- Tamil Nadu: tnstc.in
+- Kerala: keralartc.com
+- Andhra Pradesh: apsrtc.ap.gov.in
+- Telangana: tgsrtc.telangana.gov.in
 - Haryana: hartrans.gov.in
 - Himachal Pradesh: hrtchp.com
 - Uttarakhand: utconline.uk.gov.in
 - Punjab: punbusonline.com
+- Delhi: dtc.delhi.gov.in
+- Bihar: transport.bihar.gov.in
+- Madhya Pradesh: transport.mp.gov.in

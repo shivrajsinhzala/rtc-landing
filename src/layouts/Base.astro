@@ -22,6 +22,7 @@ const {
   breadcrumbs = []
 } = Astro.props;
 const AD_CLIENT = 'ca-pub-7164999486301748';
+const GA_ID = 'G-1SWRN9GXLL';
 const canonical = `${SITE}${path}`;
 
 const baseJsonLd: unknown[] = [
@@ -93,6 +94,10 @@ const baseJsonLd: unknown[] = [
 <meta name="description" content={description} />
 <meta name="keywords" content={keywords} />
 <meta name="google-adsense-account" content={AD_CLIENT} />
+
+<!-- Google Analytics 4 -->
+<script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+<script is:inline define:vars={{ GA_ID }}>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', GA_ID);</script>
 
 <!-- Google Fonts: Space Grotesk (Display), DM Sans (Body), DM Mono (Metadata) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
