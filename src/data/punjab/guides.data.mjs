@@ -101,10 +101,10 @@ export const GUIDES = [
   },
   {
     slug: 'punbus-bus-timetable',
-    navLabel: 'PUNBUS bus timetable & schedules',
-    title: 'PUNBUS Bus Timetable — Daily Departure Schedules & Routes',
-    description: 'Directory reference for PUNBUS bus departure timings, first bus, last bus, night services, and intercity frequencies connecting Punjab.',
-    h1: 'PUNBUS bus timetable, daily schedules & route frequency',
+    navLabel: 'PUNBUS night & express schedule guide',
+    title: 'PUNBUS Night Bus, PRTC Frequency & Official Schedule Guide',
+    description: 'How PUNBUS & PRTC daytime intervals, overnight Volvo/AC schedules, and live bus timings work. Browse full route tables in our Punjab routes directory.',
+    h1: 'PUNBUS express frequency, night buses & schedule guide',
     bodyHtml: `
       <p>Comprehensive schedule reference for Punjab Roadways & PUNBUS (PUNBUS) buses operating from central bus terminals and district transport hubs across Punjab.</p>
 

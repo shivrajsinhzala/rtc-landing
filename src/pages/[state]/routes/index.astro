@@ -16,8 +16,17 @@ export function getStaticPaths() {
 }
 
 const { state, routes } = Astro.props;
-const title = `${state.corporation} Bus Timetables, Fares & Intercity Routes — ${state.name}`;
-const description = `Directory reference for ${state.corporation} (${state.corporationFull}) intercity bus timetables, ticket prices, departure frequency, and first/last bus schedules connecting ${state.name}.`;
+const routeTitleOverrides: Record<string, string> = {
+  punjab: 'Punjab Roadways & PUNBUS Bus Time Table, Fares & Routes',
+  haryana: 'Haryana Roadways Time Table, Bus Routes & Fares (2026)',
+};
+const fallbackTitle = `${state.corporation} Bus Time Table, Fares & Routes (${state.name})`;
+const title = routeTitleOverrides[state.id]
+  ?? (fallbackTitle.length <= 60 ? fallbackTitle : `${state.corporation} Bus Time Table & Routes`);
+const corpDescLabel = state.corporationFull.includes(state.corporation)
+  ? state.corporationFull
+  : `${state.corporationFull} (${state.corporation})`;
+const description = `${corpDescLabel} bus time table, first & last bus timings, departure frequency, and starting ticket prices across ${state.name}.`;
 const path = `/${state.slug}/routes`;
 
 const breadcrumbs = [
@@ -110,7 +119,7 @@ const jsonLd = [
     </section>
 
     <!-- Mid-Content Ad Slot -->
-    <AdSlot slotId="5213571252" label="Advertisement" />
+    <AdSlot slotId="5213571252" label="Advertisement" lazy={true} />
 
     <!-- Statewide Booking & Support Strip -->
     <section class="dial-action-strip" style="margin:2.5rem 0;" aria-label="Official Booking & Helpline">
@@ -138,7 +147,7 @@ const jsonLd = [
     </section>
 
     <!-- Pre-Footer Ad Slot -->
-    <AdSlot slotId="1274326246" label="Sponsored" />
+    <AdSlot slotId="1274326246" label="Sponsored" lazy={true} />
 
   </div>
 

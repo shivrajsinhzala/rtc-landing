@@ -61,8 +61,14 @@ const {
 
 const tel = (n: string) => n.replace(/[^0-9]/g, '');
 
-const title = `${originCity} to ${destinationCity} Bus Timetable & Ticket Price (${route.corporation}) — Fares from ${fares[0].price} (2026)`;
-const metaDesc = `${route.corporation} ${originCity} to ${destinationCity} bus timetable, departure timings & ticket prices (starting ${fares[0].price}). First bus ${firstBus}, last bus ${lastBus}. Distance ${distanceKm} km (${durationHours}). Station enquiry phone & schedule.`;
+const rawTitle = `${originCity} to ${destinationCity} Bus Time Table & Fare (${route.corporation})`;
+const title = rawTitle.length <= 60
+  ? rawTitle
+  : `${originCity} to ${destinationCity} Bus Time Table & Fare`;
+const fullDesc = `${route.corporation} ${originCity} to ${destinationCity} bus timings & fares from ${fares[0].price}. First bus ${firstBus}, last ${lastBus} (${durationHours}, ${frequency}).`;
+const metaDesc = fullDesc.length <= 160
+  ? fullDesc
+  : `${route.corporation} ${originCity} to ${destinationCity} bus timings, fares from ${fares[0].price}. First ${firstBus}, last ${lastBus} (${durationHours}).`;
 
 const breadcrumbs = [
   { label: 'State RTCs', href: '/states' },
@@ -290,7 +296,7 @@ const jsonLd = [
     </section>
 
     <!-- Mid-Content Ad Slot -->
-    <AdSlot slotId="5213571252" label="Advertisement" />
+    <AdSlot slotId="5213571252" label="Advertisement" lazy={true} />
 
     <!-- Corridor Overview & Travel Guide -->
     <section style="margin:2.5rem 0;">
@@ -340,7 +346,7 @@ const jsonLd = [
     </section>
 
     <!-- Pre-Footer Ad Slot -->
-    <AdSlot slotId="1274326246" label="Sponsored" />
+    <AdSlot slotId="1274326246" label="Sponsored" lazy={true} />
 
     <!-- Sibling Route Mesh (Zero Orphan Links) -->
     {siblingRoutes.length > 0 && (

@@ -81,8 +81,17 @@ export function getStaticPaths() {
 }
 
 const { state, depots, guides } = Astro.props;
-const title = `${state.corporation} Bus Station Contact Numbers & Timetables — ${state.name}`;
-const description = `Directory of ${state.corporation} (${state.corporationFull}) bus stand enquiry phone numbers across ${state.name}. Reference phone numbers for all ${depots.length} regional transport divisions, bus timetables & 24x7 helpline.`;
+const hubTitleOverrides: Record<string, string> = {
+  punjab: 'Punjab Roadways & PUNBUS Bus Stand Numbers & Timetables',
+  haryana: 'Haryana Roadways Bus Stand Contact Numbers & Timetables',
+};
+const rawHubTitle = `${state.corporation} Bus Stand Contact Numbers & Timetables — ${state.name}`;
+const title = hubTitleOverrides[state.id]
+  ?? (rawHubTitle.length <= 60 ? rawHubTitle : `${state.corporation} Bus Stand Numbers & Timetables`);
+const corpDescLabel = state.corporationFull.includes(state.corporation)
+  ? state.corporationFull
+  : `${state.corporationFull} (${state.corporation})`;
+const description = `${corpDescLabel} bus stand enquiry phone numbers across ${state.name}: all ${depots.length} divisions, bus timings & 24x7 helpline.`;
 const path = `/${state.slug}`;
 
 const stateCodes: Record<string, string> = {
@@ -346,7 +355,7 @@ const jsonLd = [
     )}
 
     <!-- Mid-Content Ad Slot -->
-    <AdSlot slotId="5213571252" label="Advertisement" />
+    <AdSlot slotId="5213571252" label="Advertisement" lazy={true} />
 
     <!-- Trust & Verification Notice -->
     <section class="trust-statement-box" aria-label="Verification Notice">
@@ -357,7 +366,7 @@ const jsonLd = [
     </section>
 
     <!-- Pre-Footer Ad Slot -->
-    <AdSlot slotId="6237686340" label="Sponsored" />
+    <AdSlot slotId="6237686340" label="Sponsored" lazy={true} />
 
   </div>
 

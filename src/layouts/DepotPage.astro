@@ -22,8 +22,12 @@ const alias = depot.alsoKnownAs ? ` (${depot.region} division HQ, also known as 
 const primaryStand = stands[0];
 const primaryNumber = primaryStand.numbers[0];
 
-const title = `${cityName} Bus Stand ☎ Enquiry Number: ${primaryNumber} — ${state.corporation} Timetables & Helplines (2026)`;
-const description = `${cityName} bus stand enquiry contact number: ${primaryNumber}. Official ${state.corporation} station master phone lines, platform counters, 24x7 customer care (${state.helpline.primary}), and intercity bus schedules from ${cityName}.`;
+const rawTitle = `${cityName} Bus Stand Enquiry Number & Timings (${state.corporation})`;
+const title = rawTitle.length <= 60 ? rawTitle : `${cityName} Bus Stand Enquiry Number & Timings`;
+const rawDesc = `Find ${cityName} bus stand enquiry phone numbers (${stands.length} counter${multi ? 's' : ''}), station master contacts, ${state.corporation} 24x7 helpline (${state.helpline.primary}) & bus timings.`;
+const description = rawDesc.length <= 160
+  ? rawDesc
+  : `Find ${cityName} bus stand enquiry phone numbers (${stands.length} counter${multi ? 's' : ''}), ${state.corporation} 24x7 helpline & bus timings.`;
 
 // Connected express routes originating or ending at this depot
 const connectedRoutes = ROUTES.filter(
@@ -225,7 +229,7 @@ const jsonLd = [
     </section>
 
     <!-- Mid-Content Ad Slot -->
-    <AdSlot slotId="5213571252" label="Advertisement" />
+    <AdSlot slotId="5213571252" label="Advertisement" lazy={true} />
 
     <!-- Connected Intercity Bus Routes & Timetables -->
     {connectedRoutes.length > 0 && (
@@ -287,7 +291,7 @@ const jsonLd = [
     </section>
 
     <!-- Pre-Footer Ad Slot -->
-    <AdSlot slotId="4042767848" label="Sponsored" />
+    <AdSlot slotId="4042767848" label="Sponsored" lazy={true} />
 
     <!-- Sibling Regional Depots Mesh (Zero Orphan Links) -->
     {siblingLinks.length > 0 && (
