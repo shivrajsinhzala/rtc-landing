@@ -5,7 +5,7 @@ import { ROUTES } from '../../data/routes.data.mjs';
 import { stateList } from '../../config/states.mjs';
 
 const title = 'Intercity Bus Timetables & Fares Directory — All RTCs';
-const description = 'Comprehensive timetable reference for 70 major intercity and interstate highway bus corridors across 8 Indian State Road Transport Corporations.';
+const description = `Comprehensive timetable reference for ${ROUTES.length} major intercity and interstate highway bus corridors across ${stateList.length} Indian State Road Transport Corporations.`;
 
 const breadcrumbs = [
   { label: 'Timetables', href: '/timetables' },
@@ -19,6 +19,15 @@ const stateCodes: Record<string, string> = {
   'himachal-pradesh': 'HP',
   'uttarakhand': 'UK',
   'punjab': 'PB',
+  'karnataka': 'KA',
+  'madhya-pradesh': 'MP',
+  'tamil-nadu': 'TN',
+  'andhra-pradesh': 'AP',
+  'telangana': 'TG',
+  'kerala': 'KL',
+  'bihar': 'BR',
+  'delhi': 'DL',
+  'gujarat': 'GJ',
 };
 ---
 
@@ -32,7 +41,7 @@ const stateCodes: Record<string, string> = {
       </div>
       <h1 class="section-title" style="font-size:2.25rem;margin-bottom:0.5rem;">Intercity Bus Timetables &amp; Fares</h1>
       <p class="section-subtitle" style="max-width:700px;font-size:1rem;line-height:1.6;">
-        Point-to-point departure frequencies, operating distance, travel duration, starting fares, and station enquiry numbers for 70 key highway corridors across India.
+        Point-to-point departure frequencies, operating distance, travel duration, starting fares, and station enquiry numbers for {ROUTES.length} key highway corridors across {stateList.length} states in India.
       </p>
     </header>
 

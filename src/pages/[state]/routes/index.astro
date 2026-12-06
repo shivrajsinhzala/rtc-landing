@@ -17,17 +17,50 @@ export function getStaticPaths() {
 
 const { state, routes } = Astro.props;
 const routeTitleOverrides: Record<string, string> = {
-  punjab: 'Punjab Roadways & PUNBUS Bus Time Table, Fares & Routes',
-  haryana: 'Haryana Roadways Time Table, Bus Routes & Fares (2026)',
+  'punjab': 'Punjab Roadways & PUNBUS Time Table & Route Fares',
+  'haryana': 'Haryana Roadways Time Table & Fare List (2026 Routes)',
+  'uttar-pradesh': 'UP Roadways (UPSRTC) Bus Time Table & Route Fares',
+  'rajasthan': 'RSRTC Rajasthan Roadways Bus Time Table & Fares',
+  'maharashtra': 'MSRTC Maharashtra ST Bus Time Table & Route Fares',
+  'himachal-pradesh': 'HRTC Himachal Bus Time Table, Volvo & Route Fares',
+  'uttarakhand': 'UTC Uttarakhand Roadways Bus Time Table & Fares',
+  'karnataka': 'KSRTC Karnataka Bus Time Table, Airavat & Fares',
+  'madhya-pradesh': 'MP Roadways Bus Time Table & Express Route Fares',
+  'tamil-nadu': 'TNSTC & SETC Tamil Nadu Bus Time Table & Fares',
+  'andhra-pradesh': 'APSRTC Andhra Bus Time Table & Express Route Fares',
+  'telangana': 'TGSRTC Telangana Bus Time Table & Route Fares',
+  'kerala': 'Kerala RTC (KSRTC) Bus Time Table & Swift Fares',
+  'bihar': 'BSRTC Bihar State Bus Time Table & Route Fares',
+  'gujarat': 'GSRTC Gujarat ST Bus Time Table & Route Fares',
+  'delhi': 'Delhi ISBT Intercity Bus Time Table & Route Fares',
 };
 const fallbackTitle = `${state.corporation} Bus Time Table, Fares & Routes (${state.name})`;
 const title = routeTitleOverrides[state.id]
   ?? (fallbackTitle.length <= 60 ? fallbackTitle : `${state.corporation} Bus Time Table & Routes`);
+const topCorridors = routes.slice(0, 3).map((r) => `${r.originCity}–${r.destinationCity}`).join(', ');
 const corpDescLabel = state.corporationFull.includes(state.corporation)
   ? state.corporationFull
   : `${state.corporationFull} (${state.corporation})`;
-const description = `${corpDescLabel} bus time table, first & last bus timings, departure frequency, and starting ticket prices across ${state.name}.`;
+const richDesc = `${state.corporation} bus time table & fares for ${routes.length} routes (${topCorridors}). First/last bus timings, fares & helpline ${state.helpline.primary}.`;
+const description = richDesc.length <= 160
+  ? richDesc
+  : `${corpDescLabel} bus time table, first & last bus timings, departure frequency, and starting ticket prices across ${state.name}.`;
 const path = `/${state.slug}/routes`;
+
+const faqs = [
+  {
+    q: `How many ${state.corporation} bus routes and timetables are listed for ${state.name}?`,
+    a: `This directory covers ${routes.length} major intercity and interstate ${state.corporation} corridors in ${state.name}, showing first and last bus departures, frequency, highway distance, and indicative fares.`,
+  },
+  {
+    q: `What are the first and last ${state.corporation} bus timings on major corridors?`,
+    a: `Most high-demand ${state.corporation} trunk routes begin departures between 04:00 AM and 06:00 AM, with express and AC night services running until 10:30 PM – 11:55 PM.`,
+  },
+  {
+    q: `How do I verify today's ${state.corporation} bus time table by phone?`,
+    a: `Dial the ${state.corporation} passenger helpline at ${state.helpline.primary} or check the specific originating stand phone number listed on each corridor page.`,
+  },
+];
 
 const breadcrumbs = [
   { label: 'State RTCs', href: '/states' },
@@ -42,6 +75,15 @@ const jsonLd = [
     name: title,
     description,
     url: `https://rtc.shivrajsinh.in${path}`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
   },
   {
     '@context': 'https://schema.org',
@@ -74,6 +116,44 @@ const jsonLd = [
 
     <!-- Above-The-Fold Ad Slot -->
     <AdSlot slotId="2791501592" label="Sponsored Advertisement" />
+
+    <!-- Quick Scannable Timetable Summary Table -->
+    <section aria-labelledby="quick-table-heading" style="margin:2rem 0;">
+      <h2 class="section-title" id="quick-table-heading" style="font-size:1.45rem;margin-bottom:0.35rem;">
+        {state.corporation} Quick Timetable &amp; Fare Summary
+      </h2>
+      <p class="section-subtitle" style="margin-bottom:1rem;">
+        First bus, night departure window, interval, and starting tariff across top {state.name} corridors:
+      </p>
+      <div class="table-container">
+        <table class="depot-table">
+          <thead>
+            <tr>
+              <th scope="col">Bus Corridor</th>
+              <th scope="col">First Bus</th>
+              <th scope="col">Last Bus</th>
+              <th scope="col">Frequency</th>
+              <th scope="col">Starting Fare</th>
+            </tr>
+          </thead>
+          <tbody>
+            {routes.map((r) => (
+              <tr>
+                <td class="depot-name-cell">
+                  <a href={`/${state.slug}/routes/${r.slug}`} style="color:var(--primary-blue);font-weight:700;text-decoration:none;">
+                    {r.originCity} to {r.destinationCity}
+                  </a>
+                </td>
+                <td>{r.firstBus}</td>
+                <td>{r.lastBus}</td>
+                <td>{r.frequency}</td>
+                <td style="font-weight:700;color:var(--ink);">{r.fares[0].price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- Routes Directory Grid -->
     <section aria-labelledby="routes-heading" style="margin:2.5rem 0;">

@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../config/states.mjs';
+import { SITE, stateList } from '../config/states.mjs';
 import '../styles/global.css';
 
 interface Props {
@@ -45,34 +45,12 @@ const baseJsonLd: unknown[] = [
     url: `${SITE}/`,
     logo: `${SITE}/icons/logo.svg`,
     contactPoint: [
-      {
+      ...stateList.map((s) => ({
         '@type': 'ContactPoint',
-        telephone: '1800-180-2877',
-        contactType: 'UPSRTC Passenger Helpline',
-        areaServed: 'IN-UP',
-        availableLanguage: ['Hindi', 'English'],
-      },
-      {
-        '@type': 'ContactPoint',
-        telephone: '1800-22-1250',
-        contactType: 'MSRTC Passenger Helpline',
-        areaServed: 'IN-MH',
-        availableLanguage: ['Marathi', 'Hindi', 'English'],
-      },
-      {
-        '@type': 'ContactPoint',
-        telephone: '1800-2000-103',
-        contactType: 'RSRTC Passenger Helpline',
-        areaServed: 'IN-RJ',
-        availableLanguage: ['Hindi', 'English'],
-      },
-      {
-        '@type': 'ContactPoint',
-        telephone: '1800-180-2057',
-        contactType: 'Haryana Roadways Passenger Helpline',
-        areaServed: 'IN-HR',
-        availableLanguage: ['Hindi', 'English'],
-      },
+        telephone: s.helpline.primary,
+        contactType: `${s.corporation} Passenger Helpline`,
+        areaServed: `IN (${s.name})`,
+      })),
       {
         '@type': 'ContactPoint',
         telephone: '112',

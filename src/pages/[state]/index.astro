@@ -82,16 +82,38 @@ export function getStaticPaths() {
 
 const { state, depots, guides } = Astro.props;
 const hubTitleOverrides: Record<string, string> = {
-  punjab: 'Punjab Roadways & PUNBUS Bus Stand Numbers & Timetables',
-  haryana: 'Haryana Roadways Bus Stand Contact Numbers & Timetables',
+  'uttar-pradesh': 'UP Roadways (UPSRTC) Bus Stand Numbers & Timetables',
+  'maharashtra': 'MSRTC ST Bus Stand Contact Numbers & Timetables (MH)',
+  'rajasthan': 'Rajasthan Roadways (RSRTC) Bus Stand Numbers & Timetables',
+  'haryana': 'Haryana Roadways Bus Stand Contact Numbers & Timetables',
+  'himachal-pradesh': 'HRTC Himachal Bus Stand Contact Numbers & Timetables',
+  'uttarakhand': 'UTC Uttarakhand Bus Stand Contact Numbers & Timetables',
+  'punjab': 'Punjab Roadways & PUNBUS Bus Stand Numbers & Timetables',
+  'karnataka': 'KSRTC Karnataka Bus Stand Contact Numbers & Timetables',
+  'madhya-pradesh': 'MP Roadways Bus Stand Contact Numbers & Timetables',
+  'tamil-nadu': 'TNSTC Tamil Nadu Bus Stand Contact Numbers & Timetables',
+  'andhra-pradesh': 'APSRTC Andhra Bus Stand Contact Numbers & Timetables',
+  'telangana': 'TGSRTC Telangana Bus Stand Numbers & Timetables',
+  'kerala': 'Kerala RTC Bus Stand Contact Numbers & Timetables',
+  'bihar': 'BSRTC Bihar Bus Stand Contact Numbers & Timetables',
+  'gujarat': 'GSRTC Gujarat Bus Stand Contact Numbers & Timetables',
+  'delhi': 'Delhi ISBT Bus Stand Contact Numbers & Timetables',
 };
-const rawHubTitle = `${state.corporation} Bus Stand Contact Numbers & Timetables — ${state.name}`;
+const fallbackHubTitle = `${state.name} ${state.corporation} Bus Stand Numbers & Timetables`;
 const title = hubTitleOverrides[state.id]
-  ?? (rawHubTitle.length <= 60 ? rawHubTitle : `${state.corporation} Bus Stand Numbers & Timetables`);
+  ?? (fallbackHubTitle.length <= 60 ? fallbackHubTitle : `${state.corporation} Bus Stand Numbers & Timetables`);
 const corpDescLabel = state.corporationFull.includes(state.corporation)
   ? state.corporationFull
   : `${state.corporationFull} (${state.corporation})`;
-const description = `${corpDescLabel} bus stand enquiry phone numbers across ${state.name}: all ${depots.length} divisions, bus timings & 24x7 helpline.`;
+const topCities = depots
+  .slice(0, 4)
+  .map((d) => (d.alsoKnownAs ? d.region : d.city[0].toUpperCase() + d.city.slice(1)))
+  .join(', ');
+const stateRoutes = ROUTES.filter((r) => r.stateId === state.id);
+const richHubDesc = `${state.corporation} (${state.name}) bus stand enquiry numbers for ${topCities} & ${depots.length} divisions, ${stateRoutes.length} route timetables & ${state.helpline.primary} helpline.`;
+const description = richHubDesc.length <= 160
+  ? richHubDesc
+  : `${corpDescLabel} bus stand enquiry phone numbers across ${state.name}: all ${depots.length} divisions, ${stateRoutes.length} route timings & ${state.helpline.primary} helpline.`;
 const path = `/${state.slug}`;
 
 const stateCodes: Record<string, string> = {
@@ -120,7 +142,6 @@ const breadcrumbs = [
 ];
 
 const totalStands = depots.reduce((acc, d) => acc + d.stands.length, 0);
-const stateRoutes = ROUTES.filter((r) => r.stateId === state.id);
 
 const jsonLd = [
   {
@@ -211,7 +232,7 @@ const jsonLd = [
               🚌 Dedicated Maharashtra ST Portal: msrtc.shivrajsinh.in
             </div>
             <div style="font-size: 0.95rem; color: #4c0519; line-height: 1.4;">
-              Browse all 30 Shivneri AC &amp; Ordinary intercity bus timetables, 20 transport division contacts &amp; online booking guides on our dedicated MSRTC portal.
+              Browse all 136 Shivneri AC, Shivshahi &amp; Ordinary intercity bus timetables, 36 district division contacts &amp; online booking guides on our dedicated MSRTC portal.
             </div>
           </div>
           <a href="https://msrtc.shivrajsinh.in" class="btn-dial" style="background:#e11d48; color:white; border:none; text-decoration:none; padding:0.6rem 1.2rem; font-weight:700; border-radius:8px;">

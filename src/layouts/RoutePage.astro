@@ -61,14 +61,18 @@ const {
 
 const tel = (n: string) => n.replace(/[^0-9]/g, '');
 
-const rawTitle = `${originCity} to ${destinationCity} Bus Time Table & Fare (${route.corporation})`;
-const title = rawTitle.length <= 60
-  ? rawTitle
-  : `${originCity} to ${destinationCity} Bus Time Table & Fare`;
-const fullDesc = `${route.corporation} ${originCity} to ${destinationCity} bus timings & fares from ${fares[0].price}. First bus ${firstBus}, last ${lastBus} (${durationHours}, ${frequency}).`;
+const startingPrice = fares[0]?.price || '₹150';
+const routeTitleCandidates = [
+  `${originCity} to ${destinationCity} Bus Time Table & Fare (${startingPrice}) — ${route.corporation}`,
+  `${originCity} to ${destinationCity} Bus Time Table & Fare (${startingPrice})`,
+  `${originCity} to ${destinationCity} Bus Time Table (${route.corporation})`,
+  `${originCity} to ${destinationCity} Bus Time Table & Fare`,
+];
+const title = routeTitleCandidates.find((t) => t.length <= 60) || `${originCity} to ${destinationCity} Bus Time Table & Fare`;
+const fullDesc = `${route.corporation} ${originCity} to ${destinationCity} bus timings & fares from ${startingPrice}. First bus ${firstBus}, last ${lastBus} (${durationHours}, ${frequency}).`;
 const metaDesc = fullDesc.length <= 160
   ? fullDesc
-  : `${route.corporation} ${originCity} to ${destinationCity} bus timings, fares from ${fares[0].price}. First ${firstBus}, last ${lastBus} (${durationHours}).`;
+  : `${route.corporation} ${originCity} to ${destinationCity} bus timings, fares from ${startingPrice}. First ${firstBus}, last ${lastBus} (${durationHours}).`;
 
 const breadcrumbs = [
   { label: 'State RTCs', href: '/states' },

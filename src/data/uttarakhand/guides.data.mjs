@@ -9,35 +9,35 @@ export const GUIDES = [
     slug: 'utc-helpline-number',
     navLabel: 'UTC helpline & customer care',
     title: 'UTC Helpline Number — 24x7 Customer Care, Enquiry & Complaints',
-    description: 'UTC official helpline 1800-180-4145 for Uttarakhand bus enquiries, timetable status, online booking refunds, and passenger assistance.',
+    description: 'UTC Uttarakhand passenger helpdesk 8476007605 & Dehradun control room 0135-2623435 for bus enquiries, timetable status, online booking refunds & assistance.',
     h1: 'UTC helpline number & 24x7 passenger customer care',
     bodyHtml: `
       <div class="card">
-        <p style="margin:0 0 .5rem;font-weight:600;">UTC 24x7 Statewide Passenger Customer Care</p>
-        <div class="call-btns"><a href="tel:${'1800-180-4145'.replace(/[^0-9]/g, '')}">Call 1800-180-4145</a></div>
+        <p style="margin:0 0 .5rem;font-weight:600;">UTC Uttarakhand Statewide Passenger Customer Care</p>
+        <div class="call-btns"><a href="tel:${'8476007605'}">Call 8476007605</a></div>
       </div>
-      <p>The primary statewide contact line for Uttarakhand Transport Corporation (UTC) — covering bus timetables, platform inquiries, trip delays, cancellation refunds, and commuter grievances — is <a href="tel:${'1800-180-4145'.replace(/[^0-9]/g, '')}">1800-180-4145</a>.</p>
+      <p>The primary active customer support line published on utconline.uk.gov.in for Uttarakhand Transport Corporation (UTC) — covering bus timetables, online booking refunds, and commuter grievances — is <a href="tel:${'8476007605'}">8476007605</a>, backed by Dehradun control room <a href="tel:${'0135-2623435'.replace(/[^0-9]/g, '')}">0135-2623435</a>.</p>
 
       <h2>Key Contact Desks & Helplines</h2>
       <table>
         <tr><th>Requirement</th><th>Contact Channel / Desk</th></tr>
-        <tr><td>Statewide 24x7 passenger helpline</td><td><a href="tel:${'1800-180-4145'.replace(/[^0-9]/g, '')}">1800-180-4145</a></td></tr>
-        <tr><td>Alternative / Control room line</td><td><a href="tel:${'0135-2623435'.replace(/[^0-9]/g, '')}">0135-2623435</a></td></tr>
-        <tr><td>Official web portal</td><td><a href="https://utc.uk.gov.in" target="_blank" rel="noopener">utc.uk.gov.in</a></td></tr>
-        <tr><td>Online reservation support email</td><td>helpdesk.utc@gmail.com</td></tr>
+        <tr><td>UTC online &amp; passenger helpline</td><td><a href="tel:${'8476007605'}">8476007605</a></td></tr>
+        <tr><td>Dehradun control room line</td><td><a href="tel:${'0135-2623435'.replace(/[^0-9]/g, '')}">0135-2623435</a></td></tr>
+        <tr><td>Official web portal</td><td><a href="https://utconline.uk.gov.in" target="_blank" rel="noopener">utconline.uk.gov.in</a></td></tr>
+        <tr><td>Online reservation support email</td><td>help.utconline@gmail.com</td></tr>
         <tr><td>Specific bus stand enquiry</td><td>See regional bus stand directory below</td></tr>
       </table>
 
       <h2>How to lodge a grievance or request refund</h2>
       <ol>
-        <li><strong>Call Customer Care:</strong> Dial <a href="tel:${'1800-180-4145'.replace(/[^0-9]/g, '')}">1800-180-4145</a> with your Ticket PNR or bus registration details.</li>
-        <li><strong>Online Complaint Portal:</strong> Visit the official web portal at <a href="https://utc.uk.gov.in" target="_blank" rel="noopener">utc.uk.gov.in</a> and register your grievance under passenger assistance.</li>
+        <li><strong>Call Customer Care:</strong> Dial <a href="tel:${'8476007605'}">8476007605</a> with your Ticket PNR or bus registration details.</li>
+        <li><strong>Online Complaint Portal:</strong> Visit the official web portal at <a href="https://utconline.uk.gov.in" target="_blank" rel="noopener">utconline.uk.gov.in</a> and check passenger assistance.</li>
         <li><strong>Station Master Office:</strong> At any central bus station, record your complaint in the official Complaint Register in the Station Master room.</li>
       </ol>
       <p>For station-specific enquiry counters, check the direct telephone numbers in our <a href="/uttarakhand">Uttarakhand bus station directory</a>.</p>`,
     faq: [
-      { q: 'What is the UTC customer care telephone number?', a: 'The primary customer care phone number for UTC in Uttarakhand is 1800-180-4145, assisted by control room line 0135-2623435.' },
-      { q: 'How can I enquire about bus delays or departure platform numbers?', a: 'You can call the 24x7 control line at 1800-180-4145 or check the direct platform inquiry counters listed under each district bus station.' },
+      { q: 'What is the UTC customer care telephone number?', a: 'The primary customer support phone number for UTC in Uttarakhand is 8476007605, assisted by control room line 0135-2623435.' },
+      { q: 'How can I enquire about bus delays or departure platform numbers?', a: 'You can call the helpdesk at 8476007605 / 0135-2623435 or check the direct platform inquiry counters listed under each district bus station.' },
       { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Log in to utconline.uk.gov.in with your PNR, navigate to Manage Bookings, and select Cancel Ticket. Refunds are credited to the original payment mode.' }
     ]
   },
@@ -113,15 +113,15 @@ export const GUIDES = [
       <ul>
         <li><strong>District Station Timetables:</strong> Visit our <a href="/uttarakhand">Uttarakhand bus station directory</a> to view platform counters, station master numbers, and local departures.</li>
         <li><strong>Intercity Route Timetables:</strong> View our dedicated <a href="/uttarakhand/routes">Uttarakhand intercity bus routes directory</a> for departure intervals, distance, travel duration, and fare comparisons.</li>
-        <li><strong>24x7 Customer Enquiry:</strong> Call the central helpline at <a href="tel:${'1800-180-4145'.replace(/[^0-9]/g, '')}">1800-180-4145</a> for live bus running updates.</li>
+        <li><strong>24x7 Customer Enquiry:</strong> Call the UTC helpdesk at <a href="tel:${'8476007605'}">8476007605</a> or Dehradun control room <a href="tel:${'0135-2623435'.replace(/[^0-9]/g, '')}">0135-2623435</a>.</li>
       </ul>
 
       <h2>Frequency & Night Bus Operations</h2>
       <p>Major intercity corridors operate high-frequency departures with buses departing every 15 to 30 minutes during peak daytime hours (06:00 AM to 10:00 PM). Overnight sleeper and luxury express services run regularly between commercial capitals and industrial centers.</p>`,
     faq: [
-      { q: 'Where can I find daily UTC bus departure timings?', a: 'Daily departure timings are published at station inquiry counters and through our verified route guides on /uttarakhand/routes.' },
+      { q: 'Where can I find daily UTC bus departure timings?', a: 'Daily departure timings are published at station inquiry counters and through our corridor listings on /uttarakhand/routes.' },
       { q: 'Do UTC buses operate 24 hours a day?', a: 'Yes, high-density intercity corridors and interstate express routes have regular 24x7 operations including night sleeper services.' },
-      { q: 'What should I do if a scheduled bus is running late?', a: 'Contact the station master desk at your boarding terminal or call the central helpline at 1800-180-4145.' }
+      { q: 'What should I do if a scheduled bus is running late?', a: 'Contact the station master desk at your boarding terminal or call the UTC helpdesk at 8476007605.' }
     ]
   }
 ];
