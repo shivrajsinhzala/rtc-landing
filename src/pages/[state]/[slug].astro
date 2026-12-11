@@ -92,7 +92,7 @@ export function getStaticPaths() {
     guides.forEach((guide) => {
       paths.push({
         params: { state: stateId, slug: guide.slug },
-        props: { kind: 'guide', state: STATES[stateId], guide, allGuides: guides },
+        props: { kind: 'guide', state: STATES[stateId], guide, allGuides: guides, depots: sources[stateId] || [] },
       });
     });
   }
@@ -125,4 +125,4 @@ if (props.kind === 'depot') {
 ---
 {props.kind === 'depot'
   ? <DepotPage state={state} depot={props.depot} cityName={depotView.cityName} path={depotView.path} siblingLinks={depotView.siblingLinks} hubHref={`/${state.slug}`} />
-  : <GuidePage state={state} guide={props.guide} path={guideView.path} otherGuides={guideView.otherGuides} />}
+  : <GuidePage state={state} guide={props.guide} path={guideView.path} otherGuides={guideView.otherGuides} depots={(props.depots || []).map((d) => ({ href: `/${state.slug}/${depotSlug(d.city)}`, name: d.alsoKnownAs ? d.region : cap(d.city), stand: d.stands[0]?.label, phone: d.stands[0]?.numbers[0] }))} />}

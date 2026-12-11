@@ -1,6 +1,8 @@
 ---
 import Base from './Base.astro';
 import AdSlot from '../components/AdSlot.astro';
+import { ROUTES } from '../data/routes.data.mjs';
+import { deriveSchedule, formatClock, formatDuration, formatRange } from '../lib/schedule.mjs';
 
 interface RouteFare {
   type: string;
@@ -61,6 +63,19 @@ const {
 
 const tel = (n: string) => n.replace(/[^0-9]/g, '');
 
+// ── Derived planning facts (computed from the route record; labelled indicative on the page) ──
+const sched = deriveSchedule(route);
+const sameCity = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+const reverseRoute = ROUTES.find((r: RouteInfo) => sameCity(r.originCity, destinationCity) && sameCity(r.destinationCity, originCity));
+const reverseState = reverseRoute ? reverseRoute.stateId : null;
+const onwardFromDest = ROUTES.filter((r: RouteInfo) => sameCity(r.originCity, destinationCity) && !sameCity(r.destinationCity, originCity)).slice(0, 6);
+const intoOrigin = ROUTES.filter((r: RouteInfo) => sameCity(r.destinationCity, originCity) && !sameCity(r.originCity, destinationCity)).slice(0, 6);
+const fareGap = sched && sched.cheapest && sched.dearest && sched.dearest.value > sched.cheapest.value
+  ? { abs: sched.dearest.value - sched.cheapest.value, pct: Math.round(((sched.dearest.value - sched.cheapest.value) / sched.cheapest.value) * 100) }
+  : null;
+const isShortHop = distanceKm <= 120;
+const isLongHaul = distanceKm >= 350;
+
 const startingPrice = fares[0]?.price || '₹150';
 const routeTitleCandidates = [
   `${originCity} to ${destinationCity} Bus Time Table & Fare (${startingPrice}) — ${route.corporation}`,
@@ -99,6 +114,29 @@ const faqs = [
     a: `Major departures operate from ${originStandName}. For platform confirmation and departure timings, commuters can call the station enquiry counter directly at ${originStandPhone} or the 24x7 customer helpline at ${state.helpline.primary}.`,
   },
 ];
+
+if (sched) {
+  faqs.splice(1, 0, {
+    q: `What time does the first bus from ${originCity} reach ${destinationCity}?`,
+    a: `The first ${route.corporation} departure from ${originCity} is at ${firstBus}. With a running time of ${durationHours}, it reaches ${destinationCity} at about ${formatClock(sched.firstArrival.from)}–${formatClock(sched.firstArrival.to)}. The last bus at ${lastBus} arrives around ${formatClock(sched.lastArrival.from)}–${formatClock(sched.lastArrival.to)}${sched.lastArrivesNextDay ? ' the next morning' : ''}.`,
+  });
+  faqs.splice(3, 0, {
+    q: `How many buses run from ${originCity} to ${destinationCity} each day?`,
+    a: `With departures ${frequency.toLowerCase()} between ${firstBus} and ${lastBus}, there are roughly ${sched.approxDaily} or more ${route.corporation} services a day on this corridor. Counts are worked out from the published frequency, so call ${originStandPhone} to confirm a specific departure.`,
+  });
+  faqs.push({
+    q: `Is there a night bus from ${originCity} to ${destinationCity}?`,
+    a: sched.overnight
+      ? `Yes. Services keep running late: the last scheduled departure is ${lastBus}${sched.allDay ? ', and the corridor is served round the clock' : ''}. Night buses are usually the express or AC classes, so check the class with the ${originCity} counter before you go.`
+      : `Departures end at ${lastBus}, so there is no regular overnight service. If you miss the last bus, the next one leaves at ${firstBus}.`,
+  });
+}
+if (reverseRoute) {
+  faqs.push({
+    q: `What are the bus timings for the return trip from ${destinationCity} to ${originCity}?`,
+    a: `On the return leg the first bus leaves ${destinationCity} at ${reverseRoute.firstBus} and the last at ${reverseRoute.lastBus}, ${reverseRoute.frequency.toLowerCase()}. Fares start at ${reverseRoute.fares[0]?.price}.`,
+  });
+}
 
 const regionalTerms = state.corporation === 'MSRTC'
   ? `${originCity} ते ${destinationCity} एसटी बस वेळापत्रक, तिकीट दर, पहिली बस, अंतिम बस`
@@ -227,6 +265,75 @@ const jsonLd = [
     <!-- Above-The-Fold Ad Slot -->
     <AdSlot slotId="2791501592" label="Sponsored Advertisement" />
 
+    <!-- Departures by time of day (derived from first/last bus and frequency) -->
+    {sched && (
+      <section aria-labelledby="timings-heading" style="margin:2.5rem 0;">
+        <h2 class="section-title" id="timings-heading" style="font-size:1.55rem;margin-bottom:0.35rem;">
+          {originCity} to {destinationCity} bus timings by time of day
+        </h2>
+        <p class="section-subtitle" style="margin-bottom:1rem;">
+          {route.corporation} runs about <strong>{sched.approxDaily}+ buses a day</strong> on this corridor, {frequency.toLowerCase()} from {firstBus} to {lastBus}. The table splits the day into blocks so you can see when to reach {originStandName.split('&')[0].trim()} and when you will arrive in {destinationCity}.
+        </p>
+        <div class="table-container">
+          <table class="depot-table" style="font-size:0.9rem;">
+            <thead>
+              <tr>
+                <th scope="col">When</th>
+                <th scope="col">Leaves {originCity}</th>
+                <th scope="col">Buses</th>
+                <th scope="col">Arrives</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sched.bands.map((b) => (
+                <tr>
+                  <td class="depot-name-cell"><strong>{b.label}</strong></td>
+                  <td style="font-variant-numeric:tabular-nums;">{formatRange(b.firstDep, b.lastDep)}</td>
+                  <td style="font-variant-numeric:tabular-nums;">{b.count}</td>
+                  <td style="font-variant-numeric:tabular-nums;">{formatRange(b.arriveFrom, b.arriveTo)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.82rem;color:var(--slate-muted);margin-top:0.6rem;">
+          Indicative: worked out from the published first bus, last bus and frequency, using the longer gap ({sched.step} min) so counts are never overstated. Exact departure slots change with season and depot rosters; confirm on {originStandPhone}.
+        </p>
+      </section>
+    )}
+
+    <!-- Journey planner -->
+    {sched && (
+      <section aria-labelledby="planner-heading" style="margin:2.5rem 0;">
+        <h2 class="section-title" id="planner-heading" style="font-size:1.45rem;margin-bottom:0.75rem;">
+          Plan your {originCity}–{destinationCity} bus journey
+        </h2>
+        <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;color:var(--slate-muted);font-size:0.95rem;line-height:1.7;">
+          <p style="margin-bottom:0.9rem;">
+            <strong>Earliest arrival:</strong> take the {firstBus} bus and you reach {destinationCity} at about {formatClock(sched.firstArrival.from)}–{formatClock(sched.firstArrival.to)}.
+            {' '}<strong>Latest departure:</strong> the {lastBus} service gets in around {formatClock(sched.lastArrival.from)}–{formatClock(sched.lastArrival.to)}{sched.lastArrivesNextDay ? ' the next morning' : ''}.
+          </p>
+          <p style="margin-bottom:0.9rem;">
+            The {distanceKm} km run along {highway} takes {formatDuration(sched.dur.min)}{sched.dur.max !== sched.dur.min ? ` to ${formatDuration(sched.dur.max)}` : ''}{sched.speed ? `, an average of about ${sched.speed} km/h including stops` : ''}.
+            {isShortHop
+              ? ` On a short hop like this, ordinary buses are often as quick as premium ones, so the first bus that pulls in is usually the one to take.`
+              : isLongHaul
+              ? ` On a long haul like this, a reserved seat on an AC or sleeper service is worth booking a day or two ahead, especially for Friday, Sunday and festival travel.`
+              : ` For a ride of this length, booking an AC seat online is worth it in summer and at weekends; ordinary buses can be boarded without a reservation.`}
+          </p>
+          {sched.fares.length > 0 && (
+            <p style="margin-bottom:0;">
+              <strong>Fare per km:</strong>{' '}
+              {sched.fares.map((f, i) => (
+                <span>{i > 0 ? ' · ' : ''}{f.type} {f.price} (₹{f.perKm.toFixed(2)}/km)</span>
+              ))}.
+              {fareGap && ` Upgrading from ${sched.cheapest.type} to ${sched.dearest.type} costs ₹${fareGap.abs} more (${fareGap.pct}% extra).`}
+            </p>
+          )}
+        </div>
+      </section>
+    )}
+
     <!-- Bus Ticket Fare & Class Breakdown Section (Desktop Table + Mobile Cards) -->
     <section aria-labelledby="fare-table-heading" style="margin:2.5rem 0;">
       <h2 class="section-title" id="fare-table-heading" style="font-size:1.55rem;margin-bottom:0.35rem;">
@@ -322,6 +429,55 @@ const jsonLd = [
           </ul>
         </div>
       </div>
+    </section>
+
+    <!-- Return trip and connections -->
+    {(reverseRoute || onwardFromDest.length > 0 || intoOrigin.length > 0) && (
+      <section aria-labelledby="connections-heading" style="margin:2.5rem 0;">
+        <h2 class="section-title" id="connections-heading" style="font-size:1.45rem;margin-bottom:0.75rem;">
+          Return trip and connecting buses
+        </h2>
+        {reverseRoute && (
+          <p style="color:var(--slate-muted);font-size:0.95rem;line-height:1.7;margin-bottom:1rem;">
+            <strong>Coming back?</strong> Buses from {destinationCity} to {originCity} run {reverseRoute.frequency.toLowerCase()}, first at {reverseRoute.firstBus} and last at {reverseRoute.lastBus}, with fares from {reverseRoute.fares[0]?.price}.
+            {' '}<a href={`/${reverseState}/routes/${reverseRoute.slug}`} style="font-weight:600;color:var(--primary-blue);">See the {destinationCity} to {originCity} bus time table</a>.
+          </p>
+        )}
+        {onwardFromDest.length > 0 && (
+          <>
+            <h3 style="font-size:1rem;font-weight:700;color:var(--ink);margin:1rem 0 0.5rem;">Onward buses from {destinationCity}</h3>
+            <ul class="sibling-grid">
+              {onwardFromDest.map((r) => (
+                <li><a class="sibling-link" href={`/${r.stateId}/routes/${r.slug}`}>{r.originCity} to {r.destinationCity} · first {r.firstBus}</a></li>
+              ))}
+            </ul>
+          </>
+        )}
+        {intoOrigin.length > 0 && (
+          <>
+            <h3 style="font-size:1rem;font-weight:700;color:var(--ink);margin:1rem 0 0.5rem;">Buses into {originCity}</h3>
+            <ul class="sibling-grid">
+              {intoOrigin.map((r) => (
+                <li><a class="sibling-link" href={`/${r.stateId}/routes/${r.slug}`}>{r.originCity} to {r.destinationCity} · last {r.lastBus}</a></li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+    )}
+
+    <!-- Boarding checklist -->
+    <section aria-labelledby="boarding-heading" style="margin:2.5rem 0;">
+      <h2 class="section-title" id="boarding-heading" style="font-size:1.45rem;margin-bottom:0.75rem;">
+        Before you board at {originCity}
+      </h2>
+      <ul style="padding-left:1.25rem;color:var(--slate-muted);font-size:0.92rem;line-height:1.7;display:flex;flex-direction:column;gap:0.45rem;">
+        <li><strong>Check the platform by phone.</strong> {originStandName} handles departures for this route. Call {originStandPhone} to ask which platform and which class leaves next.</li>
+        <li><strong>Arrive 15–20 minutes early</strong> for ordinary buses, which fill on a first-come basis, and 30 minutes early for reserved AC or Volvo departures.</li>
+        <li><strong>Book premium seats online.</strong> {state.officialSite ? `AC and Volvo seats can be reserved on the official ${route.corporation} booking site;` : `AC seats can be reserved at the counter;`} ordinary express buses are usually sold on board by the conductor.</li>
+        <li><strong>Carry ID and exact change.</strong> Concession tickets for students, senior citizens and women (where the state offers them) need a valid ID card; conductors often run short of change on early buses.</li>
+        <li><strong>If a bus is cancelled or delayed,</strong> ask at the {destinationCity} end on {destinationStandPhone}, or call the {route.corporation} helpline {state.helpline.primary}.</li>
+      </ul>
     </section>
 
     <!-- Programmatic FAQ Section -->

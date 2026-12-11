@@ -101,10 +101,10 @@ export const GUIDES = [
   },
   {
     slug: 'punbus-bus-timetable',
-    navLabel: 'PUNBUS night & express schedule guide',
-    title: 'PUNBUS Night Bus, PRTC Frequency & Official Schedule Guide',
-    description: 'How PUNBUS & PRTC daytime intervals, overnight Volvo/AC schedules, and live bus timings work. Browse full route tables in our Punjab routes directory.',
-    h1: 'PUNBUS express frequency, night buses & schedule guide',
+    navLabel: 'Punjab Roadways & PUNBUS bus time table',
+    title: 'Punjab Roadways Bus Time Table 2026: PUNBUS & PRTC Timings',
+    description: 'Punjab Roadways, PUNBUS & PRTC bus time table: first and last bus, frequency and fare on every major route from Amritsar, Ludhiana, Jalandhar & Chandigarh.',
+    h1: 'Punjab Roadways, PUNBUS &amp; PRTC bus time table',
     bodyHtml: `
       <p>Comprehensive schedule reference for Punjab Roadways & PUNBUS (PUNBUS) buses operating from central bus terminals and district transport hubs across Punjab.</p>
 

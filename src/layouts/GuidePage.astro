@@ -1,6 +1,8 @@
 ---
 import Base from './Base.astro';
 import AdSlot from '../components/AdSlot.astro';
+import { ROUTES } from '../data/routes.data.mjs';
+import { deriveSchedule } from '../lib/schedule.mjs';
 
 /**
  * Renders one state-level informational guide. Like DepotPage, everything is props — no state
@@ -11,8 +13,27 @@ interface Props {
   guide: { slug: string; title: string; description: string; h1: string; bodyHtml: string; faq?: { q: string; a: string }[] };
   path: string;
   otherGuides: { href: string; label: string }[];
+  depots?: { href: string; name: string; stand?: string; phone?: string }[];
 }
-const { state, guide, path, otherGuides } = Astro.props;
+const { state, guide, path, otherGuides, depots = [] } = Astro.props;
+
+// Timetable guides get the full corridor table for the state, built from the same route records
+// as the route pages, so the hub and the route pages can never disagree.
+const isTimetable = guide.slug.endsWith('-bus-timetable');
+const stateRoutes = isTimetable
+  ? ROUTES.filter((r: any) => r.stateId === (state as any).id || r.stateId === state.slug)
+      .map((r: any) => ({ ...r, sched: deriveSchedule(r) }))
+      .sort((a: any, b: any) => a.originCity.localeCompare(b.originCity) || a.destinationCity.localeCompare(b.destinationCity))
+  : [];
+const byOrigin = new Map<string, any[]>();
+for (const r of stateRoutes) {
+  if (!byOrigin.has(r.originCity)) byOrigin.set(r.originCity, []);
+  byOrigin.get(r.originCity)!.push(r);
+}
+const busiestOrigins = [...byOrigin.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 6);
+const earliest = stateRoutes.filter((r: any) => r.sched).sort((a: any, b: any) => a.sched.first - b.sched.first)[0];
+const totalDaily = stateRoutes.reduce((n: number, r: any) => n + (r.sched ? r.sched.approxDaily : 0), 0);
+const nightRoutes = stateRoutes.filter((r: any) => r.sched?.overnight);
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebPage', name: guide.title, description: guide.description,
@@ -31,6 +52,75 @@ if (guide.faq?.length) {
     <h1 set:html={guide.h1} style="margin-top:0.5rem;margin-bottom:1.5rem;" />
     
     <Fragment set:html={guide.bodyHtml} />
+
+    {isTimetable && stateRoutes.length > 0 && (
+      <section aria-labelledby="corridor-table-heading" style="margin:2rem 0;">
+        <h2 class="section-title" id="corridor-table-heading" style="font-size:1.5rem;margin-bottom:0.35rem;">
+          {state.corporation} time table: first bus, last bus and fare on {stateRoutes.length} routes
+        </h2>
+        <p class="section-subtitle" style="margin-bottom:1rem;">
+          Together these corridors carry roughly {totalDaily.toLocaleString('en-IN')} scheduled departures a day.
+          {earliest && ` The earliest regular departure is ${earliest.firstBus} (${earliest.originCity} to ${earliest.destinationCity}).`}
+          {nightRoutes.length > 0 && ` ${nightRoutes.length} routes keep running after 9 PM or round the clock.`}
+          {' '}Tap a route for departures by time of day, arrival times and counter numbers.
+        </p>
+        <div class="table-container">
+          <table class="depot-table">
+            <thead>
+              <tr>
+                <th scope="col">Route</th>
+                <th scope="col">First bus</th>
+                <th scope="col">Last bus</th>
+                <th scope="col">Frequency</th>
+                <th scope="col">Time</th>
+                <th scope="col">Fare from</th>
+              </tr>
+            </thead>
+            <tbody>
+              {stateRoutes.map((r: any) => (
+                <tr>
+                  <td class="depot-name-cell"><a href={`/${r.stateId}/routes/${r.slug}`} style="font-weight:600;color:var(--primary-blue);">{r.originCity} → {r.destinationCity}</a><br /><span style="font-size:0.78rem;color:var(--slate-muted);">{r.distanceKm} km</span></td>
+                  <td style="font-variant-numeric:tabular-nums;">{r.firstBus}</td>
+                  <td style="font-variant-numeric:tabular-nums;">{r.lastBus}</td>
+                  <td style="font-size:0.85rem;">{r.frequency}</td>
+                  <td style="font-size:0.85rem;">{r.durationHours}</td>
+                  <td style="font-weight:700;color:var(--success);">{r.fares[0]?.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.82rem;color:var(--slate-muted);margin-top:0.6rem;">Timings and fares are from published {state.corporation} schedules and change with season; confirm with the depot counter before travel.</p>
+      </section>
+    )}
+
+    {isTimetable && busiestOrigins.length > 0 && (
+      <section aria-labelledby="by-origin-heading" style="margin:2rem 0;">
+        <h2 class="section-title" id="by-origin-heading" style="font-size:1.35rem;margin-bottom:0.75rem;">Bus timings from the busiest {state.name} bus stands</h2>
+        {busiestOrigins.map(([city, list]) => (
+          <div style="margin-bottom:1.1rem;">
+            <h3 style="font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:0.35rem;">From {city}</h3>
+            <p style="color:var(--slate-muted);font-size:0.92rem;line-height:1.65;margin:0;">
+              {list.map((r: any, i: number) => (
+                <span>{i > 0 ? '; ' : ''}<a href={`/${r.stateId}/routes/${r.slug}`}>to {r.destinationCity}</a> {r.firstBus}–{r.lastBus}, {r.frequency.toLowerCase()}</span>
+              ))}.
+            </p>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {isTimetable && depots.length > 0 && (
+      <section aria-labelledby="depot-list-heading" style="margin:2rem 0;">
+        <h2 class="section-title" id="depot-list-heading" style="font-size:1.35rem;margin-bottom:0.35rem;">Confirm today's timings: {state.corporation} bus stand enquiry numbers</h2>
+        <p class="section-subtitle" style="margin-bottom:0.75rem;">Departure slots shift with depot rosters, so the counter at your starting bus stand is the fastest way to confirm a bus. Helpline: {state.helpline.primary}.</p>
+        <ul class="sibling-grid">
+          {depots.map((d) => (
+            <li><a class="sibling-link" href={d.href}>{d.name}{d.phone ? ` · ${d.phone}` : ''}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <!-- Mid-Content High-RPM AdSlot -->
     <AdSlot slotId="5213571252" label="Advertisement" />
