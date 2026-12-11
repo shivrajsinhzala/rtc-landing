@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { POSTS, formatDate, readMinutes, postHtml } from '../../data/posts.mjs';
+
+/** One blog post (src/data/posts/<slug>.json). */
+export function getStaticPaths() {
+  return POSTS.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const path = `/blog/${post.slug}`;
+const more = POSTS.filter((p) => p.slug !== post.slug).slice(0, 4);
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: post.h1 || post.title, description: post.description, datePublished: post.published, dateModified: post.modified || post.published, author: { '@type': 'Person', name: 'Shivrajsinh Zala', url: 'https://shivrajsinh.in' } },
+  ...(post.faq?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: post.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
+];
+---
+<Base title={post.title} description={post.description} path={path} jsonLd={jsonLd} breadcrumbs={[{ label: 'Blog', href: '/blog' }, { label: post.crumbLabel || 'Post', href: path }]}>
+  <div class="wrap" style="padding-top:1rem;padding-bottom:3rem;max-width:860px;">
+    <p><a href="/blog" style="font-weight:600;color:var(--primary-blue);">&larr; All blog posts</a></p>
+    <h1 style="margin-top:0.5rem;margin-bottom:0.75rem;">{post.h1 || post.title}</h1>
+    <p style="font-size:.9rem;color:var(--muted-blue,#5b6b7f);margin:0 0 1rem">Published {formatDate(post.published)}{post.modified && post.modified !== post.published ? ` · Updated ${formatDate(post.modified)}` : ''} · {readMinutes(post)} min read</p>
+    <p style="font-size:1.08rem;line-height:1.7">{post.lede}</p>
+    <AdSlot />
+    <article class="post-body" style="line-height:1.75">
+      <Fragment set:html={postHtml(post.body)} />
+    </article>
+    {post.faq?.length > 0 && (
+      <section style="margin:2rem 0"><h2>Frequently asked questions</h2>{post.faq.map(({ q, a }) => (<div style="margin:1rem 0"><h3 style="font-size:1.05rem;margin-bottom:.3rem">{q}</h3><p style="margin:0">{a}</p></div>))}</section>
+    )}
+    {post.sources?.length > 0 && (
+      <section style="margin:2rem 0"><h2>Sources</h2><ul>{post.sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a></li>)}</ul></section>
+    )}
+    {(post.related?.length || more.length) > 0 && (
+      <section style="margin:2rem 0"><h2>Related</h2><ul>
+        {(post.related || []).map((r) => <li><a href={r.href}>{r.label}</a></li>)}
+        {more.map((p) => <li><a href={`/blog/${p.slug}`}>{p.h1 || p.title}</a></li>)}
+      </ul></section>
+    )}
+  </div>
+</Base>

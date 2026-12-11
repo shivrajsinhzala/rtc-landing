@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { POSTS, formatDate, readMinutes } from '../../data/posts.mjs';
+/** The blog hub: every published post, newest first. */
+---
+<Base title="RTC Bus Travel Blog: State Transport Guides & Tips" description="Practical guides for travelling on India's state transport buses: UPSRTC, Haryana Roadways, Punjab, HRTC, Uttarakhand and more. Routes, fares, fairs and seasonal travel." path="/blog" breadcrumbs={[{ label: 'Blog', href: '/blog' }]}>
+  <div class="wrap" style="padding-top:1rem;padding-bottom:3rem;max-width:860px;">
+    <h1>RTC bus travel blog</h1>
+    <p>Practical, regularly updated guides for travelling on India's state transport buses.</p>
+    {POSTS.length ? (
+      <ul style="list-style:none;padding:0">
+        {POSTS.map((p) => (
+          <li style="padding:1rem 0;border-bottom:1px solid rgba(127,127,127,.25)">
+            <a href={`/blog/${p.slug}`}><strong>{p.h1 || p.title}</strong></a><br />
+            <span style="font-size:.9rem;opacity:.75">{formatDate(p.published)} · {readMinutes(p)} min read</span><br />
+            {p.description}
+          </li>
+        ))}
+      </ul>
+    ) : <p>New posts are on the way.</p>}
+  </div>
+</Base>
