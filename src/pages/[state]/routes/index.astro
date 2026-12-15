@@ -17,22 +17,22 @@ export function getStaticPaths() {
 
 const { state, routes } = Astro.props;
 const routeTitleOverrides: Record<string, string> = {
-  'punjab': 'Punjab Roadways & PUNBUS Time Table & Route Fares',
+  'punjab': 'Punjab Roadways & PUNBUS Time Table (2026 Routes)',
   'haryana': 'Haryana Roadways Time Table & Fare List (2026 Routes)',
-  'uttar-pradesh': 'UP Roadways (UPSRTC) Bus Time Table & Route Fares',
-  'rajasthan': 'RSRTC Rajasthan Roadways Bus Time Table & Fares',
-  'maharashtra': 'MSRTC Maharashtra ST Bus Time Table & Route Fares',
-  'himachal-pradesh': 'HRTC Himachal Bus Time Table, Volvo & Route Fares',
-  'uttarakhand': 'UTC Uttarakhand Roadways Bus Time Table & Fares',
-  'karnataka': 'KSRTC Karnataka Bus Time Table, Airavat & Fares',
-  'madhya-pradesh': 'MP Roadways Bus Time Table & Express Route Fares',
-  'tamil-nadu': 'TNSTC & SETC Tamil Nadu Bus Time Table & Fares',
-  'andhra-pradesh': 'APSRTC Andhra Bus Time Table & Express Route Fares',
-  'telangana': 'TGSRTC Telangana Bus Time Table & Route Fares',
-  'kerala': 'Kerala RTC (KSRTC) Bus Time Table & Swift Fares',
-  'bihar': 'BSRTC Bihar State Bus Time Table & Route Fares',
-  'gujarat': 'GSRTC Gujarat ST Bus Time Table & Route Fares',
-  'delhi': 'Delhi ISBT Intercity Bus Time Table & Route Fares',
+  'uttar-pradesh': 'UP Roadways (UPSRTC) Bus Time Table & 2026 Fares',
+  'rajasthan': 'RSRTC Rajasthan Roadways Bus Time Table & 2026 Fares',
+  'maharashtra': 'MSRTC Maharashtra ST Bus Time Table & 2026 Fares',
+  'himachal-pradesh': 'HRTC Himachal Bus Time Table, Volvo & 2026 Fares',
+  'uttarakhand': 'UTC Uttarakhand Roadways Bus Time Table & 2026 Fares',
+  'karnataka': 'KSRTC Karnataka Bus Time Table, Airavat & 2026 Fares',
+  'madhya-pradesh': 'MP Roadways Bus Time Table & Express 2026 Fares',
+  'tamil-nadu': 'TNSTC & SETC Tamil Nadu Bus Time Table & 2026 Fares',
+  'andhra-pradesh': 'APSRTC Andhra Bus Time Table & Express 2026 Fares',
+  'telangana': 'TGSRTC Telangana Bus Time Table & 2026 Route Fares',
+  'kerala': 'Kerala RTC (KSRTC) Bus Time Table & Swift 2026 Fares',
+  'bihar': 'BSRTC Bihar State Bus Time Table & 2026 Route Fares',
+  'gujarat': 'GSRTC Gujarat ST Bus Time Table & 2026 Route Fares',
+  'delhi': 'Delhi ISBT Intercity Bus Time Table & 2026 Fares',
 };
 const fallbackTitle = `${state.corporation} Bus Time Table, Fares & Routes (${state.name})`;
 const title = routeTitleOverrides[state.id]

@@ -52,12 +52,12 @@ const connectedRoutes = ROUTES.filter(
 
 const titleCandidates = landmark
   ? [
-      `${cityName} ${landmark} Bus Stand Contact Number (${state.corporation})`,
-      `${cityName} ${landmark} Bus Stand Contact Number`,
+      `${cityName} ${landmark} Bus Stand Enquiry Number (${state.corporation})`,
+      `${cityName} ${landmark} Bus Stand Enquiry & Phone Number`,
       `${cityName} Bus Stand Enquiry Number (${state.corporation})`,
     ]
   : [
-      `${cityName} Bus Stand Contact & Enquiry Number (${state.corporation})`,
+      `${cityName} Bus Stand Enquiry & Contact Number (${state.corporation})`,
       `${cityName} Bus Stand Enquiry Number & Timings (${state.corporation})`,
       `${cityName} Bus Stand Enquiry Number & Timings`,
     ];
@@ -66,9 +66,9 @@ const title = titleCandidates.find((t) => t.length <= 60) || `${cityName} Bus St
 const standSummary = stands.slice(0, 2).map((s) => s.label).join(', ') + (stands.length > 2 ? ` & ${stands.length - 2} more` : '');
 const routeHint = connectedRoutes.length > 0 ? `, ${connectedRoutes.length} route timings` : '';
 const descCandidates = [
-  `${standSummary} (${primaryNumber}) — ${state.corporation} ${cityName} bus stand enquiry phone${routeHint} & 24x7 helpline ${state.helpline.primary}.`,
-  `Call ${primaryStand.label} (${primaryNumber}) for ${cityName} ${state.corporation} bus enquiry${routeHint}, platform desks & helpline ${state.helpline.primary}.`,
-  `Call ${cityName} bus stand (${primaryNumber}) — ${stands.length} counter${multi ? 's' : ''}, ${state.corporation} 24x7 helpline ${state.helpline.primary} & bus timings.`,
+  `Call ${primaryNumber} — ${standSummary} (${state.corporation} ${cityName} bus stand enquiry${routeHint}) & 24x7 helpline ${state.helpline.primary}.`,
+  `Call ${primaryNumber} for ${primaryStand.label} (${cityName}) ${state.corporation} bus enquiry${routeHint} & helpline ${state.helpline.primary}.`,
+  `Call ${primaryNumber} (${cityName} bus stand) — ${stands.length} counter${multi ? 's' : ''}, ${state.corporation} helpline ${state.helpline.primary} & bus timings.`,
 ];
 const description = descCandidates.find((d) => d.length <= 160) || descCandidates[2].slice(0, 157) + '...';
 
