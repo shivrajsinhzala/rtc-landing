@@ -87,7 +87,7 @@ export const DEPOTS = [
     { label: 'Charbagh Bus Station', numbers: ['8726005892'] },
     { label: 'Alambagh Bus Station', numbers: ['8726005891'] },
     { label: 'Kaiserbagh Bus Station', numbers: ['8726005893'] },
-    { label: 'Awadh Bus Station', numbers: ['0522-3510951'] },
+    { label: 'Awadh Bus Station', numbers: ['8726005858'] },
   ] },
   { city: 'ayodhya', region: 'Ayodhya', stands: [
     { label: 'Ayodhya Bus Station', numbers: ['05278-222964', '7704823093'] },
