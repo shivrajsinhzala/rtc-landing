@@ -78,16 +78,16 @@ const isLongHaul = distanceKm >= 350;
 
 const startingPrice = fares[0]?.price || '₹150';
 const routeTitleCandidates = [
-  `${originCity} to ${destinationCity} Bus Time Table & Fare (${startingPrice}) — ${route.corporation}`,
-  `${originCity} to ${destinationCity} Bus Time Table & Fare (${startingPrice})`,
+  `${originCity} to ${destinationCity} Bus Time Table & Fare (2026 ${route.corporation})`,
+  `${originCity} to ${destinationCity} Bus Time Table & 2026 Ticket Fare`,
   `${originCity} to ${destinationCity} Bus Time Table (${route.corporation})`,
   `${originCity} to ${destinationCity} Bus Time Table & Fare`,
 ];
 const title = routeTitleCandidates.find((t) => t.length <= 60) || `${originCity} to ${destinationCity} Bus Time Table & Fare`;
-const fullDesc = `${route.corporation} ${originCity} to ${destinationCity} bus timings & fares from ${startingPrice}. First bus ${firstBus}, last ${lastBus} (${durationHours}, ${frequency}).`;
+const fullDesc = `Check ${route.corporation} ${originCity} to ${destinationCity} 2026 bus timings: first & last bus (${firstBus}–${lastBus}), Ordinary & AC ticket fares, travel time & stand phone.`;
 const metaDesc = fullDesc.length <= 160
   ? fullDesc
-  : `${route.corporation} ${originCity} to ${destinationCity} bus timings, fares from ${startingPrice}. First ${firstBus}, last ${lastBus} (${durationHours}).`;
+  : `Check ${route.corporation} ${originCity} to ${destinationCity} 2026 bus timings (${firstBus}–${lastBus}), ticket fares, duration (${durationHours}) & stand phone.`;
 
 const breadcrumbs = [
   { label: 'State RTCs', href: '/states' },

@@ -103,8 +103,8 @@ export const GUIDES = [
   {
     slug: 'haryana-roadways-bus-timetable',
     navLabel: 'Haryana Roadways bus time table',
-    title: 'Haryana Roadways Time Table 2026: Bus Timings & Fares',
-    description: 'Haryana Roadways bus time table: first and last bus, frequency and fare for every major route from Delhi, Chandigarh, Hisar, Rohtak & more, plus depot numbers.',
+    title: 'Haryana Roadways Bus Time Table 2026: Timings, Routes & Fare',
+    description: 'Check Haryana Roadways 2026 bus time table: first & last bus timings, Volvo AC & ordinary fares for Delhi, Chandigarh, Hisar, Rohtak & all 24 depots.',
     h1: 'Haryana Roadways bus time table',
     bodyHtml: `
       <p>Schedule guide explaining how <strong>Haryana Roadways</strong> operates peak daytime intervals, night express corridors, and Volvo AC Saarthi departures across all 24 Haryana depots and NCR terminals.</p>
