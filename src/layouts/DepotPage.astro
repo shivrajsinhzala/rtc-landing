@@ -2,10 +2,19 @@
 import Base from './Base.astro';
 import AdSlot from './../components/AdSlot.astro';
 import { ROUTES } from '../data/routes.data.mjs';
+import { priceNumber } from '../lib/schedule.mjs';
 
 interface Stand { label: string; numbers: string[]; }
 interface Props {
-  state: { name: string; corporation: string; slug: string; helpline: { primary: string; label: string }; officialSite?: string };
+  state: {
+    id?: string;
+    name: string;
+    corporation: string;
+    corporationFull?: string;
+    slug: string;
+    helpline: { primary: string; label: string };
+    officialSite?: string;
+  };
   depot: { city: string; region: string; alsoKnownAs?: string; stands: Stand[] };
   cityName: string;
   path: string;
@@ -21,6 +30,7 @@ const alias = depot.alsoKnownAs ? ` (${depot.region} division HQ, also known as 
 
 const primaryStand = stands[0];
 const primaryNumber = primaryStand.numbers[0];
+const totalNumbers = stands.reduce((acc, s) => acc + s.numbers.length, 0);
 
 const getTerminalLandmark = (label: string, city: string): string => {
   const escaped = city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -41,15 +51,129 @@ const getTerminalLandmark = (label: string, city: string): string => {
 
 const landmark = getTerminalLandmark(primaryStand.label, cityName);
 
-// Connected express routes originating or ending at this depot
-const connectedRoutes = ROUTES.filter(
-  (r) =>
-    r.originCity.toLowerCase() === depot.city.toLowerCase() ||
-    r.destinationCity.toLowerCase() === depot.city.toLowerCase() ||
-    r.originCity.toLowerCase() === cityName.toLowerCase() ||
-    r.destinationCity.toLowerCase() === cityName.toLowerCase()
+// Match connected routes by city, cityName, or alsoKnownAs
+const cityTokens = new Set(
+  [depot.city, cityName, depot.alsoKnownAs]
+    .filter(Boolean)
+    .map((v) => String(v).trim().toLowerCase())
 );
+const matchesDepot = (name: string) => cityTokens.has(String(name || '').trim().toLowerCase());
 
+const connectedRoutes = ROUTES.filter(
+  (r) => matchesDepot(r.originCity) || matchesDepot(r.destinationCity)
+);
+const departingRoutes = connectedRoutes.filter((r) => matchesDepot(r.originCity));
+const arrivingRoutes = connectedRoutes.filter((r) => matchesDepot(r.destinationCity) && !matchesDepot(r.originCity));
+
+// Derive route statistics when connected routes exist
+const allRouteFareNums = connectedRoutes
+  .flatMap((r) => (r.fares || []).map((f) => priceNumber(f.price)))
+  .filter((n): n is number => n != null);
+const minRouteFare = allRouteFareNums.length ? Math.min(...allRouteFareNums) : null;
+const maxRouteFare = allRouteFareNums.length ? Math.max(...allRouteFareNums) : null;
+const connectedDestinations = Array.from(
+  new Set(
+    connectedRoutes.map((r) => (matchesDepot(r.originCity) ? r.destinationCity : r.originCity))
+  )
+);
+const connectedHighways = Array.from(
+  new Set(connectedRoutes.map((r) => r.highway).filter(Boolean))
+).slice(0, 3);
+
+// State-specific bus categories for commuter clarity
+const STATE_CLASSES: Record<string, { name: string; seating: string; booking: string }[]> = {
+  'uttar-pradesh': [
+    { name: 'Ordinary / Express', seating: 'Non-AC 3×2 standard seating for district & intercity hops', booking: 'Counter or onboard conductor' },
+    { name: 'AC Janrath (3×2 & 2×2)', seating: 'Air-conditioned pushback coaches on major expressways', booking: 'Online at onlineupsrtc.co.in or counter' },
+    { name: 'Pink Express', seating: 'Dedicated AC services with women conductors on trunk corridors', booking: 'Online or platform counter' },
+    { name: 'Shatabdi / Volvo / Scania AC', seating: 'Premium 2×2 multi-axle coaches for long overnight runs', booking: 'Advance online reservation recommended' },
+  ],
+  'maharashtra': [
+    { name: 'Lalpari / Parivartan (Ordinary)', seating: 'Non-AC 3×2 village, taluka & intercity ST buses', booking: 'Onboard conductor or stand counter' },
+    { name: 'Hirkani (Semi-Luxury)', seating: '2×2 cushioned non-AC express coaches', booking: 'Online at msrtc.maharashtra.gov.in or counter' },
+    { name: 'Shivshahi AC', seating: 'Air-conditioned 2×2 seater & sleeper intercity coaches', booking: 'Advance online booking recommended' },
+    { name: 'Shivneri / e-Shivneri & e-Shivai', seating: 'Premium Volvo & electric AC buses on Mumbai–Pune & trunk corridors', booking: 'Online reservation or dedicated counter' },
+  ],
+  'rajasthan': [
+    { name: 'Ordinary / Express', seating: 'Non-AC 3×2 inter-district & highway services', booking: 'Stand counter or onboard' },
+    { name: 'Semi-Deluxe / Deluxe', seating: '2×2 non-AC pushback coaches with fewer stops', booking: 'Online at rsrtconline.rajasthan.gov.in or counter' },
+    { name: 'AC & Sleeper Coaches', seating: 'Air-conditioned seater and overnight sleeper services', booking: 'Advance online booking recommended' },
+    { name: 'Super Luxury (Volvo / Scania)', seating: 'Premium 2×2 AC coaches linking Jaipur, Delhi, Udaipur & Jodhpur', booking: 'Advance online booking recommended' },
+  ],
+  'haryana': [
+    { name: 'Ordinary / Haryana Gaurav', seating: 'Non-AC 3×2 high-frequency state & NCR services', booking: 'Counter or onboard conductor' },
+    { name: 'Haryana Uday / AC Bus', seating: 'Air-conditioned intercity services on major NH corridors', booking: 'Online at hartrans.gov.in or counter' },
+    { name: 'Volvo / Mercedes Super Luxury', seating: 'Premium 2×2 AC coaches connecting Delhi, Chandigarh & Gurugram', booking: 'Advance online reservation recommended' },
+  ],
+  'himachal-pradesh': [
+    { name: 'Ordinary Hill Service', seating: 'Non-AC 3×2 mountain-spec buses serving towns & valleys', booking: 'Counter or onboard conductor' },
+    { name: 'Himdhara AC / Deluxe', seating: '2×2 air-conditioned & semi-deluxe coaches for hill highways', booking: 'Online at hrtchp.com or counter' },
+    { name: 'Himsuta Volvo AC', seating: 'Premium 2×2 Volvo coaches for Shimla, Manali, Dharamshala & Delhi', booking: 'Advance online booking recommended' },
+  ],
+  'uttarakhand': [
+    { name: 'Ordinary / Hill Express', seating: 'Non-AC 3×2 coaches for Garhwal, Kumaon & plains routes', booking: 'Counter or onboard conductor' },
+    { name: 'AC Janrath / Hi-Tech', seating: 'Air-conditioned 2×2 coaches on Dehradun, Haridwar & Haldwani corridors', booking: 'Online at utconline.uk.gov.in or counter' },
+    { name: 'Volvo Super Luxury AC', seating: 'Premium 2×2 AC coaches linking Delhi NCR with Uttarakhand hubs', booking: 'Advance online booking recommended' },
+  ],
+  'punjab': [
+    { name: 'Ordinary (PUNBUS / PRTC)', seating: 'Non-AC 3×2 frequent intra-state & Chandigarh buses', booking: 'Counter or onboard conductor' },
+    { name: 'HVAC (AC Seater)', seating: 'Air-conditioned intercity buses on Amritsar–Jalandhar–Ludhiana–Delhi routes', booking: 'Online at punbusonline.com or counter' },
+    { name: 'Super Integral Volvo AC', seating: 'Premium 2×2 coaches including Delhi IGI Airport services', booking: 'Advance online booking recommended' },
+  ],
+  'karnataka': [
+    { name: 'Karnataka Sarige (Ordinary)', seating: 'Non-AC 3×2 point-to-point & regional services', booking: 'Onboard conductor or counter' },
+    { name: 'Rajahamsa Executive', seating: '2×2 non-AC pushback express coaches', booking: 'Online at ksrtc.in or counter' },
+    { name: 'Airavat / Airavat Club Class', seating: 'Volvo multi-axle AC 2×2 coaches', booking: 'Advance online booking recommended' },
+    { name: 'Ambari Dream Class / Utsav', seating: 'AC sleeper coaches for overnight intercity & interstate trips', booking: 'Advance online booking recommended' },
+  ],
+  'gujarat': [
+    { name: 'Local / Express', seating: 'Non-AC 3×2 regional and highway buses', booking: 'Counter or onboard conductor' },
+    { name: 'Gurjarnagari', seating: 'Non-AC 2×2 limited-stop intercity express coaches', booking: 'Online at gsrtc.in or counter' },
+    { name: 'Sleeper & AC Sleeper', seating: 'Overnight sleeper berths on Saurashtra, Kutch & South Gujarat routes', booking: 'Advance online booking recommended' },
+    { name: 'Volvo AC Seater / Sleeper', seating: 'Premium 2×2 AC coaches connecting Ahmedabad, Surat, Vadodara & Rajkot', booking: 'Advance online booking recommended' },
+  ],
+  'tamil-nadu': [
+    { name: 'Mofussil / Express (TNSTC)', seating: 'Non-AC 3×2 regional & inter-district services', booking: 'Onboard conductor or counter' },
+    { name: 'Ultra Deluxe (SETC)', seating: '2×2 non-AC pushback coaches for long-distance travel', booking: 'Online at tnstc.in or counter' },
+    { name: 'AC Seater / AC Sleeper (SETC)', seating: 'Overnight air-conditioned coaches across Tamil Nadu & neighbouring states', booking: 'Advance online booking recommended' },
+  ],
+  'andhra-pradesh': [
+    { name: 'Pallevelugu / Express', seating: 'Non-AC 3×2 district and town-to-town services', booking: 'Onboard conductor or counter' },
+    { name: 'Ultra Deluxe / Super Luxury', seating: '2×2 pushback non-AC express services', booking: 'Online at apsrtconline.in or counter' },
+    { name: 'Indra AC / Garuda Plus / Amaravati', seating: 'Multi-axle AC seater and sleeper coaches on trunk corridors', booking: 'Advance online booking recommended' },
+  ],
+  'telangana': [
+    { name: 'Pallevelugu / Express', seating: 'Non-AC 3×2 intra-state commuter services', booking: 'Onboard conductor or counter' },
+    { name: 'Deluxe / Super Luxury', seating: '2×2 pushback non-AC intercity buses', booking: 'Online at tgsrtcbus.in or counter' },
+    { name: 'Rajadhani AC / Garuda Plus / Lahari', seating: 'Premium AC seater & sleeper coaches on major interstate corridors', booking: 'Advance online booking recommended' },
+  ],
+  'kerala': [
+    { name: 'Fast Passenger / Super Fast', seating: 'Non-AC limited-stop district & NH-66 / MC Road services', booking: 'Onboard conductor or online' },
+    { name: 'Super Deluxe / KSRTC Swift', seating: '2×2 pushback & long-distance intercity coaches', booking: 'Online at online.keralartc.com or counter' },
+    { name: 'Garuda / Minnal AC', seating: 'Premium AC and limited-stop overnight express buses', booking: 'Advance online booking recommended' },
+  ],
+  'bihar': [
+    { name: 'Ordinary / Express', seating: 'Non-AC 3×2 district headquarters & highway buses', booking: 'Stand counter or onboard' },
+    { name: 'Deluxe / AC Seater', seating: 'Air-conditioned 2×2 services linking Patna with major regional hubs', booking: 'Counter or state portal' },
+  ],
+  'madhya-pradesh': [
+    { name: 'Ordinary / Express Intercity', seating: 'Non-AC 3×2 regional buses from divisional stands', booking: 'Stand counter or onboard' },
+    { name: 'Deluxe & AC Sleeper', seating: 'Overnight AC seater & sleeper services on Indore–Bhopal–Jabalpur–Gwalior routes', booking: 'Counter or authorised booking portals' },
+  ],
+  'delhi': [
+    { name: 'Ordinary Interstate Express', seating: 'Non-AC 3×2 bays operated by UPSRTC, HRTC, RSRTC, Haryana Roadways & PUNBUS', booking: 'Respective state RTC counter or onboard' },
+    { name: 'AC Janrath / HVAC / Deluxe', seating: 'Air-conditioned 2×2 & 3×2 interstate coaches from designated ISBT platforms', booking: 'Respective state RTC online portal' },
+    { name: 'Volvo / Scania Super Luxury', seating: 'Premium AC coaches to Jaipur, Chandigarh, Shimla, Manali, Dehradun & Lucknow', booking: 'Advance online reservation recommended' },
+  ],
+};
+
+const busClasses = STATE_CLASSES[state.slug] || [
+  { name: 'Ordinary / Express', seating: 'Non-AC 3×2 regional & intercity buses', booking: 'Counter or onboard conductor' },
+  { name: 'Semi-Luxury / Deluxe', seating: '2×2 cushioned pushback coaches with limited stops', booking: 'Online portal or station counter' },
+  { name: 'AC Seater / Sleeper / Volvo', seating: 'Air-conditioned long-distance & overnight coaches', booking: 'Advance online reservation recommended' },
+];
+
+// Keep exact clean non-spoiler title & meta description logic from 9ffb8ea
 const titleCandidates = landmark
   ? [
       `${cityName} ${landmark} Bus Stand Enquiry Number (2026 ${state.corporation})`,
@@ -81,20 +205,37 @@ const breadcrumbs = [
 const faqs = [
   {
     q: `What is the published ${state.corporation} enquiry number for ${cityName} bus station?`,
-    a: `The primary inquiry phone number for ${cityName} bus station is ${primaryNumber}. For 24x7 statewide customer service, commuters can also dial the toll-free helpline at ${state.helpline.primary}.`
+    a: `The primary enquiry phone number for ${cityName} (${primaryStand.label}) is ${primaryNumber}. Across the ${depot.region} division, ${totalNumbers} published desk number${totalNumbers > 1 ? 's are' : ' is'} listed above. For 24x7 statewide customer support, dial ${state.helpline.primary}.`
   },
   {
     q: `How many bus stands operate under the ${cityName} (${depot.region}) division?`,
-    a: `The ${cityName} division operates ${stands.length} major bus station${multi ? 's' : ''}: ${stands.map(s => s.label).join(', ')}. Each terminal has designated enquiry counters and station master desks.`
+    a: `This directory covers ${stands.length} ${state.corporation} bus stand${multi ? 's' : ''} under the ${cityName} (${depot.region}) division: ${stands.map(s => s.label).join(', ')}. Confirm your departure terminal before heading to the stand, especially for AC or interstate buses.`
+  },
+  {
+    q: `What are the enquiry counter timings at ${cityName} bus stand?`,
+    a: `Local depot enquiry desks and advance reservation counters at ${cityName} are most responsive between 06:00 AM and 10:00 PM IST. Peak rush occurs between 06:00–10:00 AM and 05:00–09:00 PM when phone lines may stay engaged; for late-night departures, use the 24x7 ${state.corporation} helpline at ${state.helpline.primary}.`
+  },
+  {
+    q: `Which ${state.corporation} bus classes operate from ${cityName}?`,
+    a: `${state.corporation} services operating from ${cityName} typically include ${busClasses.map((c) => c.name).join(', ')}. Ordinary buses can usually be boarded directly from the platform with tickets issued by the conductor, while AC and Volvo coaches should be reserved in advance.`
+  },
+  connectedRoutes.length > 0
+    ? {
+        q: `Which major intercity routes connect ${cityName} bus station?`,
+        a: `Key ${state.corporation} corridors listed for ${cityName} connect ${connectedDestinations.slice(0, 5).join(', ')}${connectedDestinations.length > 5 ? ` and ${connectedDestinations.length - 5} more destinations` : ''}${minRouteFare && maxRouteFare ? `, with indicative fares ranging from ₹${minRouteFare} to ₹${maxRouteFare} depending on distance and bus class` : ''}.`
+      }
+    : {
+        q: `How can I check bus timings and fares departing from ${cityName}?`,
+        a: `Call ${primaryStand.label} at ${primaryNumber} to verify platform numbers and the next departure slot, or check the ${state.name} ${state.corporation} timetables hub and official portal (${state.officialSite || state.corporation}) for reservable AC and express schedules.`
+      },
+  {
+    q: `Can I book ${state.corporation} bus tickets online from ${cityName}?`,
+    a: `Yes. Advance seat bookings for reservable ${state.corporation} express, AC, sleeper, and Volvo buses departing ${cityName} can be made on the official website (${state.officialSite || 'official state RTC portal'}) or at the station reservation counter. Carry a valid government photo ID when boarding.`
   },
   {
     q: `What should I do if the ${cityName} bus stand phone line is busy or not answering?`,
-    a: `Depot enquiry lines may be busy during peak morning and evening departure hours. If the local desk does not connect, call the 24x7 central ${state.corporation} passenger helpline at ${state.helpline.primary} or dial the national emergency helpline at 112.`
+    a: `Local stand landlines and station master numbers are often busy during peak morning and evening departure banks. If ${primaryNumber} does not connect, call the 24x7 ${state.corporation} central helpline at ${state.helpline.primary}, Highway Helpline 1033 for en-route breakdowns, or National Emergency 112.`
   },
-  {
-    q: `Can I book ${state.corporation} bus tickets online from ${cityName}?`,
-    a: `Yes, seat reservations for ${state.corporation} bus services departing ${cityName} can be booked online through the official portal (${state.officialSite || 'online portal'}).`
-  }
 ];
 
 const regionalTerms = state.corporation === 'MSRTC'
@@ -165,8 +306,32 @@ const jsonLd = [
         {state.corporation === 'MSRTC' ? `${cityName} एसटी बस स्थानक संपर्क क्रमांक व चौकशी कक्ष` : `${cityName} रोडवेज बस स्टैंड पूछताछ नंबर एवं समय सारणी`}
       </p>
       <p class="section-subtitle" style="font-size:1.05rem;line-height:1.6;max-width:760px;">
-        Published directory reference for <strong>{cityName}</strong>{alias} under <strong>{state.corporation}</strong>. Direct telephone connections to station master counters, platform inquiry desks, and the 24×7 statewide helpline.
+        Published directory reference for <strong>{cityName}</strong>{alias} under <strong>{state.corporation}</strong>. Direct telephone connections to station master counters, platform inquiry desks, bus categories, connected timetables, and the 24×7 statewide helpline.
       </p>
+
+      <!-- Depot Quick Spec Strip -->
+      <div class="route-spec-grid">
+        <div class="route-spec-cell">
+          <div class="route-spec-label">Division / Region</div>
+          <div class="route-spec-value">{depot.region}</div>
+        </div>
+        <div class="route-spec-cell">
+          <div class="route-spec-label">Terminals Listed</div>
+          <div class="route-spec-value">{stands.length} {multi ? 'Stands' : 'Stand'}</div>
+        </div>
+        <div class="route-spec-cell">
+          <div class="route-spec-label">Desk Hours</div>
+          <div class="route-spec-value">06:00–22:00</div>
+        </div>
+        <div class="route-spec-cell">
+          <div class="route-spec-label">24×7 Helpline</div>
+          <div class="route-spec-value" style="color:var(--primary-blue);">{state.helpline.primary}</div>
+        </div>
+        <div class="route-spec-cell">
+          <div class="route-spec-label">Listed Routes</div>
+          <div class="route-spec-value">{connectedRoutes.length > 0 ? `${connectedRoutes.length} Corridors` : state.corporation}</div>
+        </div>
+      </div>
     </section>
 
     <!-- Operational Hours Guidance Strip -->
@@ -219,7 +384,7 @@ const jsonLd = [
         {cityName} Bus Stations &amp; Enquiry Counters
       </h2>
       <p class="section-subtitle" style="margin-bottom:1rem;">
-        Designated passenger platform counters and station master desks in this division:
+        Designated passenger platform counters and station master desks in the {depot.region} division ({stands.length} terminal{multi ? 's' : ''}, {totalNumbers} published line{totalNumbers > 1 ? 's' : ''}):
       </p>
 
       <div class="table-container">
@@ -262,21 +427,77 @@ const jsonLd = [
       </div>
     </section>
 
+    <!-- Operating Hours, Counter & Boarding Tips -->
+    <section aria-labelledby="counter-tips-heading" style="margin:2.5rem 0;">
+      <h2 class="section-title" id="counter-tips-heading" style="font-size:1.45rem;margin-bottom:0.75rem;">
+        Enquiry Counter Hours &amp; Boarding Tips at {cityName}
+      </h2>
+      <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;color:var(--slate-muted);font-size:0.94rem;line-height:1.7;">
+        <p style="margin-bottom:0.85rem;">
+          {multi
+            ? `${cityName} (${depot.region} division) operates ${stands.length} listed ${state.corporation} terminals, led by ${primaryStand.label}. Different routes and bus classes can leave from separate stands, so confirm both the stand name and platform bay before travelling.`
+            : `${primaryStand.label} is the primary ${state.corporation} terminal serving ${cityName} (${depot.region} division). Local enquiry desks handle platform announcements, late-running updates, and current-day departures.`}
+        </p>
+        <ul style="padding-left:1.25rem;display:flex;flex-direction:column;gap:0.45rem;margin:0;">
+          <li><strong>Best time to call the stand:</strong> Enquiry desks are easiest to reach between <strong>10:30 AM – 04:30 PM</strong>. During peak departure banks (06:00–10:00 AM and 05:00–09:00 PM), phone lines at {primaryStand.label} can stay engaged.</li>
+          <li><strong>Arrive early for your bus class:</strong> Reach the platform <strong>15–20 minutes early</strong> for unreserved Ordinary/Express buses (which board first-come, first-served) and <strong>30 minutes early</strong> for reserved AC, Sleeper, or Volvo coaches.</li>
+          <li><strong>Night &amp; early-morning buses:</strong> Between 10:00 PM and 05:30 AM, advance reservation counters may be closed even while night buses operate. Buy Ordinary tickets on board from the conductor and confirm overnight bays at the main enquiry window or via <strong>{state.helpline.primary}</strong>.</li>
+          <li><strong>ID proof &amp; concessions:</strong> Keep a government photo ID handy for online e-tickets and carry original concession passes/IDs (student, senior citizen, or state women's travel schemes where applicable).</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Mid-Content Ad Slot -->
     <AdSlot slotId="5213571252" label="Advertisement" lazy={false} />
 
+    <!-- Bus Categories & Terminal Facilities -->
+    <section aria-labelledby="bus-classes-heading" style="margin:2.5rem 0;">
+      <h2 class="section-title" id="bus-classes-heading" style="font-size:1.45rem;margin-bottom:0.35rem;">
+        {state.corporation} Bus Categories &amp; Facilities at {cityName}
+      </h2>
+      <p class="section-subtitle" style="margin-bottom:1rem;">
+        Service tiers operated by {state.corporationFull || state.corporation} from {cityName} and how tickets are issued:
+      </p>
+
+      <div class="table-container" style="margin-bottom:1.25rem;">
+        <table class="depot-table" style="font-size:0.9rem;">
+          <thead>
+            <tr>
+              <th scope="col">Bus Category</th>
+              <th scope="col">Seating &amp; Route Role</th>
+              <th scope="col">Ticket Booking</th>
+            </tr>
+          </thead>
+          <tbody>
+            {busClasses.map((c) => (
+              <tr>
+                <td class="depot-name-cell"><strong>{c.name}</strong></td>
+                <td style="color:var(--slate-muted);">{c.seating}</td>
+                <td style="color:var(--slate-muted);">{c.booking}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;color:var(--slate-muted);font-size:0.9rem;line-height:1.65;">
+        <strong style="color:var(--ink);display:block;margin-bottom:0.4rem;">Standard Depot &amp; Passenger Facilities</strong>
+        Major {state.corporation} divisional stands such as {primaryStand.label} typically provide a central enquiry &amp; announcement desk, advance/current ticket counters, sheltered waiting areas, drinking water, public restrooms, and local auto/e-rickshaw connectivity outside the main gate. For cloakroom availability, accessible boarding assistance, or lost luggage reports, ask the Station Master desk on <strong>{primaryNumber}</strong>.
+      </div>
+    </section>
+
     <!-- Connected Intercity Bus Routes & Timetables -->
-    {connectedRoutes.length > 0 && (
+    {connectedRoutes.length > 0 ? (
       <section aria-labelledby="connected-routes-heading" style="margin:2.5rem 0;">
         <h2 class="section-title" id="connected-routes-heading" style="font-size:1.45rem;margin-bottom:0.35rem;">
-          Bus Timetables &amp; Routes from {cityName}
+          Key Connecting Bus Routes &amp; Timetables from {cityName}
         </h2>
         <p class="section-subtitle" style="margin-bottom:1rem;">
-          Departure schedules, ticket fares, distance, and highway routes connecting {cityName}:
+          {connectedRoutes.length} listed intercity corridor{connectedRoutes.length > 1 ? 's' : ''} ({departingRoutes.length} departing, {arrivingRoutes.length} inbound) linking {cityName} with {connectedDestinations.slice(0, 4).join(', ')}{connectedDestinations.length > 4 ? ` and ${connectedDestinations.length - 4} more` : ''}{minRouteFare && maxRouteFare ? ` · indicative fares ₹${minRouteFare}–₹${maxRouteFare}` : ''}{connectedHighways.length > 0 ? ` · via ${connectedHighways.join(', ')}` : ''}:
         </p>
         <div class="routes-grid">
           {connectedRoutes.map((r) => (
-            <a class="route-card" href={`/${state.slug}/routes/${r.slug}`}>
+            <a class="route-card" href={`/${r.stateId}/routes/${r.slug}`}>
               <div>
                 <div class="route-card-header">
                   <span class="route-card-operator">{r.corporation} Express</span>
@@ -286,7 +507,7 @@ const jsonLd = [
                 <p class="route-card-specs">
                   {r.distanceKm} km · {r.frequency}
                   <br />
-                  First departure: {r.firstBus} · Night: {r.lastBus}
+                  First departure: {r.firstBus} · Last: {r.lastBus}
                 </p>
               </div>
               <div class="route-card-footer">
@@ -297,7 +518,45 @@ const jsonLd = [
           ))}
         </div>
       </section>
+    ) : (
+      <section aria-labelledby="connected-routes-heading" style="margin:2.5rem 0;">
+        <h2 class="section-title" id="connected-routes-heading" style="font-size:1.45rem;margin-bottom:0.35rem;">
+          {state.name} Intercity Bus Timetables &amp; Connections
+        </h2>
+        <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+          <p style="color:var(--slate-muted);font-size:0.92rem;line-height:1.6;margin:0;max-width:600px;">
+            Looking for scheduled {state.corporation} departure times and ticket fares across {state.name}? Call <strong>{primaryNumber}</strong> for local {cityName} platform departures or browse all published {state.name} corridor timetables.
+          </p>
+          <a class="btn-dial secondary" href={`/${state.slug}/routes`}>
+            <span>Browse {state.name} Timetables</span>
+          </a>
+        </div>
+      </section>
     )}
+
+    <!-- Booking & Helpline Guidance -->
+    <section aria-labelledby="booking-helpline-heading" style="margin:2.5rem 0;">
+      <h2 class="section-title" id="booking-helpline-heading" style="font-size:1.45rem;margin-bottom:0.75rem;">
+        Online Booking &amp; Helpline Escalation ({state.corporation})
+      </h2>
+      <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;color:var(--slate-muted);font-size:0.93rem;line-height:1.7;">
+        <ol style="padding-left:1.25rem;display:flex;flex-direction:column;gap:0.5rem;margin:0 0 1rem;">
+          <li><strong>Check live seat availability online:</strong> For reservable AC, Sleeper, or Volvo coaches from {cityName}, search your travel date on the official {state.corporation} portal{state.officialSite ? ` (${state.officialSite.replace(/^https?:\/\//, '')})` : ''}. Book 2–5 days ahead for Friday–Sunday and festival rush.</li>
+          <li><strong>Walk-in Ordinary &amp; Express travel:</strong> Most short- and medium-distance Ordinary buses do not require online booking—verify the next departure bay at {primaryStand.label} ({primaryNumber}) and buy your ticket from the conductor or stand counter.</li>
+          <li><strong>If the depot line is busy or a bus is delayed:</strong> Escalate to the 24×7 {state.corporation} passenger helpline at <strong>{state.helpline.primary}</strong> ({state.helpline.label}). For highway breakdowns dial <strong>1033</strong>; for passenger safety emergencies dial <strong>112</strong>.</li>
+        </ol>
+        {state.officialSite && (
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a class="btn-dial secondary" href={state.officialSite} target="_blank" rel="noopener noreferrer">
+              <span>Official {state.corporation} Portal</span>
+            </a>
+            <a class="btn-dial secondary" href="/emergency">
+              <span>Emergency &amp; Highway Helplines</span>
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
 
     <!-- Frequently Asked Questions (FAQ Section) -->
     <section class="faq-section" aria-labelledby="faq-heading">
