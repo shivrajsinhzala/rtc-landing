@@ -173,19 +173,19 @@ const busClasses = STATE_CLASSES[state.slug] || [
   { name: 'AC Seater / Sleeper / Volvo', seating: 'Air-conditioned long-distance & overnight coaches', booking: 'Advance online reservation recommended' },
 ];
 
-// Keep exact clean non-spoiler title & meta description logic from 9ffb8ea
+// Clean non-spoiler title & meta description matching high-CTR "Contact Number" intent
 const titleCandidates = landmark
   ? [
-      `${cityName} ${landmark} Bus Stand Enquiry Number (2026 ${state.corporation})`,
-      `${cityName} ${landmark} Bus Stand Enquiry & Phone Number`,
-      `${cityName} Bus Stand Enquiry Number (${state.corporation})`,
+      `${cityName} ${landmark} Bus Stand Contact Number (2026 ${state.corporation})`,
+      `${cityName} ${landmark} Bus Stand Contact & Enquiry Number`,
+      `${cityName} Bus Stand Contact Number (${state.corporation})`,
     ]
   : [
-      `${cityName} Bus Stand Enquiry & Phone Number (2026 ${state.corporation})`,
-      `${cityName} Bus Stand Enquiry Number & Timings (${state.corporation})`,
-      `${cityName} Bus Stand Enquiry Number & Timings`,
+      `${cityName} Bus Stand Contact & Enquiry Number (2026 ${state.corporation})`,
+      `${cityName} Bus Stand Contact Number & Timings (${state.corporation})`,
+      `${cityName} Bus Stand Contact Number & Timings`,
     ];
-const title = titleCandidates.find((t) => t.length <= 60) || `${cityName} Bus Stand Enquiry Number & Timings`;
+const title = titleCandidates.find((t) => t.length <= 60) || `${cityName} Bus Stand Contact Number & Timings`;
 
 const standSummary = stands.slice(0, 2).map((s) => s.label).join(', ') + (stands.length > 2 ? ` & ${stands.length - 2} more` : '');
 const routeHint = connectedRoutes.length > 0 ? `, ${connectedRoutes.length} route timings` : '';

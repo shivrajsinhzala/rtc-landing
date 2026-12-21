@@ -82,9 +82,9 @@ export function getStaticPaths() {
 
 const { state, depots, guides } = Astro.props;
 const hubTitleOverrides: Record<string, string> = {
-  'uttar-pradesh': 'UP Roadways (UPSRTC) Bus Stand Numbers & Timetables',
+  'uttar-pradesh': 'UP Roadways (UPSRTC) Bus Stand Numbers & 2026 Timetables',
   'maharashtra': 'MSRTC ST Bus Stand Contact Numbers & Timetables (MH)',
-  'rajasthan': 'Rajasthan Roadways (RSRTC) Bus Stand Numbers & Timetables',
+  'rajasthan': 'Rajasthan Roadways (RSRTC) Bus Stand Numbers & 2026 Timings',
   'haryana': 'Haryana Roadways Bus Stand Contact Numbers & Timetables',
   'himachal-pradesh': 'HRTC Himachal Bus Stand Contact Numbers & Timetables',
   'uttarakhand': 'UTC Uttarakhand Bus Stand Contact Numbers & Timetables',
@@ -110,10 +110,17 @@ const topCities = depots
   .map((d) => (d.alsoKnownAs ? d.region : d.city[0].toUpperCase() + d.city.slice(1)))
   .join(', ');
 const stateRoutes = ROUTES.filter((r) => r.stateId === state.id);
-const richHubDesc = `${state.corporation} (${state.name}) bus stand enquiry numbers for ${topCities} & ${depots.length} divisions, ${stateRoutes.length} route timetables & ${state.helpline.primary} helpline.`;
+const hubDescOverrides: Record<string, string> = {
+  'rajasthan': `Check Rajasthan Roadways (RSRTC) bus stand enquiry numbers for Jaipur Sindhi Camp, Jodhpur, Udaipur, Ajmer & ${depots.length} divisions, plus ${stateRoutes.length} 2026 bus timings.`,
+  'uttar-pradesh': `Check UP Roadways (UPSRTC) bus stand enquiry numbers for Lucknow, Agra, Kanpur, Varanasi & ${depots.length} divisions, plus ${stateRoutes.length} 2026 Janrath & Volvo timings.`,
+};
+const richHubDesc = hubDescOverrides[state.id]
+  ?? `Check ${state.corporation} (${state.name}) bus stand enquiry numbers for ${topCities} & ${depots.length} divisions, ${stateRoutes.length} 2026 route timetables & 24x7 helpline info.`;
 const description = richHubDesc.length <= 160
   ? richHubDesc
-  : `${corpDescLabel} bus stand enquiry phone numbers across ${state.name}: all ${depots.length} divisions, ${stateRoutes.length} route timings & ${state.helpline.primary} helpline.`;
+  : `${corpDescLabel} bus stand enquiry phone numbers across ${state.name}: all ${depots.length} divisions, ${stateRoutes.length} 2026 route timings & 24x7 helpline.`;
+const timetableGuide = guides.find((g) => g.slug.endsWith('-bus-timetable'));
+const bookingGuide = guides.find((g) => g.slug.includes('online-ticket-booking'));
 const path = `/${state.slug}`;
 
 const stateCodes: Record<string, string> = {
@@ -214,14 +221,24 @@ const jsonLd = [
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>Dial Helpline: {state.helpline.primary}</span>
           </a>
+          {timetableGuide && (
+            <a class="btn-dial secondary" href={`/${state.slug}/${timetableGuide.slug}`}>
+              <span>{state.corporation} 2026 Bus Time Table</span>
+            </a>
+          )}
+          <a class="btn-dial secondary" href={`/${state.slug}/routes`}>
+            <span>All {state.name} Routes ({stateRoutes.length})</span>
+          </a>
+          {bookingGuide && (
+            <a class="btn-dial secondary" href={`/${state.slug}/${bookingGuide.slug}`}>
+              <span>Online Ticket Booking</span>
+            </a>
+          )}
           {state.officialSite && (
             <a class="btn-dial secondary" href={state.officialSite} target="_blank" rel="noopener noreferrer">
               <span>Official Portal ({state.officialSite.replace('https://', '')})</span>
             </a>
           )}
-          <a class="btn-dial secondary" href="/#national-search-input">
-            <span>Search Another Station</span>
-          </a>
         </div>
       </div>
 

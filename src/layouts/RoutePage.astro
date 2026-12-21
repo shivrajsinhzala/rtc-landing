@@ -69,6 +69,7 @@ const sameCity = (a: string, b: string) => a.trim().toLowerCase() === b.trim().t
 const reverseRoute = ROUTES.find((r: RouteInfo) => sameCity(r.originCity, destinationCity) && sameCity(r.destinationCity, originCity));
 const reverseState = reverseRoute ? reverseRoute.stateId : null;
 const onwardFromDest = ROUTES.filter((r: RouteInfo) => sameCity(r.originCity, destinationCity) && !sameCity(r.destinationCity, originCity)).slice(0, 6);
+const moreFromOrigin = ROUTES.filter((r: RouteInfo) => sameCity(r.originCity, originCity) && r.id !== route.id && !sameCity(r.destinationCity, destinationCity)).slice(0, 6);
 const intoOrigin = ROUTES.filter((r: RouteInfo) => sameCity(r.destinationCity, originCity) && !sameCity(r.originCity, destinationCity)).slice(0, 6);
 const fareGap = sched && sched.cheapest && sched.dearest && sched.dearest.value > sched.cheapest.value
   ? { abs: sched.dearest.value - sched.cheapest.value, pct: Math.round(((sched.dearest.value - sched.cheapest.value) / sched.cheapest.value) * 100) }
@@ -78,16 +79,16 @@ const isLongHaul = distanceKm >= 350;
 
 const startingPrice = fares[0]?.price || '₹150';
 const routeTitleCandidates = [
-  `${originCity} to ${destinationCity} Bus Time Table & Fare (2026 ${route.corporation})`,
-  `${originCity} to ${destinationCity} Bus Time Table & 2026 Ticket Fare`,
+  `${originCity} to ${destinationCity} Bus Time Table 2026 & Fare (${route.corporation})`,
+  `${originCity} to ${destinationCity} Bus Time Table 2026 & Ticket Fare`,
   `${originCity} to ${destinationCity} Bus Time Table (${route.corporation})`,
   `${originCity} to ${destinationCity} Bus Time Table & Fare`,
 ];
 const title = routeTitleCandidates.find((t) => t.length <= 60) || `${originCity} to ${destinationCity} Bus Time Table & Fare`;
-const fullDesc = `Check ${route.corporation} ${originCity} to ${destinationCity} 2026 bus timings: first & last bus (${firstBus}–${lastBus}), Ordinary & AC ticket fares, travel time & stand phone.`;
+const fullDesc = `Check ${route.corporation} ${originCity} to ${destinationCity} 2026 bus time table: first & last bus (${firstBus}–${lastBus}), Ordinary to Volvo AC fares, travel time & stand phone.`;
 const metaDesc = fullDesc.length <= 160
   ? fullDesc
-  : `Check ${route.corporation} ${originCity} to ${destinationCity} 2026 bus timings (${firstBus}–${lastBus}), ticket fares, duration (${durationHours}) & stand phone.`;
+  : `Check ${route.corporation} ${originCity} to ${destinationCity} 2026 bus timings (${firstBus}–${lastBus}), Ordinary & AC fares, duration (${durationHours}) & stand phone.`;
 
 const breadcrumbs = [
   { label: 'State RTCs', href: '/states' },
@@ -228,6 +229,34 @@ const jsonLd = [
           <div class="route-spec-value">{lastBus}</div>
         </div>
       </div>
+
+      <!-- Above-the-fold Return Leg & Quick Origin Routes Strip (boosts pages/session) -->
+      {(reverseRoute || moreFromOrigin.length > 0) && (
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;margin-top:1.1rem;padding:0.85rem 1rem;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-sm);">
+          {reverseRoute && (
+            <a
+              class="btn-dial"
+              href={`/${reverseState}/routes/${reverseRoute.slug}`}
+              style="padding:0.5rem 0.95rem;font-size:0.86rem;font-weight:700;"
+            >
+              <span>⇄ View Return Bus Timetable ({destinationCity} → {originCity})</span>
+            </a>
+          )}
+          {moreFromOrigin.length > 0 && (
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;font-size:0.84rem;">
+              <span style="font-weight:700;color:var(--slate-muted);">More from {originCity}:</span>
+              {moreFromOrigin.slice(0, 4).map((r) => (
+                <a
+                  href={`/${r.stateId}/routes/${r.slug}`}
+                  style="padding:0.28rem 0.65rem;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--primary-blue);font-weight:600;text-decoration:none;white-space:nowrap;"
+                >
+                  {r.destinationCity}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </section>
 
     <!-- 1-Tap Direct Terminal Call Action Strip -->
@@ -432,7 +461,7 @@ const jsonLd = [
     </section>
 
     <!-- Return trip and connections -->
-    {(reverseRoute || onwardFromDest.length > 0 || intoOrigin.length > 0) && (
+    {(reverseRoute || moreFromOrigin.length > 0 || onwardFromDest.length > 0 || intoOrigin.length > 0) && (
       <section aria-labelledby="connections-heading" style="margin:2.5rem 0;">
         <h2 class="section-title" id="connections-heading" style="font-size:1.45rem;margin-bottom:0.75rem;">
           Return trip and connecting buses
@@ -442,6 +471,16 @@ const jsonLd = [
             <strong>Coming back?</strong> Buses from {destinationCity} to {originCity} run {reverseRoute.frequency.toLowerCase()}, first at {reverseRoute.firstBus} and last at {reverseRoute.lastBus}, with fares from {reverseRoute.fares[0]?.price}.
             {' '}<a href={`/${reverseState}/routes/${reverseRoute.slug}`} style="font-weight:600;color:var(--primary-blue);">See the {destinationCity} to {originCity} bus time table</a>.
           </p>
+        )}
+        {moreFromOrigin.length > 0 && (
+          <>
+            <h3 style="font-size:1rem;font-weight:700;color:var(--ink);margin:1rem 0 0.5rem;">More routes from {originCity}</h3>
+            <ul class="sibling-grid">
+              {moreFromOrigin.map((r) => (
+                <li><a class="sibling-link" href={`/${r.stateId}/routes/${r.slug}`}>{r.originCity} to {r.destinationCity} · from {r.fares[0]?.price}</a></li>
+              ))}
+            </ul>
+          </>
         )}
         {onwardFromDest.length > 0 && (
           <>

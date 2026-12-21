@@ -104,25 +104,62 @@ export const GUIDES = [
     slug: 'haryana-roadways-bus-timetable',
     navLabel: 'Haryana Roadways bus time table',
     title: 'Haryana Roadways Bus Time Table 2026: Timings, Routes & Fare',
-    description: 'Check Haryana Roadways 2026 bus time table: first & last bus timings, Volvo AC & ordinary fares for Delhi, Chandigarh, Hisar, Rohtak & all 24 depots.',
-    h1: 'Haryana Roadways bus time table',
+    description: 'Check Haryana Roadways Bus Time Table 2026: first & last bus timings, depot schedules, Volvo AC & Ordinary fares for Delhi, Chandigarh, Hisar & Rohtak.',
+    h1: 'Haryana Roadways Bus Time Table 2026: Timings, Depots &amp; Fares',
     bodyHtml: `
-      <p>Schedule guide explaining how <strong>Haryana Roadways</strong> operates peak daytime intervals, night express corridors, and Volvo AC Saarthi departures across all 24 Haryana depots and NCR terminals.</p>
+      <p>Complete <strong>Haryana Roadways Bus Time Table 2026</strong> covering peak daytime intervals, 24×7 night express corridors, depot-wise schedules, and indicative Ordinary to Volvo AC Saarthi fares across Haryana, Chandigarh, and Delhi-NCR. Use the instant route filter below to check first bus, last bus, and ticket prices in one second.</p>
 
-      <h2>Finding Bus Schedules</h2>
-      <p>Depending on whether you need terminal platform timings or point-to-point highway schedules:</p>
-      <ul>
-        <li><strong>Intercity Route Timetables &amp; Fares:</strong> View our complete corridor table with first bus, last bus, frequency, and fares in the <a href="/haryana/routes">Haryana Roadways bus routes directory</a>.</li>
-        <li><strong>District Station Enquiry Desks:</strong> Visit our <a href="/haryana">Haryana bus station phone directory</a> to call platform counters directly in Rohtak, Hisar, Rewari, Sirsa, Karnal, Panipat, and Gurugram.</li>
-        <li><strong>Central Control Helpline:</strong> Call <a href="tel:${'1800-180-2345'.replace(/[^0-9]/g, '')}">1800-180-2345</a> or HQ line <a href="tel:${'0172-2704014'.replace(/[^0-9]/g, '')}">0172-2704014</a> for schedule confirmations.</li>
-      </ul>
+      <h2>Depot-Wise Haryana Roadways Timetable Matrix (2026)</h2>
+      <p>Haryana State Transport operates 24 depots with high-frequency departures on NH-44 (GT Road), NH-9 (Rohtak–Hisar–Sirsa), and NH-48 (Gurugram–Jaipur). Typical operating windows across major depots:</p>
+      <div class="table-container">
+        <table class="depot-table">
+          <thead>
+            <tr>
+              <th>Major Depot / Hub</th>
+              <th>Key Corridors</th>
+              <th>First–Last Window</th>
+              <th>Peak Interval</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Chandigarh (ISBT 17 &amp; 43)</strong></td><td>Delhi, Gurugram, Hisar, Rohtak, Ambala, Shimla</td><td>00:15 AM – 11:55 PM</td><td>10–15 mins (Delhi)</td></tr>
+            <tr><td><strong>Delhi (ISBT Kashmere Gate)</strong></td><td>Chandigarh, Panipat, Karnal, Ambala, Rohtak, Hisar, Sirsa</td><td>00:15 AM – 11:55 PM</td><td>10–20 mins</td></tr>
+            <tr><td><strong>Gurugram Bus Stand</strong></td><td>Delhi, Jaipur, Chandigarh, Faridabad, Rewari, Hisar</td><td>04:30 AM – 11:30 PM</td><td>10–20 mins</td></tr>
+            <tr><td><strong>Rohtak General Bus Stand</strong></td><td>Delhi, Chandigarh, Hisar, Bhiwani, Jind, Panipat</td><td>04:30 AM – 11:00 PM</td><td>15–20 mins</td></tr>
+            <tr><td><strong>Hisar General Bus Stand</strong></td><td>Delhi, Chandigarh, Rohtak, Sirsa, Bhiwani, Jaipur</td><td>04:00 AM – 11:00 PM</td><td>20–30 mins</td></tr>
+            <tr><td><strong>Panipat &amp; Karnal (GT Road)</strong></td><td>Delhi, Chandigarh, Ambala, Kurukshetra, Rohtak</td><td>04:15 AM – 11:55 PM</td><td>10–15 mins</td></tr>
+            <tr><td><strong>Ambala Cantt Bus Stand</strong></td><td>Delhi, Chandigarh, Karnal, Yamunanagar, Shimla</td><td>04:00 AM – 11:55 PM</td><td>10–20 mins</td></tr>
+            <tr><td><strong>Faridabad, Rewari &amp; Sirsa</strong></td><td>Delhi, Gurugram, Jaipur, Hisar, Chandigarh</td><td>04:30 AM – 10:30 PM</td><td>15–30 mins</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      <h2>Daytime Frequency &amp; Overnight Operations</h2>
-      <p>Major intercity corridors (Delhi–Chandigarh, Gurugram–Jaipur, Delhi–Rohtak, Delhi–Hisar) operate high-frequency departures every 10 to 30 minutes during peak daytime hours (05:30 AM to 10:00 PM). Overnight mail and express services connect Chandigarh ISBT, Delhi ISBT Kashmere Gate, and western Haryana district headquarters.</p>`,
+      <h2>Haryana Roadways Volvo AC, Haryana Shakti &amp; Ordinary Fare Guide (2026)</h2>
+      <p>Indicative 2026 Haryana Roadways one-way ticket ranges by bus class (confirm exact fare at the depot counter or on <a href="https://ors.hartrans.gov.in" target="_blank" rel="noopener">ors.hartrans.gov.in</a>):</p>
+      <div class="table-container">
+        <table class="depot-table">
+          <thead>
+            <tr>
+              <th>Bus Class</th>
+              <th>Indicative Rate / Km</th>
+              <th>Typical 150–250 km Fare</th>
+              <th>Booking Mode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Ordinary / Haryana Shakti</strong></td><td>₹1.05 – ₹1.20 / km</td><td>₹170 – ₹300</td><td>Walk-in counter or onboard conductor</td></tr>
+            <tr><td><strong>Haryana Gaurav / AC Express</strong></td><td>₹1.55 – ₹1.95 / km</td><td>₹280 – ₹480</td><td>Online (ors.hartrans.gov.in) or counter</td></tr>
+            <tr><td><strong>Volvo AC Saarthi (2×2)</strong></td><td>₹2.40 – ₹2.85 / km</td><td>₹620 – ₹700 (Delhi–Chd)</td><td>Advance online booking recommended</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Need the full corridor directory with highway distances and fare breakdowns? Browse the <a href="/haryana/routes">Haryana Roadways bus routes &amp; fare list</a>, or find direct stand phone numbers in our <a href="/haryana">Haryana bus station directory</a>.</p>`,
     faq: [
-      { q: 'Where can I see Haryana Roadways corridor-by-corridor departure tables?', a: 'Full corridor tables showing first bus, last bus, departure interval, and fares are published on /haryana/routes.' },
-      { q: 'Do Haryana Roadways buses operate 24 hours a day?', a: 'Yes, high-density NH-44 and Delhi-NCR corridors operate round-the-clock including overnight express and AC services.' },
-      { q: 'Who can I call if a scheduled Haryana Roadways bus is delayed?', a: 'Call the originating depot enquiry counter listed under /haryana, or dial 1800-180-2345 / 0172-2704014.' }
+      { q: 'What is the Haryana Roadways bus time table for Delhi to Chandigarh?', a: 'Haryana Roadways runs Delhi ISBT Kashmere Gate to Chandigarh ISBT Sector 17 buses 24x7 every 10–15 minutes, including Ordinary Haryana Shakti, AC Express, and Volvo AC Saarthi coaches.' },
+      { q: 'What are the first and last Haryana Roadways bus timings on major routes?', a: 'NH-44 corridors like Delhi–Chandigarh and Delhi–Ambala run 24 hours a day. District corridors such as Delhi–Hisar, Delhi–Rohtak, Gurugram–Jaipur, and Hisar–Chandigarh start between 04:00 AM and 05:00 AM and operate until 10:30 PM – 11:55 PM.' },
+      { q: 'How much is the Haryana Roadways Volvo AC vs Ordinary bus fare in 2026?', a: 'Indicative 2026 Haryana Roadways fares start around ₹1.05–₹1.20 per km for Ordinary/Haryana Shakti buses and ₹2.40–₹2.85 per km for Volvo AC Saarthi coaches (e.g., Delhi to Chandigarh is roughly ₹295 Ordinary and ₹650–₹680 Volvo AC).' },
+      { q: 'How can I check today’s Haryana Roadways bus timing by phone?', a: 'Call the originating depot enquiry counter listed in the depot directory below, or dial the 24x7 Haryana Roadways helpline at 1800-180-2345 or Chandigarh HQ at 0172-2704014.' },
+      { q: 'Where can I book Haryana Roadways Volvo and AC tickets online?', a: 'Advance tickets for Volvo AC Saarthi and AC Express buses can be booked online at the official Haryana Roadways portal (ors.hartrans.gov.in). Ordinary buses are boarded directly at the platform.' }
     ]
   }
 ];

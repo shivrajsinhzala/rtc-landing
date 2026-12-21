@@ -17,34 +17,37 @@ export function getStaticPaths() {
 
 const { state, routes } = Astro.props;
 const routeTitleOverrides: Record<string, string> = {
-  'punjab': 'Punjab Roadways & PUNBUS Time Table (2026 Routes)',
-  'haryana': 'Haryana Roadways Time Table 2026: All Routes, Timings & Fare',
-  'uttar-pradesh': 'UP Roadways (UPSRTC) Bus Time Table & 2026 Fares',
-  'rajasthan': 'RSRTC Rajasthan Roadways Bus Time Table & 2026 Fares',
+  'punjab': 'Punjab Roadways & PUNBUS Bus Routes & Fare List (2026)',
+  'haryana': 'Haryana Roadways Bus Routes & Fare List (2026)',
+  'uttar-pradesh': 'UP Roadways (UPSRTC) Bus Routes & 2026 Fare List',
+  'rajasthan': 'RSRTC Rajasthan Roadways Bus Routes & 2026 Fares',
   'maharashtra': 'MSRTC Maharashtra ST Bus Time Table & 2026 Fares',
-  'himachal-pradesh': 'HRTC Himachal Bus Time Table, Volvo & 2026 Fares',
-  'uttarakhand': 'UTC Uttarakhand Roadways Bus Time Table & 2026 Fares',
-  'karnataka': 'KSRTC Karnataka Bus Time Table, Airavat & 2026 Fares',
-  'madhya-pradesh': 'MP Roadways Bus Time Table & Express 2026 Fares',
-  'tamil-nadu': 'TNSTC & SETC Tamil Nadu Bus Time Table & 2026 Fares',
-  'andhra-pradesh': 'APSRTC Andhra Bus Time Table & Express 2026 Fares',
-  'telangana': 'TGSRTC Telangana Bus Time Table & 2026 Route Fares',
-  'kerala': 'Kerala RTC (KSRTC) Bus Time Table & Swift 2026 Fares',
-  'bihar': 'BSRTC Bihar State Bus Time Table & 2026 Route Fares',
-  'gujarat': 'GSRTC Gujarat ST Bus Time Table & 2026 Route Fares',
-  'delhi': 'Delhi ISBT Intercity Bus Time Table & 2026 Fares',
+  'himachal-pradesh': 'HRTC Himachal Bus Routes, Volvo & 2026 Fares',
+  'uttarakhand': 'UTC Uttarakhand Roadways Bus Routes & 2026 Fares',
+  'karnataka': 'KSRTC Karnataka Bus Routes, Airavat & 2026 Fares',
+  'madhya-pradesh': 'MP Roadways Bus Routes & Express 2026 Fares',
+  'tamil-nadu': 'TNSTC & SETC Tamil Nadu Bus Routes & 2026 Fares',
+  'andhra-pradesh': 'APSRTC Andhra Bus Routes & Express 2026 Fares',
+  'telangana': 'TGSRTC Telangana Bus Routes & 2026 Fare List',
+  'kerala': 'Kerala RTC (KSRTC) Bus Routes & Swift 2026 Fares',
+  'bihar': 'BSRTC Bihar State Bus Routes & 2026 Fare List',
+  'gujarat': 'GSRTC Gujarat ST Bus Routes & 2026 Fare List',
+  'delhi': 'Delhi ISBT Intercity Bus Routes & 2026 Fares',
 };
-const fallbackTitle = `${state.corporation} Bus Time Table, Fares & Routes (${state.name})`;
+const fallbackTitle = `${state.corporation} Bus Routes & 2026 Fare List (${state.name})`;
 const title = routeTitleOverrides[state.id]
-  ?? (fallbackTitle.length <= 60 ? fallbackTitle : `${state.corporation} Bus Time Table & Routes`);
+  ?? (fallbackTitle.length <= 60 ? fallbackTitle : `${state.corporation} Bus Routes & Fares`);
 const topCorridors = routes.slice(0, 3).map((r) => `${r.originCity}–${r.destinationCity}`).join(', ');
 const corpDescLabel = state.corporationFull.includes(state.corporation)
   ? state.corporationFull
   : `${state.corporationFull} (${state.corporation})`;
-const richDesc = `${state.corporation} bus time table & fares for ${routes.length} routes (${topCorridors}). First/last bus timings, fares & helpline ${state.helpline.primary}.`;
+const isHaryana = state.id === 'haryana';
+const richDesc = isHaryana
+  ? `Browse ${routes.length} Haryana Roadways bus routes (${topCorridors}) with highway distance, travel time, Ordinary to Volvo AC fares & depot stand links.`
+  : `Browse ${routes.length} ${state.corporation} bus routes (${topCorridors}): first & last bus timings, highway distance, indicative 2026 fares & depot links.`;
 const description = richDesc.length <= 160
   ? richDesc
-  : `${corpDescLabel} bus time table, first & last bus timings, departure frequency, and starting ticket prices across ${state.name}.`;
+  : `${corpDescLabel} bus routes, first & last bus timings, departure frequency, and indicative 2026 fares across ${state.name}.`;
 const path = `/${state.slug}/routes`;
 
 const faqs = [
@@ -107,23 +110,61 @@ const jsonLd = [
         {state.corporation} Intercity Network · {state.name}
       </div>
       <h1 class="section-title" style="font-size:2.2rem;margin-bottom:0.4rem;">
-        {state.corporation} Bus Timetables &amp; Route Fares
+        {isHaryana ? 'Haryana Roadways Bus Routes & Fare List (2026)' : `${state.corporation} Bus Routes & 2026 Fare List`}
       </h1>
       <p class="section-subtitle" style="font-size:1.05rem;line-height:1.6;max-width:760px;">
-        Departure schedules, distance, travel duration, and starting ticket fares for major <strong>{state.corporation}</strong> highway corridors connecting <strong>{state.name}</strong>.
+        Browse all <strong>{routes.length} {state.corporation}</strong> highway corridors in <strong>{state.name}</strong> with distance, travel duration, departure frequency, and indicative 2026 ticket fares.
       </p>
+
+      {isHaryana && (
+        <div style="background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%);border:1.5px solid var(--primary-blue);border-radius:10px;padding:1rem 1.25rem;margin-top:1.1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+          <div>
+            <div style="font-weight:700;font-size:1rem;color:var(--ink);">
+              Looking for the full Haryana Roadways Bus Time Table 2026?
+            </div>
+            <div style="font-size:0.88rem;color:var(--slate-muted);margin-top:0.15rem;">
+              See depot-wise departure windows, Volvo AC &amp; Ordinary fare guide, and searchable timings on our main timetable hub.
+            </div>
+          </div>
+          <a href="/haryana/haryana-roadways-bus-timetable" class="btn-dial" style="white-space:nowrap;">
+            <span>Open Haryana Timetable Hub →</span>
+          </a>
+        </div>
+      )}
     </header>
 
     <!-- Above-The-Fold Ad Slot -->
     <AdSlot slotId="2791501592" label="Sponsored Advertisement" />
 
+    <!-- Instant Route / City Search Filter -->
+    <section aria-label="Search routes" style="margin:1.75rem 0 1.25rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <input
+          type="search"
+          id="routes-filter-input"
+          class="hero-search-input"
+          style="flex:1;min-width:240px;background:var(--bg-surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:0 1rem;height:46px;font-size:0.95rem;"
+          placeholder={`Filter ${state.name} routes by city or highway (e.g. ${routes.slice(0, 3).map(r => r.originCity).filter((v, i, a) => a.indexOf(v) === i).join(', ')}, ${routes[0]?.destinationCity || ''})...`}
+          aria-label={`Filter ${state.name} bus routes`}
+          autocomplete="off"
+        />
+        <span id="routes-filter-count" style="font-size:0.85rem;font-weight:600;color:var(--slate-muted);white-space:nowrap;">
+          Showing {routes.length} of {routes.length} routes
+        </span>
+      </div>
+      <div id="routes-filter-empty" style="display:none;padding:1.25rem;text-align:center;color:var(--slate-muted);background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-top:0.75rem;">
+        <p style="font-weight:600;color:var(--ink);margin:0;">No routes matched your search</p>
+        <p style="font-size:0.85rem;margin:0.25rem 0 0;">Try another city name or dial the {state.corporation} helpline at {state.helpline.primary}.</p>
+      </div>
+    </section>
+
     <!-- Quick Scannable Timetable Summary Table -->
-    <section aria-labelledby="quick-table-heading" style="margin:2rem 0;">
+    <section aria-labelledby="quick-table-heading" style="margin:1.5rem 0 2rem;">
       <h2 class="section-title" id="quick-table-heading" style="font-size:1.45rem;margin-bottom:0.35rem;">
-        {state.corporation} Quick Timetable &amp; Fare Summary
+        {state.corporation} Route &amp; Fare Summary ({routes.length} Corridors)
       </h2>
       <p class="section-subtitle" style="margin-bottom:1rem;">
-        First bus, night departure window, interval, and starting tariff across top {state.name} corridors:
+        First bus, night departure window, interval, and indicative 2026 starting fare across {state.name} corridors:
       </p>
       <div class="table-container">
         <table class="depot-table">
@@ -138,7 +179,7 @@ const jsonLd = [
           </thead>
           <tbody>
             {routes.map((r) => (
-              <tr>
+              <tr class="route-filter-row" data-search={`${r.originCity} ${r.destinationCity} ${r.highway || ''} ${r.corporation || ''}`.toLowerCase()}>
                 <td class="depot-name-cell">
                   <a href={`/${state.slug}/routes/${r.slug}`} style="color:var(--primary-blue);font-weight:700;text-decoration:none;">
                     {r.originCity} to {r.destinationCity}
@@ -174,7 +215,7 @@ const jsonLd = [
 
       <div class="routes-grid">
         {routes.map((r) => (
-          <a class="route-card" href={`/${state.slug}/routes/${r.slug}`}>
+          <a class="route-card route-filter-card" href={`/${state.slug}/routes/${r.slug}`} data-search={`${r.originCity} ${r.destinationCity} ${r.highway || ''} ${r.corporation || ''}`.toLowerCase()}>
             <div>
               <div class="route-card-header">
                 <span class="route-card-operator">{r.corporation} Express</span>
@@ -230,5 +271,32 @@ const jsonLd = [
     <AdSlot slotId="1274326246" label="Sponsored" lazy={true} />
 
   </div>
+
+  <script>
+    const routesInput = document.getElementById('routes-filter-input') as HTMLInputElement | null;
+    if (routesInput) {
+      const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('.route-filter-row'));
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.route-filter-card'));
+      const countEl = document.getElementById('routes-filter-count');
+      const emptyEl = document.getElementById('routes-filter-empty');
+      const total = cards.length;
+      routesInput.addEventListener('input', () => {
+        const q = routesInput.value.toLowerCase().trim();
+        let shown = 0;
+        for (const row of rows) {
+          const hay = row.getAttribute('data-search') || '';
+          row.style.display = (!q || hay.includes(q)) ? '' : 'none';
+        }
+        for (const card of cards) {
+          const hay = card.getAttribute('data-search') || '';
+          const match = !q || hay.includes(q);
+          card.style.display = match ? '' : 'none';
+          if (match) shown++;
+        }
+        if (countEl) countEl.textContent = `Showing ${shown} of ${total} routes`;
+        if (emptyEl) emptyEl.style.display = shown === 0 ? 'block' : 'none';
+      });
+    }
+  </script>
 
 </Base>

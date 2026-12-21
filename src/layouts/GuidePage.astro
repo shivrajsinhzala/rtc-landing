@@ -55,17 +55,46 @@ if (guide.faq?.length) {
 
     {isTimetable && stateRoutes.length > 0 && (
       <section aria-labelledby="corridor-table-heading" style="margin:2rem 0;">
-        <h2 class="section-title" id="corridor-table-heading" style="font-size:1.5rem;margin-bottom:0.35rem;">
-          {state.corporation} time table: first bus, last bus and fare on {stateRoutes.length} routes
-        </h2>
-        <p class="section-subtitle" style="margin-bottom:1rem;">
-          Together these corridors carry roughly {totalDaily.toLocaleString('en-IN')} scheduled departures a day.
-          {earliest && ` The earliest regular departure is ${earliest.firstBus} (${earliest.originCity} to ${earliest.destinationCity}).`}
-          {nightRoutes.length > 0 && ` ${nightRoutes.length} routes keep running after 9 PM or round the clock.`}
-          {' '}Tap a route for departures by time of day, arrival times and counter numbers.
-        </p>
+        <div class="section-heading-row" style="margin-bottom:0.5rem;">
+          <div>
+            <h2 class="section-title" id="corridor-table-heading" style="font-size:1.5rem;margin-bottom:0.35rem;">
+              {state.corporation} time table: first bus, last bus and fare on {stateRoutes.length} routes
+            </h2>
+            <p class="section-subtitle" style="margin-bottom:0;">
+              Together these corridors carry roughly {totalDaily.toLocaleString('en-IN')} scheduled departures a day.
+              {earliest && ` The earliest regular departure is ${earliest.firstBus} (${earliest.originCity} to ${earliest.destinationCity}).`}
+              {nightRoutes.length > 0 && ` ${nightRoutes.length} routes keep running after 9 PM or round the clock.`}
+              {' '}Tap a route for departures by time of day, arrival times and counter numbers.
+            </p>
+          </div>
+          <a class="section-link" href={`/${state.slug}/routes`} style="white-space:nowrap;">
+            <span>All {state.name} Routes &amp; Fares ({stateRoutes.length})</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <!-- Instant Route / City Filter -->
+        <div style="margin:1rem 0 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+          <input
+            type="search"
+            id="timetable-route-filter"
+            class="hero-search-input"
+            style="flex:1;min-width:240px;background:var(--bg-surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:0 1rem;height:44px;font-size:0.95rem;"
+            placeholder={`Search ${state.name} route or city (e.g. ${stateRoutes.slice(0, 3).map((r: any) => r.originCity).filter((v: string, i: number, a: string[]) => a.indexOf(v) === i).join(', ')}, ${stateRoutes[0]?.destinationCity || ''})...`}
+            aria-label={`Filter ${state.corporation} timetable routes by city`}
+            autocomplete="off"
+          />
+          <span id="timetable-filter-count" style="font-size:0.85rem;font-weight:600;color:var(--slate-muted);white-space:nowrap;">
+            Showing {stateRoutes.length} of {stateRoutes.length} routes
+          </span>
+        </div>
+        <div id="timetable-filter-empty" style="display:none;padding:1.25rem;text-align:center;color:var(--slate-muted);background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:1rem;">
+          <p style="font-weight:600;color:var(--ink);margin:0;">No routes matched that city or corridor</p>
+          <p style="font-size:0.85rem;margin:0.25rem 0 0;">Try another spelling or call {state.corporation} helpline at {state.helpline.primary}.</p>
+        </div>
+
         <div class="table-container">
-          <table class="depot-table">
+          <table class="depot-table" id="timetable-corridor-table">
             <thead>
               <tr>
                 <th scope="col">Route</th>
@@ -78,7 +107,7 @@ if (guide.faq?.length) {
             </thead>
             <tbody>
               {stateRoutes.map((r: any) => (
-                <tr>
+                <tr class="timetable-route-row" data-search={`${r.originCity} ${r.destinationCity} ${r.highway || ''} ${r.corporation || ''}`.toLowerCase()}>
                   <td class="depot-name-cell"><a href={`/${r.stateId}/routes/${r.slug}`} style="font-weight:600;color:var(--primary-blue);">{r.originCity} → {r.destinationCity}</a><br /><span style="font-size:0.78rem;color:var(--slate-muted);">{r.distanceKm} km</span></td>
                   <td style="font-variant-numeric:tabular-nums;">{r.firstBus}</td>
                   <td style="font-variant-numeric:tabular-nums;">{r.lastBus}</td>
@@ -90,7 +119,7 @@ if (guide.faq?.length) {
             </tbody>
           </table>
         </div>
-        <p style="font-size:0.82rem;color:var(--slate-muted);margin-top:0.6rem;">Timings and fares are from published {state.corporation} schedules and change with season; confirm with the depot counter before travel.</p>
+        <p style="font-size:0.82rem;color:var(--slate-muted);margin-top:0.6rem;">Timings and fares are indicative 2026 {state.corporation} ranges from published schedules and change with season; confirm with the depot counter before travel.</p>
       </section>
     )}
 
@@ -153,4 +182,26 @@ if (guide.faq?.length) {
       </section>
     )}
   </div>
+
+  <script>
+    const ttInput = document.getElementById('timetable-route-filter') as HTMLInputElement | null;
+    if (ttInput) {
+      const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('.timetable-route-row'));
+      const countEl = document.getElementById('timetable-filter-count');
+      const emptyEl = document.getElementById('timetable-filter-empty');
+      const total = rows.length;
+      ttInput.addEventListener('input', () => {
+        const q = ttInput.value.toLowerCase().trim();
+        let shown = 0;
+        for (const row of rows) {
+          const hay = row.getAttribute('data-search') || '';
+          const match = !q || hay.includes(q);
+          row.style.display = match ? '' : 'none';
+          if (match) shown++;
+        }
+        if (countEl) countEl.textContent = `Showing ${shown} of ${total} routes`;
+        if (emptyEl) emptyEl.style.display = shown === 0 ? 'block' : 'none';
+      });
+    }
+  </script>
 </Base>
