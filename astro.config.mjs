@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { SITE } from './src/config/states.mjs';
+import { finalLinks, isRedirected } from './scripts/redirects.mjs';
 
 // Same shape as gsrtc-landing's config, and for the same reasons — see that project's
 // astro.config.mjs for the full Cloudflare Pages history behind these two settings. `'file'`
@@ -13,6 +14,7 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
+      filter: (page) => !isRedirected(page),
       serialize(item) {
         const path = new URL(item.url).pathname.replace(/\/$/, '') || '/';
         if (path === '/') { item.priority = 1.0; item.changefreq = 'daily'; }
@@ -21,5 +23,6 @@ export default defineConfig({
         return item;
       },
     }),
+    finalLinks(SITE),
   ],
 });

@@ -19,7 +19,7 @@ All telephone numbers, bus depot helplines, and station master desks are verifie
 - [Kerala — KSRTC Bus Stand Enquiry & Route Timetables](https://rtc.shivrajsinh.in/kerala)
 - [Andhra Pradesh — APSRTC Bus Stand Helpline & Schedules](https://rtc.shivrajsinh.in/andhra-pradesh)
 - [Telangana — TGSRTC Bus Stand Contact & City/Intercity Routes](https://rtc.shivrajsinh.in/telangana)
-- [Haryana — Haryana Roadways Depots & Time Table](https://rtc.shivrajsinh.in/haryana)
+- [Haryana — Haryana Roadways Depots & Time Table](https://haryana.shivrajsinh.in/)
 - [Himachal Pradesh — HRTC Himachal Roadways Contacts & Hill Routes](https://rtc.shivrajsinh.in/himachal-pradesh)
 - [Uttarakhand — UTC Roadways Station Master Desks & Char Dham Routes](https://rtc.shivrajsinh.in/uttarakhand)
 - [Punjab — PUNBUS & PRTC Enquiry Directory & Intercity Routes](https://rtc.shivrajsinh.in/punjab)
