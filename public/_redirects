@@ -2,7 +2,7 @@
 # scripts/redirects.mjs reads this file at build time: these URLs leave the sitemap and links to them point at the new address.
 # /haryana/yamunanagar-bus-station-contact-number stays here: the new site has no page for it.
 /haryana https://haryana.shivrajsinh.in/ 301
-/haryana/routes https://haryana.shivrajsinh.in/routes 301
+/haryana/routes https://haryana.shivrajsinh.in/time-table 301
 /haryana/haryana-roadways-bus-timetable https://haryana.shivrajsinh.in/time-table 301
 /haryana/haryana-roadways-bus-fare https://haryana.shivrajsinh.in/fare 301
 /haryana/haryana-roadways-helpline-number https://haryana.shivrajsinh.in/helpline 301
