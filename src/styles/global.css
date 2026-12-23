@@ -1469,6 +1469,8 @@ header.site-header {
 .guide-body li { margin-bottom: 0.5rem; }
 .guide-body table { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; font-size: 0.95rem; }
 .guide-body th, .guide-body td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+.guide-body td { overflow-wrap: anywhere; }
+.guide-body td:first-child { overflow-wrap: normal; }
 .guide-body th { background: var(--bg-surface); }
 .guide-body .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; margin: 0 0 1.25rem; }
 .guide-body .call-btns a { display: inline-block; background: var(--primary-blue); color: #fff; font-weight: 600; text-decoration: none; padding: 0.65rem 1rem; border-radius: var(--radius-sm); }

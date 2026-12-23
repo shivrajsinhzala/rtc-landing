@@ -24,16 +24,15 @@ const jsonLd = [
     <div class="guide-body">
       <p><strong>Quick answer:</strong> find the corporation named on your ticket in the table and open its official page. A bus PNR works only on the site of the corporation that runs the bus. Some ask for a mobile number as well, and some call the PNR a ticket number.</p>
     </div>
-    <div class="table-container">
-      <table class="depot-table" id="pnr-table">
-        <thead><tr><th scope="col">State</th><th scope="col">What you need</th><th scope="col">Official page</th><th scope="col">Our guide</th></tr></thead>
+    <div class="guide-body">
+      <table id="pnr-table">
+        <thead><tr><th scope="col">State and our guide</th><th scope="col">What you need</th><th scope="col">Official page</th></tr></thead>
         <tbody>
           {PNR_TABLE.map((r) => (
             <tr>
-              <td class="depot-name-cell"><b>{r.state}</b><br />{r.corp}</td>
+              <td>{r.guide ? <a href={r.guide}><b>{r.state}</b> ({r.corp})</a> : <span><b>{r.state}</b> ({r.corp})</span>}</td>
               <td>{r.needs}</td>
               <td><a href={r.official} target="_blank" rel="noopener">{r.page}</a></td>
-              <td>{r.guide ? <a href={r.guide}>{r.corp} PNR guide</a> : 'None yet'}</td>
             </tr>
           ))}
         </tbody>
