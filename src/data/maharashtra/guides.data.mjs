@@ -9,6 +9,8 @@
  * - MSRTC Central Helpline: 1800-22-1250 (24x7 Toll-Free)
  */
 
+import { PNR } from '../pnr.data.mjs';
+
 export const GUIDES = [
   {
     slug: 'msrtc-helpline-number',
@@ -165,4 +167,5 @@ export const GUIDES = [
       { q: 'Do MSRTC night buses run between major cities?', a: 'Yes, overnight ordinary express, Shivshahi, and sleeper buses operate continuously on routes such as Mumbai to Kolhapur, Pune to Nagpur, and Mumbai to Ratnagiri.' },
     ],
   },
+  ...PNR['maharashtra'],
 ];

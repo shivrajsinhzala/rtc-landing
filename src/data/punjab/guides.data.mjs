@@ -4,6 +4,8 @@
  * Sourced directly from official Punjab Roadways & PUNBUS records (https://punbusonline.com).
  */
 
+import { PNR } from '../pnr.data.mjs';
+
 export const GUIDES = [
   {
     slug: 'punbus-helpline-number',
@@ -38,7 +40,7 @@ export const GUIDES = [
     faq: [
       { q: 'What is the PUNBUS customer care telephone number?', a: 'The primary customer care phone number for PUNBUS in Punjab is 0172-2704790, assisted by control room line 0172-2704023.' },
       { q: 'How can I enquire about bus delays or departure platform numbers?', a: 'You can call the 24x7 control line at 0172-2704790 or check the direct platform inquiry counters listed under each district bus station.' },
-      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Log in to punbusonline.com with your PNR, navigate to Manage Bookings, and select Cancel Ticket. Refunds are credited to the original payment mode.' }
+      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Open Cancellation on punbusonline.com and enter the PNR and ticket number. For a late refund, email the depot named on your ticket first.' }
     ]
   },
   {
@@ -159,4 +161,5 @@ export const GUIDES = [
       }
     ]
   },
+  ...PNR['punjab'],
 ];

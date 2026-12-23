@@ -4,6 +4,8 @@
  * Sourced directly from official Andhra Pradesh State Road Transport Corporation records (https://apsrtconline.in).
  */
 
+import { PNR } from '../pnr.data.mjs';
+
 export const GUIDES = [
   {
     slug: 'apsrtc-helpline-number',
@@ -38,7 +40,7 @@ export const GUIDES = [
     faq: [
       { q: 'What is the APSRTC customer care telephone number?', a: 'The primary customer care phone number for APSRTC in Andhra Pradesh is 0866-2570005, assisted by control room line 0866-2523926.' },
       { q: 'How can I enquire about bus delays or departure platform numbers?', a: 'You can call the 24x7 control line at 0866-2570005 or check the direct platform inquiry counters listed under each district bus station.' },
-      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Log in to apsrtconline.in with your PNR, navigate to Manage Bookings, and select Cancel Ticket. Refunds are credited to the original payment mode.' }
+      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Open Cancel Ticket on apsrtconline.in and enter the ticket number, UID number and mobile number from your ticket.' }
     ]
   },
   {
@@ -165,4 +167,5 @@ export const GUIDES = [
       }
     ]
   },
+  ...PNR['andhra-pradesh'],
 ];

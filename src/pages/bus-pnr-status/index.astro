@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { PNR_TABLE } from '../../data/pnr.data.mjs';
+
+const title = 'Bus PNR Status: Official Check Page for Every State';
+const description = 'Check bus PNR status on the right official page: UPSRTC, MSRTC, KSRTC, TNSTC, APSRTC, TGSRTC, HRTC, UTC, PUNBUS and GSRTC, and what each one asks for.';
+const breadcrumbs = [{ label: 'Bus PNR status', href: '/bus-pnr-status' }];
+const faq = [
+  { q: 'Is there one website for all state bus PNRs?', a: 'No official one that we know of. Each state corporation keeps its own bookings, so a PNR works only on the site of the corporation that runs the bus.' },
+  { q: 'I booked on RedBus or AbhiBus. Which PNR do I use?', a: 'Look for the corporation\'s own PNR or ticket number on the ticket, next to the app\'s booking ID. Uttarakhand says its page accepts such tickets. For other states, check in the app first.' },
+  { q: 'Can I track a bus by PNR?', a: 'Usually not directly. A PNR belongs to the booking system, and most live maps search by bus number or service number. Tamil Nadu has Know Your Bus, UP has Know Your Bus Details, and for Gujarat ST buses our ST Tracker searches by PNR.' },
+  { q: 'Can I check a bus PNR on the railway PNR site?', a: 'No. Train PNRs and state bus PNRs are separate systems.' },
+  { q: 'Is it safe to enter my PNR on any website?', a: 'Use the official page. On some sites a ticket number and phone number are enough to open or cancel a booking, so do not post a photo of your ticket or share the number.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base title={title} description={description} path="/bus-pnr-status" breadcrumbs={breadcrumbs} jsonLd={jsonLd}>
+  <div class="wrap" style="padding-top:1.5rem;padding-bottom:3rem;">
+    <h1 style="margin-bottom:1rem;">Bus PNR status: the official page for each state</h1>
+    <div class="guide-body">
+      <p><strong>Quick answer:</strong> find the corporation named on your ticket in the table and open its official page. A bus PNR works only on the site of the corporation that runs the bus. Some ask for a mobile number as well, and some call the PNR a ticket number.</p>
+    </div>
+    <div class="table-container">
+      <table class="depot-table" id="pnr-table">
+        <thead><tr><th scope="col">State</th><th scope="col">What you need</th><th scope="col">Official page</th><th scope="col">Our guide</th></tr></thead>
+        <tbody>
+          {PNR_TABLE.map((r) => (
+            <tr>
+              <td class="depot-name-cell"><b>{r.state}</b><br />{r.corp}</td>
+              <td>{r.needs}</td>
+              <td><a href={r.official} target="_blank" rel="noopener">{r.page}</a></td>
+              <td>{r.guide ? <a href={r.guide}>{r.corp} PNR guide</a> : 'None yet'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <AdSlot slotId="5213571252" label="Advertisement" />
+
+    <div class="guide-body">
+      <h2>Where is the PNR on a bus ticket?</h2>
+      <p>It is in the confirmation SMS, the email and at the top part of most e-tickets. The name changes by state:</p>
+      <ul>
+        <li><b>PNR</b>: UP, Tamil Nadu, Karnataka, Kerala, Uttarakhand, Punjab, Gujarat.</li>
+        <li><b>Ticket number</b>: Andhra Pradesh, Telangana, Himachal Pradesh.</li>
+        <li><b>PNR and ticket number together</b>: Punjab uses two boxes. Kerala, and Karnataka's View Booking page, join them with a hyphen, like 123456-87654.</li>
+      </ul>
+      <h2>No PNR? These states can still find your ticket</h2>
+      <ul>
+        <li><a href="/tamil-nadu/tnstc-pnr-status">Tamil Nadu</a>: booking date with mobile number or email.</li>
+        <li><a href="/karnataka/ksrtc-pnr-status">Karnataka</a>: mobile number or email.</li>
+        <li><a href="/kerala/kerala-ksrtc-pnr-status">Kerala</a>: phone, email or the payment gateway transaction ID.</li>
+        <li><a href="/himachal-pradesh/hrtc-pnr-status">Himachal Pradesh</a>: booking date with mobile number or email.</li>
+        <li><a href="/uttar-pradesh/upsrtc-pnr-status">Uttar Pradesh</a>: mobile number with an OTP, under Reprint Booked eTicket.</li>
+      </ul>
+      <h2>PNR not found: what to check</h2>
+      <ol>
+        <li>Is it the right corporation? Karnataka and Kerala both use the name KSRTC but have separate sites.</li>
+        <li>Did you enter the travel app's booking ID in place of the PNR?</li>
+        <li>Is the mobile number the one given at booking? A family member may have used theirs.</li>
+        <li>Did the payment fail? Then there may be no PNR at all. Look for Transaction Status before you pay again.</li>
+      </ol>
+      <h2>Gujarat ST bus by PNR</h2>
+      <p>For GSRTC buses you can go from PNR to bus number. See <a href="https://gsrtc.shivrajsinh.in/gsrtc-online-booking-pnr-tracking">GSRTC PNR status and bus tracking</a>.</p>
+      <p><strong>About this page:</strong> this is an independent guide. We opened each official page on 24 December 2026 and noted what it asks for; we did not look up live tickets. Rajasthan's booking site showed a maintenance notice that day, so there is no guide for it yet.</p>
+    </div>
+
+    <section style="margin:2.5rem 0;" aria-labelledby="pnr-faq">
+      <h2 class="section-title" id="pnr-faq" style="font-size:1.45rem;margin-bottom:1rem;">Questions people ask</h2>
+      <div class="faq-group">
+        {faq.map(({ q, a }) => (<details class="faq-item"><summary>{q}</summary><div class="faq-answer"><p>{a}</p></div></details>))}
+      </div>
+    </section>
+    <AdSlot slotId="4042767848" label="Sponsored" lazy={true} />
+  </div>
+</Base>

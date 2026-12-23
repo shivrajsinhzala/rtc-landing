@@ -4,6 +4,8 @@
  * Sourced directly from official Karnataka State Road Transport Corporation records (https://ksrtc.in).
  */
 
+import { PNR } from '../pnr.data.mjs';
+
 export const GUIDES = [
   {
     slug: 'ksrtc-helpline-number',
@@ -38,7 +40,7 @@ export const GUIDES = [
     faq: [
       { q: 'What is the KSRTC customer care telephone number?', a: 'The primary customer care phone number for KSRTC in Karnataka is 080-26252625, assisted by control room line 080-49596666.' },
       { q: 'How can I enquire about bus delays or departure platform numbers?', a: 'You can call the 24x7 control line at 080-26252625 or check the direct platform inquiry counters listed under each district bus station.' },
-      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Log in to ksrtc.in with your PNR, navigate to Manage Bookings, and select Cancel Ticket. Refunds are credited to the original payment mode.' }
+      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Open Cancel Ticket on ksrtc.in and enter the PNR and ticket number joined by a hyphen, for example 123456-87654.' }
     ]
   },
   {
@@ -160,4 +162,5 @@ export const GUIDES = [
       }
     ]
   },
+  ...PNR['karnataka'],
 ];

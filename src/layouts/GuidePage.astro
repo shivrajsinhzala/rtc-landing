@@ -26,6 +26,7 @@ const stateRoutes = isTimetable
       .sort((a: any, b: any) => a.originCity.localeCompare(b.originCity) || a.destinationCity.localeCompare(b.destinationCity))
   : [];
 const isTracking = guide.slug.endsWith('-bus-tracking');
+const isPnr = guide.slug.endsWith('-pnr-status');
 const trackRoutes = isTracking ? ROUTES.filter((r: any) => r.stateId === state.slug).slice(0, 8) : [];
 const byOrigin = new Map<string, any[]>();
 for (const r of stateRoutes) {
@@ -53,7 +54,7 @@ if (guide.faq?.length) {
     <p><a href={`/${state.slug}`} style="font-weight:600;color:var(--primary-blue);">&larr; All {state.name} bus info</a></p>
     <h1 set:html={guide.h1} style="margin-top:0.5rem;margin-bottom:1.5rem;" />
     
-    <div class:list={{ 'guide-body': guide.slug.endsWith('-bus-tracking') }}>
+    <div class:list={{ 'guide-body': isTracking || isPnr }}>
       <Fragment set:html={guide.bodyHtml} />
     </div>
 
@@ -159,10 +160,10 @@ if (guide.faq?.length) {
       </section>
     )}
 
-    {(isTimetable || isTracking) && depots.length > 0 && (
+    {(isTimetable || isTracking || isPnr) && depots.length > 0 && (
       <section aria-labelledby="depot-list-heading" style="margin:2rem 0;">
-        <h2 class="section-title" id="depot-list-heading" style="font-size:1.35rem;margin-bottom:0.35rem;">{isTracking ? `Bus not showing? ${state.corporation} bus stand enquiry numbers` : `Confirm today's timings: ${state.corporation} bus stand enquiry numbers`}</h2>
-        <p class="section-subtitle" style="margin-bottom:0.75rem;">{isTracking ? 'Call the stand you are boarding from and ask whether your bus has left.' : 'Departure slots shift with depot rosters, so the counter at your starting bus stand is the fastest way to confirm a bus.'}{isTimetable && ` Helpline: ${state.helpline.primary}.`}</p>
+        <h2 class="section-title" id="depot-list-heading" style="font-size:1.35rem;margin-bottom:0.35rem;">{isPnr ? `Need a person? ${state.corporation} bus stand enquiry numbers` : isTracking ? `Bus not showing? ${state.corporation} bus stand enquiry numbers` : `Confirm today's timings: ${state.corporation} bus stand enquiry numbers`}</h2>
+        <p class="section-subtitle" style="margin-bottom:0.75rem;">{isPnr ? 'Keep your PNR and travel date ready when you call the stand you are boarding from.' : isTracking ? 'Call the stand you are boarding from and ask whether your bus has left.' : 'Departure slots shift with depot rosters, so the counter at your starting bus stand is the fastest way to confirm a bus.'}{isTimetable && ` Helpline: ${state.helpline.primary}.`}</p>
         <ul class="sibling-grid">
           {depots.map((d) => (
             <li><a class="sibling-link" href={d.href}>{d.name}{d.phone ? ` · ${d.phone}` : ''}</a></li>
@@ -225,16 +226,3 @@ if (guide.faq?.length) {
     }
   </script>
 </Base>
-
-<style is:global>
-  .guide-body { max-width: 760px; line-height: 1.7; }
-  .guide-body p { margin: 0 0 1rem; }
-  .guide-body h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; }
-  .guide-body ol, .guide-body ul { margin: 0 0 1rem; padding-left: 1.4rem; }
-  .guide-body li { margin-bottom: 0.5rem; }
-  .guide-body table { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; font-size: 0.95rem; }
-  .guide-body th, .guide-body td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
-  .guide-body th { background: var(--bg-surface); }
-  .guide-body .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; margin: 0 0 1.25rem; }
-  .guide-body .call-btns a { display: inline-block; background: var(--primary-blue); color: #fff; font-weight: 600; text-decoration: none; padding: 0.65rem 1rem; border-radius: var(--radius-sm); }
-</style>

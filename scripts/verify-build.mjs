@@ -138,6 +138,7 @@ const corePages = [
   { path: '/states', label: 'State RTCs Directory' },
   { path: '/timetables', label: 'National Timetables Directory' },
   { path: '/emergency', label: 'Emergency & Highway Helplines' },
+  { path: '/bus-pnr-status', label: 'Bus PNR status by state' },
 ];
 
 for (const p of corePages) {

@@ -4,6 +4,8 @@
  * Sourced directly from official Uttarakhand Transport Corporation records (https://utc.uk.gov.in).
  */
 
+import { PNR } from '../pnr.data.mjs';
+
 export const GUIDES = [
   {
     slug: 'utc-helpline-number',
@@ -38,7 +40,7 @@ export const GUIDES = [
     faq: [
       { q: 'What is the UTC customer care telephone number?', a: 'The primary customer support phone number for UTC in Uttarakhand is 8476007605, assisted by control room line 0135-2623435.' },
       { q: 'How can I enquire about bus delays or departure platform numbers?', a: 'You can call the helpdesk at 8476007605 / 0135-2623435 or check the direct platform inquiry counters listed under each district bus station.' },
-      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Log in to utconline.uk.gov.in with your PNR, navigate to Manage Bookings, and select Cancel Ticket. Refunds are credited to the original payment mode.' }
+      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Use Cancel Ticket on utconline.uk.gov.in if you booked there. If you booked in another app, cancel in that app.' }
     ]
   },
   {
@@ -123,5 +125,6 @@ export const GUIDES = [
       { q: 'Do UTC buses operate 24 hours a day?', a: 'Yes, high-density intercity corridors and interstate express routes have regular 24x7 operations including night sleeper services.' },
       { q: 'What should I do if a scheduled bus is running late?', a: 'Contact the station master desk at your boarding terminal or call the UTC helpdesk at 8476007605.' }
     ]
-  }
+  },
+  ...PNR['uttarakhand'],
 ];

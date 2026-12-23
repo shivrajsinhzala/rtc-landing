@@ -4,6 +4,8 @@
  * Sourced directly from official Tamil Nadu State Transport Corporation & SETC records (https://www.tnstc.in).
  */
 
+import { PNR } from '../pnr.data.mjs';
+
 export const GUIDES = [
   {
     slug: 'tnstc-helpline-number',
@@ -38,7 +40,7 @@ export const GUIDES = [
     faq: [
       { q: 'What is the TNSTC customer care telephone number?', a: 'The primary customer care phone number for TNSTC in Tamil Nadu is 9513508001, assisted by control room line 044-24796070.' },
       { q: 'How can I enquire about bus delays or departure platform numbers?', a: 'You can call the 24x7 control line at 9513508001 or check the direct platform inquiry counters listed under each district bus station.' },
-      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Log in to tnstc.in with your PNR, navigate to Manage Bookings, and select Cancel Ticket. Refunds are credited to the original payment mode.' }
+      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Use Cancel Ticket in the Services menu on tnstc.in. For refund questions, call 7825812626 (toll free).' }
     ]
   },
   {
@@ -160,4 +162,5 @@ export const GUIDES = [
       }
     ]
   },
+  ...PNR['tamil-nadu'],
 ];
