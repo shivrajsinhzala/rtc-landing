@@ -2,6 +2,7 @@
 import Base from './Base.astro';
 import AdSlot from './../components/AdSlot.astro';
 import { ROUTES } from '../data/routes.data.mjs';
+import { TRACKING } from '../data/tracking.mjs';
 import { priceNumber } from '../lib/schedule.mjs';
 
 interface Stand { label: string; numbers: string[]; }
@@ -24,6 +25,7 @@ interface Props {
 
 const { state, depot, cityName, path, siblingLinks, hubHref } = Astro.props;
 const { stands } = depot;
+const tracking = (TRACKING as any)[state.slug];
 const multi = stands.length > 1;
 const tel = (n: string) => n.replace(/[^0-9]/g, '');
 const alias = depot.alsoKnownAs ? ` (${depot.region} division HQ, also known as ${depot.alsoKnownAs})` : '';
@@ -374,6 +376,10 @@ const jsonLd = [
         </a>
       </div>
     </section>
+
+    {tracking && (
+      <p style="margin:0 0 1.5rem;">Already waiting for the bus? See <a href={tracking.href} style="font-weight:600;color:var(--primary-blue);">{tracking.label}</a>.</p>
+    )}
 
     <!-- Above-The-Fold Ad Slot -->
     <AdSlot slotId="2791501592" label="Advertisement" />

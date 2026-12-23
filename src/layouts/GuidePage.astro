@@ -25,6 +25,8 @@ const stateRoutes = isTimetable
       .map((r: any) => ({ ...r, sched: deriveSchedule(r) }))
       .sort((a: any, b: any) => a.originCity.localeCompare(b.originCity) || a.destinationCity.localeCompare(b.destinationCity))
   : [];
+const isTracking = guide.slug.endsWith('-bus-tracking');
+const trackRoutes = isTracking ? ROUTES.filter((r: any) => r.stateId === state.slug).slice(0, 8) : [];
 const byOrigin = new Map<string, any[]>();
 for (const r of stateRoutes) {
   if (!byOrigin.has(r.originCity)) byOrigin.set(r.originCity, []);
@@ -54,6 +56,22 @@ if (guide.faq?.length) {
     <div class:list={{ 'guide-body': guide.slug.endsWith('-bus-tracking') }}>
       <Fragment set:html={guide.bodyHtml} />
     </div>
+
+    {trackRoutes.length > 0 && (
+      <div class="guide-body">
+        <h2>First and last bus on popular {state.corporation} routes</h2>
+        <p>Before you worry about a missing bus, check that it is still due. These timings are indicative, so confirm at the counter.</p>
+        <table>
+          <thead><tr><th scope="col">Route</th><th scope="col">First bus</th><th scope="col">Last bus</th></tr></thead>
+          <tbody>
+            {trackRoutes.map((r: any) => (
+              <tr><td><a href={`/${r.stateId}/routes/${r.slug}`}>{r.originCity} to {r.destinationCity}</a></td><td>{r.firstBus}</td><td>{r.lastBus}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p><a href={`/${state.slug}/routes`}>All {state.name} routes and timings</a></p>
+      </div>
+    )}
 
     {isTimetable && stateRoutes.length > 0 && (
       <section aria-labelledby="corridor-table-heading" style="margin:2rem 0;">
@@ -141,10 +159,10 @@ if (guide.faq?.length) {
       </section>
     )}
 
-    {isTimetable && depots.length > 0 && (
+    {(isTimetable || isTracking) && depots.length > 0 && (
       <section aria-labelledby="depot-list-heading" style="margin:2rem 0;">
-        <h2 class="section-title" id="depot-list-heading" style="font-size:1.35rem;margin-bottom:0.35rem;">Confirm today's timings: {state.corporation} bus stand enquiry numbers</h2>
-        <p class="section-subtitle" style="margin-bottom:0.75rem;">Departure slots shift with depot rosters, so the counter at your starting bus stand is the fastest way to confirm a bus. Helpline: {state.helpline.primary}.</p>
+        <h2 class="section-title" id="depot-list-heading" style="font-size:1.35rem;margin-bottom:0.35rem;">{isTracking ? `Bus not showing? ${state.corporation} bus stand enquiry numbers` : `Confirm today's timings: ${state.corporation} bus stand enquiry numbers`}</h2>
+        <p class="section-subtitle" style="margin-bottom:0.75rem;">{isTracking ? 'Call the stand you are boarding from and ask whether your bus has left.' : 'Departure slots shift with depot rosters, so the counter at your starting bus stand is the fastest way to confirm a bus.'}{isTimetable && ` Helpline: ${state.helpline.primary}.`}</p>
         <ul class="sibling-grid">
           {depots.map((d) => (
             <li><a class="sibling-link" href={d.href}>{d.name}{d.phone ? ` · ${d.phone}` : ''}</a></li>

@@ -2,6 +2,7 @@
 import Base from './Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { ROUTES } from '../data/routes.data.mjs';
+import { TRACKING } from '../data/tracking.mjs';
 import { deriveSchedule, formatClock, formatDuration, formatRange } from '../lib/schedule.mjs';
 
 interface RouteFare {
@@ -41,6 +42,7 @@ interface Props {
 }
 
 const { route, state, path, siblingRoutes } = Astro.props;
+const tracking = (TRACKING as any)[state.slug];
 const {
   originCity,
   destinationCity,
@@ -290,6 +292,10 @@ const jsonLd = [
         )}
       </div>
     </section>
+
+    {tracking && (
+      <p style="margin:0 0 1.5rem;">Already waiting for the bus? See <a href={tracking.href} style="font-weight:600;color:var(--primary-blue);">{tracking.label}</a>.</p>
+    )}
 
     <!-- Above-The-Fold Ad Slot -->
     <AdSlot slotId="2791501592" label="Sponsored Advertisement" />
