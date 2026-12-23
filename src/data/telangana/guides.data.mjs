@@ -108,6 +108,7 @@ export const GUIDES = [
     h1: 'TGSRTC bus timetable, daily schedules & route frequency',
     bodyHtml: `
       <p>Comprehensive schedule reference for Telangana State Road Transport Corporation (TGSRTC) buses operating from central bus terminals and district transport hubs across Telangana.</p>
+      <p>Already waiting? See <a href="/telangana/tgsrtc-bus-tracking">how to track the bus live</a>.</p>
 
       <h2>Finding Bus Schedules</h2>
       <p>Depending on whether you need terminal platform timings or point-to-point highway schedules:</p>
@@ -124,5 +125,27 @@ export const GUIDES = [
       { q: 'Do TGSRTC buses operate 24 hours a day?', a: 'Yes, high-density intercity corridors and interstate express routes have regular 24x7 operations including night sleeper services.' },
       { q: 'What should I do if a scheduled bus is running late?', a: 'Contact the station master desk at your boarding terminal or call the central helpline at 040-69440000.' }
     ]
-  }
+  },
+  {
+    "slug": "tgsrtc-bus-tracking",
+    "navLabel": "TGSRTC bus tracking (Gamyam)",
+    "title": "TGSRTC Bus Tracking: Gamyam App by Bus or Service Number",
+    "description": "How to track a TGSRTC bus live in the Gamyam app by service number, bus number or route, which buses it covers in Hyderabad and districts, and what to do if it fails.",
+    "h1": "TGSRTC bus tracking with the Gamyam app",
+    "bodyHtml": "<div class=\"card\"><p style=\"margin:0 0 .5rem;font-weight:600;\">Official TGSRTC tracking app</p><div class=\"call-btns\"><a href=\"https://play.google.com/store/apps/details?id=com.tsrtc\" target=\"_blank\" rel=\"noopener\">Get TGSRTC Gamyam for Android</a></div></div>\n<p>TGSRTC buses are tracked in the official <strong>TGSRTC Gamyam</strong> app, for <a href=\"https://play.google.com/store/apps/details?id=com.tsrtc\" target=\"_blank\" rel=\"noopener\">Android</a> and <a href=\"https://apps.apple.com/in/app/tgsrtc-gamyam/id6459445191\" target=\"_blank\" rel=\"noopener\">iPhone</a>. You can search by the service number on your reservation ticket, by bus number, by route, or by the two stops you are travelling between. <a href=\"https://tgsrtc.telangana.gov.in/\" target=\"_blank\" rel=\"noopener\">The TGSRTC website</a> points passengers to this app for tracking.</p>\n<h2>Which TGSRTC buses can be tracked</h2>\n<table><tr><th>Where</th><th>Services named in the app listing</th></tr><tr><td>Districts and intercity</td><td>Express and above: Express, Deluxe, Super Luxury, Rajadhani, Garuda Plus</td></tr><tr><td>Hyderabad city</td><td>Metro Express, Metro Deluxe, Metro Luxury</td></tr><tr><td>Airport</td><td>Pushpak AC buses to Rajiv Gandhi International Airport</td></tr></table>\n<p>Palle Velugu village buses and City Ordinary buses are not named in the listing. If yours is one of those, do not wait on the app; ask at the bus stand.</p>\n<h2>How to track, step by step</h2>\n<ol><li>Open Gamyam and choose <strong>Hyderabad City</strong> or <strong>District</strong> services. They are separate, so a district bus will not appear under City.</li><li>With a reservation, search the <strong>service number</strong> on your ticket.</li><li>To meet someone, ask them for the <strong>bus number</strong> and search that.</li><li>Without either, search from stop to stop, or by route number to see every active trip on that route.</li><li>Open the bus to see its place on the map and the expected arrival time at your stop.</li></ol>\n<h2>When Gamyam shows nothing or times out</h2>\n<p>Reviews from November and December 2026 complain of time-outs, and of buses that never came although the app listed them. Treat the arrival time as a guide and keep a second source ready:</p>\n<ul><li>Switch between City and District and search again.</li><li>Call the TGSRTC call centre on <a href=\"tel:04069440000\">040-69440000</a>.</li><li>Call the stand you are boarding from: <a href=\"/telangana/hyderabad-bus-station-contact-number\">Hyderabad</a>, <a href=\"/telangana/warangal-bus-station-contact-number\">Warangal</a>, <a href=\"/telangana/karimnagar-bus-station-contact-number\">Karimnagar</a>, <a href=\"/telangana/nizamabad-bus-station-contact-number\">Nizamabad</a> or <a href=\"/telangana/khammam-bus-station-contact-number\">Khammam</a>.</li></ul>\n<h2>Know the schedule first</h2>\n<p>Check when the bus should leave before you look for it: <a href=\"/telangana/routes/hyderabad-to-warangal-bus-time-table\">Hyderabad to Warangal</a>, <a href=\"/telangana/routes/hyderabad-to-karimnagar-bus-time-table\">Hyderabad to Karimnagar</a>, <a href=\"/telangana/routes/hyderabad-to-vijayawada-bus-time-table\">Hyderabad to Vijayawada</a>, <a href=\"/telangana/routes/hyderabad-to-bengaluru-bus-time-table\">Hyderabad to Bengaluru</a> or the full <a href=\"/telangana/tgsrtc-bus-timetable\">TGSRTC timetable</a>.</p><p>This is an independent guide. We do not run a live tracker for TGSRTC; live positions come only from the official app or website linked here. Checked on 23 December 2026.</p>",
+    "faq": [
+      {
+        "q": "Which app is used to track TGSRTC buses?",
+        "a": "TGSRTC Gamyam, on Android and iPhone. The TGSRTC website points passengers to this app for tracking."
+      },
+      {
+        "q": "Can I track a TGSRTC bus by service number?",
+        "a": "Yes. The app tracks reservation buses by the service number printed on your ticket. You can also search by bus number, route or stops."
+      },
+      {
+        "q": "Does Gamyam show Hyderabad city buses?",
+        "a": "It covers Metro Express, Metro Deluxe, Metro Luxury and Pushpak airport buses. City Ordinary buses are not named in the app listing."
+      }
+    ]
+  },
 ];

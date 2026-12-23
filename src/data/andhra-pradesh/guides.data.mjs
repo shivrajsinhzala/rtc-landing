@@ -109,6 +109,7 @@ export const GUIDES = [
     h1: 'APSRTC bus timetable, daily schedules & route frequency',
     bodyHtml: `
       <p>Comprehensive schedule reference for Andhra Pradesh State Road Transport Corporation (APSRTC) buses operating from central bus terminals and district transport hubs across Andhra Pradesh.</p>
+      <p>Already waiting? See <a href="/andhra-pradesh/apsrtc-bus-tracking">how to track the bus live</a>.</p>
 
       <h2>Finding Bus Schedules</h2>
       <p>Depending on whether you need terminal platform timings or point-to-point highway schedules:</p>
@@ -125,5 +126,27 @@ export const GUIDES = [
       { q: 'Do APSRTC buses operate 24 hours a day?', a: 'Yes, high-density intercity corridors and interstate express routes have regular 24x7 operations including night sleeper services.' },
       { q: 'What should I do if a scheduled bus is running late?', a: 'Contact the station master desk at your boarding terminal or call the central helpline at 0866-2570005.' }
     ]
-  }
+  },
+  {
+    "slug": "apsrtc-bus-tracking",
+    "navLabel": "APSRTC bus tracking",
+    "title": "APSRTC Bus Tracking: Live Track by Service or Bus Number",
+    "description": "Track an APSRTC bus live by service number or vehicle number on the official APSRTC Live Track website or app, and what to do when it shows No Data Found.",
+    "h1": "APSRTC bus tracking by service number or bus number",
+    "bodyHtml": "<div class=\"card\"><p style=\"margin:0 0 .5rem;font-weight:600;\">Official APSRTC tracker, works in your browser</p><div class=\"call-btns\"><a href=\"https://apsrtclivetrack.com/\" target=\"_blank\" rel=\"noopener\">Open APSRTC Live Track</a></div></div>\n<p>To track an APSRTC bus, open <a href=\"https://apsrtclivetrack.com/\" target=\"_blank\" rel=\"noopener\">apsrtclivetrack.com</a>, type the service number printed on your ticket and press Search. If you have the number plate instead, tick <strong>By Vehicle No.</strong> first. The same service is available as the <a href=\"https://play.google.com/store/apps/details?id=com.ionicframework.apsrtclivetrack555011\" target=\"_blank\" rel=\"noopener\">APSRTC LIVE TRACK app</a> for Android and iPhone.</p>\n<h2>Where to find your APSRTC service number</h2>\n<p>The service number is not your ticket number or PNR. On a reservation ticket it is the number at the start of the <strong>Service Code/Name</strong> line. In the booking SMS it comes after <strong>SRVC NO</strong>. The tracker asks for this number, so keep the SMS handy at the boarding point.</p>\n<h2>Four ways to search on the tracker</h2>\n<table><tr><th>What you know</th><th>Which search to use</th></tr><tr><td>Service number from your ticket or SMS</td><td>Search by Service No.</td></tr><tr><td>Bus number plate</td><td>Search by Vehicle No.</td></tr><tr><td>Only the two towns</td><td>Search for buses between two locations</td></tr><tr><td>You want the schedule, not the position</td><td>Service Time Table, with an optional depot filter</td></tr></table>\n<p>There is also a separate search for airport services.</p>\n<h2>\"No Data Found\" or \"Service not available\": what to try</h2>\n<p>Recent Play Store reviews mention both messages, so seeing one does not mean your bus is cancelled. Try these in order:</p>\n<ol><li>Check that you typed the service number and not the ticket number.</li><li>Search by the two towns instead, then pick your service from the list.</li><li>If you are tracking for someone already on board, ask them for the number plate and search by vehicle number.</li><li>Call the bus stand you are boarding from. <a href=\"/andhra-pradesh/vijayawada-bus-station-contact-number\">Vijayawada</a>, <a href=\"/andhra-pradesh/visakhapatnam-bus-station-contact-number\">Visakhapatnam</a>, <a href=\"/andhra-pradesh/tirupati-bus-station-contact-number\">Tirupati</a> and <a href=\"/andhra-pradesh/guntur-bus-station-contact-number\">Guntur</a> have their own enquiry numbers.</li><li>Call the APSRTC call centre on <a href=\"tel:08662570005\">0866-2570005</a> with your ticket in hand.</li></ol>\n<p>The Play Store listing promises near-accurate timings for reservation buses. For a local bus without reservation, the bus stand is the safer source.</p>\n<h2>Check the timetable before you track</h2>\n<p>A bus that has not started yet has little to show. Compare the scheduled departure first: <a href=\"/andhra-pradesh/routes/vijayawada-to-hyderabad-bus-time-table\">Vijayawada to Hyderabad</a>, <a href=\"/andhra-pradesh/routes/vijayawada-to-visakhapatnam-bus-time-table\">Vijayawada to Visakhapatnam</a>, <a href=\"/andhra-pradesh/routes/tirupati-to-chennai-bus-time-table\">Tirupati to Chennai</a>, <a href=\"/andhra-pradesh/routes/tirupati-to-bengaluru-bus-time-table\">Tirupati to Bengaluru</a> or the full <a href=\"/andhra-pradesh/apsrtc-bus-timetable\">APSRTC timetable</a>.</p><p>This is an independent guide. We do not run a live tracker for APSRTC; live positions come only from the official app or website linked here. Checked on 23 December 2026.</p>",
+    "faq": [
+      {
+        "q": "Can I track an APSRTC bus by PNR?",
+        "a": "The official tracker asks for a service number or vehicle number, not a PNR. Your service number is on the Service Code/Name line of the ticket and after SRVC NO in the booking SMS."
+      },
+      {
+        "q": "Can I track an APSRTC bus without installing an app?",
+        "a": "Yes. apsrtclivetrack.com works in a phone or computer browser and has the service number, vehicle number and town-to-town searches."
+      },
+      {
+        "q": "Why is my APSRTC bus not showing?",
+        "a": "You may have typed the ticket number instead of the service number, the bus may not have started, or the tracker may have no data for it. Search by the two towns, then call your boarding bus stand or 0866-2570005."
+      }
+    ]
+  },
 ];

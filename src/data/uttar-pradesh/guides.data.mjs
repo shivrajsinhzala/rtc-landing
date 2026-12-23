@@ -133,6 +133,7 @@ export const GUIDES = [
       <p>UP Roadways (UPSRTC) runs scheduled services across more than 2,800 routes, and the
         reliable way to see today's timings is the corporation's own portal rather than a printed
         list that goes stale.</p>
+      <p>Already waiting? See <a href="/uttar-pradesh/upsrtc-bus-tracking">how to track the bus live</a>.</p>
       <h2>Check timings between two stations</h2>
       <p>On <a href="https://www.onlineupsrtc.co.in" rel="noopener">onlineupsrtc.co.in</a>, enter
         your <b>From</b> and <b>To</b> stations and the date — the availability search returns
@@ -149,6 +150,28 @@ export const GUIDES = [
       { q: 'How do I check the UPSRTC bus timetable?', a: 'Enter your two stations and date on the official portal onlineupsrtc.co.in — it lists every scheduled service with departure time, bus class and fare. To confirm a specific departure is running today, call that bus station\'s enquiry line.' },
       { q: 'Does UPSRTC have live bus tracking?', a: 'This site does not track live bus positions. For scheduled timings use the official portal onlineupsrtc.co.in, and for today\'s departures call the relevant bus station\'s enquiry number.' },
     ],
+  },
+  {
+    "slug": "upsrtc-bus-tracking",
+    "navLabel": "UPSRTC bus tracking (Margdarshi)",
+    "title": "UPSRTC Bus Tracking: Track UP Roadways Bus by Number",
+    "description": "Track a UP Roadways bus by bus number on the official Margdarshi website, see live arrivals at a bus stop, and what to do if you only have a PNR or it shows nothing.",
+    "h1": "UPSRTC bus tracking: how to track a UP Roadways bus",
+    "bodyHtml": "<div class=\"card\"><p style=\"margin:0 0 .5rem;font-weight:600;\">Official UPSRTC tracker, works in your browser</p><div class=\"call-btns\"><a href=\"https://margdarshi.upsrtcvlt.com/trackBus.html\" target=\"_blank\" rel=\"noopener\">Open Margdarshi: Track My Bus</a></div></div>\n<p>UP Roadways buses are tracked on <strong>Margdarshi</strong>, the site that opens when you press Track My Bus on <a href=\"https://upsrtc.up.gov.in/\" target=\"_blank\" rel=\"noopener\">upsrtc.up.gov.in</a>. Type the bus number, choose it from the list that drops down and press Track. No login is needed. You get the bus on a map and a list of its stops with the scheduled time (STA) and, when available, the expected time (ETA). There is also an <a href=\"https://play.google.com/store/apps/details?id=com.itspe.matis.upsrtc\" target=\"_blank\" rel=\"noopener\">Android app called UP-MARGDARSHI</a>.</p>\n<h2>Three tools on Margdarshi</h2>\n<table><tr><th>Tool</th><th>Use it when</th></tr><tr><td><a href=\"https://margdarshi.upsrtcvlt.com/trackBus.html\" target=\"_blank\" rel=\"noopener\">Track My Bus</a></td><td>You know the bus number, such as UP32 followed by letters and digits</td></tr><tr><td><a href=\"https://margdarshi.upsrtcvlt.com/live_arrival_departure.html\" target=\"_blank\" rel=\"noopener\">Live Arrival/Departure</a></td><td>You are waiting at a stop and want to see what is coming</td></tr><tr><td><a href=\"https://margdarshi.upsrtcvlt.com/travellerInformation.html\" target=\"_blank\" rel=\"noopener\">Buses Between Stops</a></td><td>You know only the two places and the date; you can filter by bus type</td></tr></table>\n<h2>Can you track a UPSRTC bus by PNR?</h2>\n<p>Not on Margdarshi: Track My Bus has one box, and it asks for the bus number. If you booked online and have only a PNR, use Buses Between Stops for your route and date, or Live Arrival/Departure for your boarding stop. Once someone is on board, ask them for the number plate. That is the quickest way for family to follow the trip.</p>\n<h2>If Margdarshi does not show your bus</h2>\n<p>Some passengers say in recent app reviews that no live bus appeared. If that happens:</p>\n<ol><li>Enter the number without spaces and pick it from the suggestions instead of typing all of it.</li><li>Use the website if the app fails, or the other way round.</li><li>Call the bus station you are leaving from: <a href=\"/uttar-pradesh/lucknow-bus-station-contact-number\">Lucknow</a>, <a href=\"/uttar-pradesh/kanpur-bus-station-contact-number\">Kanpur</a>, <a href=\"/uttar-pradesh/agra-bus-station-contact-number\">Agra</a>, <a href=\"/uttar-pradesh/varanasi-bus-station-contact-number\">Varanasi</a>, <a href=\"/uttar-pradesh/prayagraj-bus-station-contact-number\">Prayagraj</a> or <a href=\"/uttar-pradesh/gorakhpur-bus-station-contact-number\">Gorakhpur</a>.</li><li>Call the UPSRTC helpline on <a href=\"tel:18001802877\">1800-180-2877</a> (toll free).</li></ol>\n<h2>Check the departure time first</h2>\n<p>See when your bus is due before tracking it: <a href=\"/uttar-pradesh/routes/lucknow-to-delhi-bus-time-table\">Lucknow to Delhi</a>, <a href=\"/uttar-pradesh/routes/lucknow-to-kanpur-bus-time-table\">Lucknow to Kanpur</a>, <a href=\"/uttar-pradesh/routes/delhi-to-agra-bus-time-table\">Delhi to Agra</a>, <a href=\"/uttar-pradesh/routes/varanasi-to-prayagraj-bus-time-table\">Varanasi to Prayagraj</a> or the full <a href=\"/uttar-pradesh/upsrtc-bus-timetable\">UPSRTC timetable</a>.</p><p>This is an independent guide. We do not run a live tracker for UPSRTC; live positions come only from the official app or website linked here. Checked on 23 December 2026.</p>",
+    "faq": [
+      {
+        "q": "How can I track a UP Roadways bus by bus number?",
+        "a": "Open margdarshi.upsrtcvlt.com, choose Track My Bus, type the bus number, pick it from the list and press Track."
+      },
+      {
+        "q": "Can I track a UPSRTC bus by PNR number?",
+        "a": "Margdarshi asks for the bus number and has no PNR box. With only a PNR, use Buses Between Stops for your route and date, or Live Arrival/Departure for your boarding stop."
+      },
+      {
+        "q": "Is there an official UPSRTC bus tracking app?",
+        "a": "Yes, UP-MARGDARSHI on Google Play, published by UPSRTC. The Margdarshi website does the same job without an install."
+      }
+    ]
   },
 ];
 

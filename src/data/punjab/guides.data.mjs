@@ -107,6 +107,7 @@ export const GUIDES = [
     h1: 'Punjab Roadways, PUNBUS &amp; PRTC bus time table',
     bodyHtml: `
       <p>Comprehensive schedule reference for Punjab Roadways & PUNBUS (PUNBUS) buses operating from central bus terminals and district transport hubs across Punjab.</p>
+      <p>Already waiting? See <a href="/punjab/punbus-bus-tracking">how to track the bus live</a>.</p>
 
       <h2>Finding Bus Schedules</h2>
       <p>Depending on whether you need terminal platform timings or point-to-point highway schedules:</p>
@@ -123,5 +124,27 @@ export const GUIDES = [
       { q: 'Do PUNBUS buses operate 24 hours a day?', a: 'Yes, high-density intercity corridors and interstate express routes have regular 24x7 operations including night sleeper services.' },
       { q: 'What should I do if a scheduled bus is running late?', a: 'Contact the station master desk at your boarding terminal or call the central helpline at 0172-2704790.' }
     ]
-  }
+  },
+  {
+    "slug": "punbus-bus-tracking",
+    "navLabel": "PUNBUS & Punjab Roadways bus tracking",
+    "title": "PUNBUS Bus Tracking: Track Punjab Roadways Bus Live",
+    "description": "Track long-route PUNBUS buses live with the Punbus Tracker app, what it does and does not cover for Punjab Roadways and PRTC, and who to call when a bus is missing.",
+    "h1": "PUNBUS and Punjab Roadways bus tracking",
+    "bodyHtml": "<div class=\"card\"><p style=\"margin:0 0 .5rem;font-weight:600;\">Live tracking for long-route PUNBUS buses</p><div class=\"call-btns\"><a href=\"https://play.google.com/store/apps/details?id=com.punbus\" target=\"_blank\" rel=\"noopener\">Get Punbus Tracker for Android</a></div></div>\n<p>Long-route PUNBUS buses can be followed live in the <a href=\"https://play.google.com/store/apps/details?id=com.punbus\" target=\"_blank\" rel=\"noopener\">Punbus Tracker</a> app on Android. It shows where the bus is, the route it has followed, and expected arrival and departure times. Punjab has more than one state operator, so check whose bus you are taking before you rely on it.</p>\n<h2>Which Punjab bus are you taking?</h2>\n<table><tr><th>Operator</th><th>Live tracking</th></tr><tr><td>PUNBUS, long routes</td><td>Punbus Tracker app</td></tr><tr><td>PUNBUS or Punjab Roadways, short local routes</td><td>Not promised: the app describes itself as covering long-route buses</td></tr><tr><td>PRTC (Patiala, Bathinda and other PRTC depots)</td><td>Not mentioned in the Punbus Tracker listing. PRTC publishes a separate <a href=\"https://play.google.com/store/apps/details?id=com.pepsurtc.prtctimetable\" target=\"_blank\" rel=\"noopener\">PRTC Bus Time Table app</a>, which is for timings</td></tr></table>\n<p>Not sure? Look for the operator name on the bus or your ticket.</p>\n<h2>Tracking by PNR or bus number</h2>\n<p>The Punbus Tracker listing does not mention a PNR search. If you booked on <a href=\"https://www.punbusonline.com/\" target=\"_blank\" rel=\"noopener\">punbusonline.com</a>, find your bus by its route and departure time. To follow a relative's trip, ask for the number plate so you can be sure you are looking at the right bus.</p>\n<h2>If your bus is missing from the app</h2>\n<p>The app was rated 4.2 on Google Play when we checked, but one recent reviewer says some buses arrive without ever showing in it. An empty map does not mean the bus is cancelled.</p>\n<ol><li>Check the scheduled time on our <a href=\"/punjab/punbus-bus-timetable\">Punjab Roadways and PUNBUS timetable</a>.</li><li>Call the bus stand you are leaving from: <a href=\"/punjab/amritsar-bus-station-contact-number\">Amritsar</a>, <a href=\"/punjab/ludhiana-bus-station-contact-number\">Ludhiana</a>, <a href=\"/punjab/jalandhar-bus-station-contact-number\">Jalandhar</a>, <a href=\"/punjab/patiala-bus-station-contact-number\">Patiala</a>, <a href=\"/punjab/bathinda-bus-station-contact-number\">Bathinda</a> or <a href=\"/punjab/pathankot-bus-station-contact-number\">Pathankot</a>.</li><li>Call the PUNBUS helpline on <a href=\"tel:01722704790\">0172-2704790</a>.</li></ol>\n<h2>What is changing in 2026</h2>\n<p>In February 2026 Punjab <a href=\"https://www.rozanaspokesman.com/news/punjab/090226/punjab-approves-digital-ticketing-gps-tracking-for-state-run-bus-serv.html\" target=\"_blank\" rel=\"noopener\">approved digital ticketing with GPS tracking</a> for its state-run buses. We found no confirmation that passengers can use the new system yet, so Punbus Tracker is the one to use for now.</p>\n<h2>Popular routes to check</h2>\n<p><a href=\"/punjab/routes/delhi-to-amritsar-bus-time-table\">Delhi to Amritsar</a>, <a href=\"/punjab/routes/chandigarh-to-amritsar-bus-time-table\">Chandigarh to Amritsar</a>, <a href=\"/punjab/routes/delhi-to-ludhiana-bus-time-table\">Delhi to Ludhiana</a>, <a href=\"/punjab/routes/delhi-to-jalandhar-bus-time-table\">Delhi to Jalandhar</a> and <a href=\"/punjab/routes/patiala-to-chandigarh-bus-time-table\">Patiala to Chandigarh</a>.</p><p>This is an independent guide. We do not run a live tracker for PUNBUS, Punjab Roadways or PRTC; live positions come only from the official app or website linked here. Checked on 23 December 2026.</p>",
+    "faq": [
+      {
+        "q": "Can I track a Punjab Roadways bus live?",
+        "a": "Long-route PUNBUS buses can be tracked in the Punbus Tracker app on Android. Short local routes are not promised, so call the bus stand for those."
+      },
+      {
+        "q": "Does Punbus Tracker show PRTC buses?",
+        "a": "Its listing mentions only Punbus long-route buses. PRTC has a separate timetable app; for a running PRTC bus, call the depot or bus stand."
+      },
+      {
+        "q": "Can I track a PUNBUS bus by PNR?",
+        "a": "The app listing does not mention a PNR search. Look for your bus by route and departure time instead."
+      }
+    ]
+  },
 ];
