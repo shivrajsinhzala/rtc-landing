@@ -116,6 +116,7 @@ export const GUIDES = [
         <li><strong>Intercity Route Timetables:</strong> View our dedicated <a href="/karnataka/routes">Karnataka intercity bus routes directory</a> for departure intervals, distance, travel duration, and fare comparisons.</li>
         <li><strong>24x7 Customer Enquiry:</strong> Call the central helpline at <a href="tel:${'080-26252625'.replace(/[^0-9]/g, '')}">080-26252625</a> for live bus running updates.</li>
       </ul>
+      <p>Already waiting? See <a href="/karnataka/ksrtc-bus-tracking">how to track a KSRTC bus</a>.</p>
 
       <h2>Frequency & Night Bus Operations</h2>
       <p>Major intercity corridors operate high-frequency departures with buses departing every 15 to 30 minutes during peak daytime hours (06:00 AM to 10:00 PM). Overnight sleeper and luxury express services run regularly between commercial capitals and industrial centers.</p>`,
@@ -124,5 +125,39 @@ export const GUIDES = [
       { q: 'Do KSRTC buses operate 24 hours a day?', a: 'Yes, high-density intercity corridors and interstate express routes have regular 24x7 operations including night sleeper services.' },
       { q: 'What should I do if a scheduled bus is running late?', a: 'Contact the station master desk at your boarding terminal or call the central helpline at 080-26252625.' }
     ]
-  }
+  },
+  {
+    "slug": "ksrtc-bus-tracking",
+    "navLabel": "KSRTC bus tracking",
+    "title": "KSRTC Bus Tracking Karnataka: PNR, Live Location, App",
+    "description": "KSRTC bus tracking in Karnataka: no official live map is open yet. See what your PNR shows, how to find your bus number, and who to call if it is late.",
+    "h1": "KSRTC bus tracking in Karnataka: what works today",
+    "bodyHtml": "\n<p><strong>Quick answer:</strong> Karnataka KSRTC does not have a live bus map open to passengers yet. We looked on 23 December 2026: the menu on <a href=\"https://www.ksrtc.in/\" target=\"_blank\" rel=\"noopener\">ksrtc.in</a> has no tracking option and the official KSRTC AWATAR app does not list one. For now, use your ticket details, the bus stand and the helpline <a href=\"tel:08026252625\">080-26252625</a>. City buses in Bengaluru are different: they have the Namma BMTC app.</p>\n<h2>What you can check, and where</h2>\n<table><tr><th>You want to know</th><th>Where to look</th></tr><tr><td>Is my ticket confirmed?</td><td>PNR Enquiry in the KSRTC AWATAR app, or Booking Enquiry on ksrtc.in</td></tr><tr><td>Which bus is mine?</td><td>The message KSRTC sends before departure, if you get one; otherwise the bus stand enquiry counter</td></tr><tr><td>Has my bus left?</td><td>The bus stand it starts from, or the helpline</td></tr><tr><td>Where is a Bengaluru city bus?</td><td>The Namma BMTC app</td></tr></table>\n<h2>KSRTC bus tracking by PNR number</h2>\n<p>PNR Enquiry shows your booking, not the position of the bus. It is still worth opening before you travel, because it confirms the boarding point and time.</p><ol><li>Open KSRTC AWATAR on <a href=\"https://play.google.com/store/apps/details?id=com.ksrtc.awatar.new\" target=\"_blank\" rel=\"noopener\">Android</a> or <a href=\"https://apps.apple.com/in/app/ksrtc-awatar-2-0/id1250082402\" target=\"_blank\" rel=\"noopener\">iPhone</a>.</li><li>Choose PNR Enquiry and enter the number from your ticket.</li><li>Note the boarding point and departure time.</li><li>Call the bus stand if the bus is not at the platform by then.</li></ol>\n<h2>How to find your KSRTC bus number</h2>\n<p>One passenger wrote in December 2026 that KSRTC used to message the conductor's mobile number and the bus number in good time, but that the details now sometimes arrive only at the last minute. So keep checking your messages. If nothing has come 30 minutes before departure, ask at the enquiry counter for the vehicle number of your service.</p><p>With the conductor's number, a short call is the quickest way to learn where the bus is.</p>\n<h2>Tracking an Airavat, Ambaari or Rajahamsa bus</h2>\n<p>Premium buses follow the same rule: we found no separate official tracker for them. If you booked through a private booking site, open the trip there on the day of travel, as some of those sites show tracking for selected buses.</p>\n<h2>Can another app show KSRTC buses live?</h2>\n<p><a href=\"https://play.google.com/store/apps/details?id=com.trackmyksrtc.app\" target=\"_blank\" rel=\"noopener\">Track My Bus</a> is an independent Android app covering KSRTC, NWKRTC and KKRTC. It says clearly that it is not connected to them. It shows a live position only while riders on board share theirs, and otherwise a predicted one. It is new, with just over a thousand installs, so check whether the position is marked LIVE before you rely on it.</p>\n<h2>When will official KSRTC live tracking start?</h2>\n<p>It is planned. In January 2026 KSRTC was <a href=\"https://newsfirstprime.com/karnataka/real-time-bus-tracking-coming-to-ksrtc-passengers-to-get-live-updates-on-mobile-app-11017324\" target=\"_blank\" rel=\"noopener\">reported to be preparing a tracking system</a> for nearly 8,000 buses with a passenger app, expected by the end of March. In September 2026 a <a href=\"https://newskarnataka.com/mysuru/ksrtc-to-introduce-vehicle-tracking-in-mysuru/27092026/\" target=\"_blank\" rel=\"noopener\">second report</a> spoke of Mysuru city buses getting it by the end of the year. We found no announcement that either is open to passengers.</p>\n<h2>Karnataka KSRTC or Kerala KSRTC?</h2>\n<p>Both states use the name KSRTC, and many apps and videos about \"KSRTC live tracking\" are about Kerala. If your bus belongs to Kerala, read <a href=\"/kerala/kerala-ksrtc-bus-tracking\">Kerala KSRTC bus tracking</a> instead.</p>\n<h2>Bus late? Do this</h2>\n<ol><li>Confirm the boarding point on your ticket. Bengaluru has more than one KSRTC terminal.</li><li>Check the first and last bus times below.</li><li>Call KSRTC on <a href=\"tel:08026252625\">080-26252625</a>.</li><li>Call the stand where the bus starts, using the list below.</li></ol><div lang=\"kn\"><h2>KSRTC ಬಸ್ ಟ್ರ್ಯಾಕ್ ಮಾಡುವುದು ಹೇಗೆ? (ಕನ್ನಡ)</h2><ol><li>KSRTC ಬಸ್‌ಗಳಿಗೆ ಸದ್ಯ ಅಧಿಕೃತ ಲೈವ್ ಮ್ಯಾಪ್ ಇಲ್ಲ.</li><li>AWATAR ಆ್ಯಪ್‌ನಲ್ಲಿ PNR ಮೂಲಕ ನಿಮ್ಮ ಟಿಕೆಟ್ ವಿವರ ನೋಡಿ.</li><li>ಬಸ್ ತಡವಾದರೆ 080-26252625 ಗೆ ಕರೆ ಮಾಡಿ.</li></ol></div><p><strong>About this page:</strong> this is an independent guide and we do not run a live tracker for KSRTC. Apps, links and numbers were checked on 23 December 2026.</p>",
+    "faq": [
+      {
+        "q": "Can I track a Karnataka KSRTC bus live?",
+        "a": "Not on an official KSRTC map. We found no tracking option on ksrtc.in or in the KSRTC AWATAR listing on 23 December 2026."
+      },
+      {
+        "q": "Can I track a KSRTC bus by PNR number?",
+        "a": "A PNR shows your booking details, not the location of the bus. Use PNR Enquiry in the AWATAR app to confirm the boarding point and time."
+      },
+      {
+        "q": "How do I get my KSRTC bus number?",
+        "a": "Watch for the message sent before departure, or ask the enquiry counter at your boarding stand."
+      },
+      {
+        "q": "Is there an app for Bengaluru city buses?",
+        "a": "Yes, Namma BMTC, the official app for BMTC city buses. It does not cover KSRTC intercity buses."
+      },
+      {
+        "q": "Does the Chalo app show Karnataka KSRTC buses?",
+        "a": "The Chalo listing names Kerala KSRTC, not Karnataka KSRTC."
+      },
+      {
+        "q": "What is the KSRTC enquiry number?",
+        "a": "080-26252625 is shown at the top of ksrtc.in."
+      }
+    ]
+  },
 ];

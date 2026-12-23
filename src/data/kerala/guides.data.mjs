@@ -116,6 +116,7 @@ export const GUIDES = [
         <li><strong>Intercity Route Timetables:</strong> View our dedicated <a href="/kerala/routes">Kerala intercity bus routes directory</a> for departure intervals, distance, travel duration, and fare comparisons.</li>
         <li><strong>24x7 Customer Enquiry:</strong> Call the central helpline at <a href="tel:${'0471-2463799'.replace(/[^0-9]/g, '')}">0471-2463799</a> for live bus running updates.</li>
       </ul>
+      <p>Already waiting? See <a href="/kerala/kerala-ksrtc-bus-tracking">how to track a Kerala KSRTC bus</a>.</p>
 
       <h2>Frequency & Night Bus Operations</h2>
       <p>Major intercity corridors operate high-frequency departures with buses departing every 15 to 30 minutes during peak daytime hours (06:00 AM to 10:00 PM). Overnight sleeper and luxury express services run regularly between commercial capitals and industrial centers.</p>`,
@@ -124,5 +125,39 @@ export const GUIDES = [
       { q: 'Do Kerala RTC buses operate 24 hours a day?', a: 'Yes, high-density intercity corridors and interstate express routes have regular 24x7 operations including night sleeper services.' },
       { q: 'What should I do if a scheduled bus is running late?', a: 'Contact the station master desk at your boarding terminal or call the central helpline at 0471-2463799.' }
     ]
-  }
+  },
+  {
+    "slug": "kerala-ksrtc-bus-tracking",
+    "navLabel": "Kerala KSRTC bus tracking",
+    "title": "Kerala KSRTC Bus Tracking: Live Location on Chalo App",
+    "description": "Kerala KSRTC bus tracking with the Chalo app: see live location by route, Swift and Priyadarshini buses, what your PNR can do, and fixes if no bus shows.",
+    "h1": "Kerala KSRTC bus tracking: live location in the Chalo app",
+    "bodyHtml": "<div class=\"card\"><p style=\"margin:0 0 .5rem;font-weight:600;\">App with live Kerala KSRTC buses</p><div class=\"call-btns\"><a href=\"https://play.google.com/store/apps/details?id=app.zophop\" target=\"_blank\" rel=\"noopener\">Get Chalo for Android</a></div></div>\n<p><strong>Quick answer:</strong> install <strong>Chalo</strong> for <a href=\"https://play.google.com/store/apps/details?id=app.zophop\" target=\"_blank\" rel=\"noopener\">Android</a> or <a href=\"https://apps.apple.com/in/app/chalo-live-bus-tracking-app/id1607824800\" target=\"_blank\" rel=\"noopener\">iPhone</a>, select Kerala, and search your route or stop. Chalo is a private company that works with KSRTC, and its listing names Kerala KSRTC for live tracking and mobile tickets. Not every bus appears.</p>\n<h2>Chalo or Ente KSRTC Neo: which app do you need?</h2>\n<table><tr><th>App</th><th>Use it for</th></tr><tr><td>Chalo</td><td>Seeing where a bus is and when it should reach your stop</td></tr><tr><td>Ente KSRTC Neo-oprs</td><td>Reserving seats on long-distance and Swift buses</td></tr><tr><td>keralartc.com</td><td>Depot enquiry numbers and general information</td></tr></table>\n<h2>How to track a Kerala KSRTC bus</h2>\n<ol><li>Open Chalo and choose Kerala (KSRTC) as your place.</li><li>Allow location, or type the name of your stop.</li><li>Search your route or destination and pick your bus.</li><li>Look at the expected time at your stop, then check once more just before you leave.</li></ol>\n<h2>Can you track a KSRTC Swift bus?</h2>\n<p>Try Chalo first. In June 2024 Chalo's system was <a href=\"https://www.onmanorama.com/travel/travel-news/2024/06/25/ksrtc-chalo-app-live-ticket-booking-long-distance-buses.html\" target=\"_blank\" rel=\"noopener\">reported to be in use on KSRTC Swift buses</a> and at a few Thiruvananthapuram depots, before spreading further. We could not confirm that every Swift service is on the live map, so for a night bus also keep the depot number handy.</p>\n<h2>Tracking Priyadarshini buses</h2>\n<p>Since July 2026, Priyadarshini services are <a href=\"https://keralakaumudi.com/en/kerala/general/track-priyadarshini-buses-using-chalo-app-1778287\" target=\"_blank\" rel=\"noopener\">also in the Chalo app</a>, with location, route and expected arrival at the next stops. Select the bus route or service in the app.</p>\n<h2>Kerala KSRTC tracking with a PNR number</h2>\n<p>Your PNR belongs to the booking site, <a href=\"https://onlineksrtcswift.com/\" target=\"_blank\" rel=\"noopener\">onlineksrtcswift.com</a>, and the Ente KSRTC Neo app. We found no place on either to follow the bus on a map by PNR. Take the route and departure time from the ticket and look for that bus in Chalo.</p>\n<h2>Tracking by bus number</h2>\n<p>Kerala buses show a depot code and fleet number as well as the KL number plate. Chalo's listing describes finding a bus by route and stop, not by plate. The number is still useful at the enquiry desk, because it tells them which depot owns the bus.</p>\n<h2>Bus not showing in Chalo?</h2>\n<ol><li>Make sure the app is set to Kerala and not another city.</li><li>Search by your stop instead of the route.</li><li>Check that the bus is due, using the first and last bus times below.</li><li>Call KSRTC on <a href=\"tel:04712463799\">0471-2463799</a>, the number on keralartc.com.</li><li>Call the depot your bus starts from, using the list below.</li></ol>\n<h2>Kerala KSRTC or Karnataka KSRTC?</h2>\n<p>Both are called KSRTC. A bus with a KL number plate is from Kerala, and one with a KA plate is from Karnataka. If yours is run by Karnataka, Chalo will not list it; see <a href=\"/karnataka/ksrtc-bus-tracking\">Karnataka KSRTC bus tracking</a>.</p><div lang=\"ml\"><h2>കെഎസ്ആർടിസി ബസ് എവിടെയെന്ന് എങ്ങനെ അറിയാം?</h2><ol><li>Chalo ആപ്പ് തുറന്ന് Kerala തിരഞ്ഞെടുക്കുക.</li><li>റൂട്ടോ സ്റ്റോപ്പോ തിരയുക.</li><li>ബസിന്റെ സ്ഥാനവും എത്തുന്ന സമയവും നോക്കുക.</li><li>ബസ് കാണുന്നില്ലെങ്കിൽ 0471-2463799 എന്ന നമ്പറിൽ വിളിക്കുക.</li></ol></div><p><strong>About this page:</strong> this is an independent guide and we do not run a live tracker for KSRTC. App steps follow the Chalo listing and news reports, so a button may be named slightly differently on your phone. Apps, links and numbers were checked on 23 December 2026.</p>",
+    "faq": [
+      {
+        "q": "Which app shows Kerala KSRTC buses live?",
+        "a": "Chalo. Its listing names Kerala KSRTC for live bus tracking and mobile tickets."
+      },
+      {
+        "q": "Can I track a KSRTC Swift bus?",
+        "a": "Try Chalo. Its system has been used on Swift buses since 2024, but we could not confirm that every Swift service appears on the map."
+      },
+      {
+        "q": "Can I track a Kerala KSRTC bus with my PNR?",
+        "a": "We found no official map search by PNR. Use the route and departure time on your ticket to find the bus in Chalo."
+      },
+      {
+        "q": "Is Chalo an official KSRTC app?",
+        "a": "It is made by a private company, Chalo Mobility, which works with KSRTC. Seats are reserved in the separate Ente KSRTC Neo app."
+      },
+      {
+        "q": "Can I track Priyadarshini buses?",
+        "a": "Yes, they were added to the Chalo app in July 2026."
+      },
+      {
+        "q": "What is the Kerala KSRTC enquiry number?",
+        "a": "0471-2463799 is shown on keralartc.com. Each depot also has its own number."
+      }
+    ]
+  },
 ];

@@ -116,6 +116,7 @@ export const GUIDES = [
         <li><strong>Intercity Route Timetables:</strong> View our dedicated <a href="/tamil-nadu/routes">Tamil Nadu intercity bus routes directory</a> for departure intervals, distance, travel duration, and fare comparisons.</li>
         <li><strong>24x7 Customer Enquiry:</strong> Call the central helpline at <a href="tel:${'9513508001'.replace(/[^0-9]/g, '')}">9513508001</a> for live bus running updates.</li>
       </ul>
+      <p>Already waiting? See <a href="/tamil-nadu/tnstc-bus-tracking">how to track a TNSTC or SETC bus</a>.</p>
 
       <h2>Frequency & Night Bus Operations</h2>
       <p>Major intercity corridors operate high-frequency departures with buses departing every 15 to 30 minutes during peak daytime hours (06:00 AM to 10:00 PM). Overnight sleeper and luxury express services run regularly between commercial capitals and industrial centers.</p>`,
@@ -124,5 +125,39 @@ export const GUIDES = [
       { q: 'Do TNSTC buses operate 24 hours a day?', a: 'Yes, high-density intercity corridors and interstate express routes have regular 24x7 operations including night sleeper services.' },
       { q: 'What should I do if a scheduled bus is running late?', a: 'Contact the station master desk at your boarding terminal or call the central helpline at 9513508001.' }
     ]
-  }
+  },
+  {
+    "slug": "tnstc-bus-tracking",
+    "navLabel": "TNSTC & SETC bus tracking",
+    "title": "TNSTC & SETC Bus Tracking: PNR, Bus Number, Live App",
+    "description": "TNSTC and SETC bus tracking: use Know Your Bus with your PNR or trip code, see which buses show live in the Chennai apps, and what to do if yours does not.",
+    "h1": "TNSTC and SETC bus tracking by PNR, trip code or app",
+    "bodyHtml": "<div class=\"card\"><p style=\"margin:0 0 .5rem;font-weight:600;\">Official lookup for booked buses</p><div class=\"call-btns\"><a href=\"https://www.tnstc.in/OTRSOnline/preKnowYourConductor.do\" target=\"_blank\" rel=\"noopener\">Open Know Your Bus on tnstc.in</a></div></div>\n<p><strong>Quick answer:</strong> with a reservation, open <a href=\"https://www.tnstc.in/OTRSOnline/preKnowYourConductor.do\" target=\"_blank\" rel=\"noopener\">Know Your Bus</a> on the official site and enter your PNR. It looks up the bus for your booking; it is not a live map. Live maps exist for Chennai city buses in the Chennai One and Chennai Bus apps. For other TNSTC town and mofussil buses we found no official live tracker.</p>\n<h2>Which bus are you waiting for?</h2>\n<table><tr><th>Your bus</th><th>Best way to find it</th></tr><tr><td>SETC or TNSTC long distance, booked online</td><td>Know Your Bus with your PNR; also open any link in your ticket message</td></tr><tr><td>MTC city bus in Chennai</td><td>Chennai One or Chennai Bus app, live map</td></tr><tr><td>TNSTC town or mofussil bus, no booking</td><td>Bus stand enquiry number, listed below</td></tr></table>\n<h2>How to use Know Your Bus with your PNR</h2>\n<ol><li>Open Know Your Bus. It is also in the Services menu on tnstc.in.</li><li>Keep Search by PNR selected and enter the PNR from your ticket.</li><li>Press Get Details.</li><li>Try again closer to departure if nothing appears, since a bus may be assigned late.</li></ol><p>We opened the form but did not have a live booking to test it with, so we cannot promise exactly what it shows for every bus.</p>\n<h2>How to search by trip code</h2>\n<p>Choose <strong>Search by Tripcode</strong>, enter the booking date and the trip code on your ticket, then press Get Details. This helps when a relative has read you the trip code but not the PNR.</p>\n<h2>How to track an SETC bus live</h2>\n<p>In February 2023 the transport minister said <a href=\"https://www.dtnext.in/news/tamilnadu/soon-chennai-bus-app-to-be-expanded-to-setc\" target=\"_blank\" rel=\"noopener\">SETC buses would be added to the Chennai Bus app</a> once GPS devices were fitted. A 2024 review of that app mentions a tracking link inside a ticket message, though it sometimes opened the wrong route. So:</p><ol><li>Look for a link in your ticket message and open it on the day of travel.</li><li>Check that the route and time match your ticket before trusting the map.</li><li>If it shows another bus, go back to Know Your Bus or call the stand.</li></ol>\n<h2>Tracking Chennai city (MTC) buses</h2>\n<ul><li><strong><a href=\"https://play.google.com/store/apps/details?id=in.mobility.cumta\" target=\"_blank\" rel=\"noopener\">Chennai One</a></strong> comes from CUMTA, the city's transport authority. It has live bus tracking and tickets for bus, metro and suburban trains. An <a href=\"https://apps.apple.com/in/app/chennai-one/id6741205665\" target=\"_blank\" rel=\"noopener\">iPhone version</a> is available.</li><li><strong><a href=\"https://play.google.com/store/apps/details?id=io.ionic.starter67676\" target=\"_blank\" rel=\"noopener\">Chennai Bus</a></strong> shows live MTC buses and route timetables. A November 2026 review says many running buses do not appear.</li></ul><p>If one app shows nothing, try the other before you give up on the bus.</p>\n<h2>How to find your TNSTC or SETC bus number</h2>\n<p>Start with Know Your Bus. If it is empty, ask the enquiry counter for the vehicle number of your service, giving the destination and departure time. Tamil Nadu buses have a TN number plate. The big route number on the front is the route, not the vehicle.</p>\n<h2>What is coming next</h2>\n<p>In April 2026 it was <a href=\"https://www.dtnext.in/amp/story/news/tamilnadu/tnstc-buses-to-get-tracking-devices-panic-buttons-for-real-time-monitoring\" target=\"_blank\" rel=\"noopener\">reported that government buses across Tamil Nadu would get tracking devices</a> and panic buttons. That report describes monitoring by officials in a control centre. It does not promise a public map.</p>\n<h2>Bus not found or running late?</h2>\n<ol><li>Confirm the boarding terminal. In Chennai, many southbound buses leave from Kilambakkam (KCBT), not Koyambedu.</li><li>Check the first and last bus times below.</li><li>For a booking problem, call the reservation line on <a href=\"tel:7825812626\">7825812626</a>, shown on tnstc.in.</li><li>Call the stand your bus starts from, using the list below.</li></ol><div lang=\"ta\"><h2>அரசு பஸ் எங்கே வருகிறது என்று பார்ப்பது எப்படி?</h2><ol><li>tnstc.in தளத்தில் Know Your Bus பக்கத்தைத் திறக்கவும்.</li><li>உங்கள் PNR எண்ணை உள்ளிட்டு Get Details அழுத்தவும்.</li><li>சென்னை மாநகர பேருந்துகளுக்கு Chennai One செயலியைப் பயன்படுத்தவும்.</li><li>விவரம் கிடைக்காவிட்டால் பேருந்து நிலையத்தை அழைக்கவும்.</li></ol></div><p><strong>About this page:</strong> this is an independent guide and we do not run a live tracker for TNSTC, SETC or MTC. Apps, links and numbers were checked on 23 December 2026.</p>",
+    "faq": [
+      {
+        "q": "How can I track an SETC bus using my PNR?",
+        "a": "Enter the PNR in Know Your Bus on tnstc.in to look up the bus for your booking. It is not a live map."
+      },
+      {
+        "q": "Can I see the live location of a TNSTC bus?",
+        "a": "We found no official live map for TNSTC town and mofussil buses. Chennai city buses are live in the Chennai One and Chennai Bus apps."
+      },
+      {
+        "q": "How do I find my SETC bus number?",
+        "a": "Use Know Your Bus with your PNR or trip code near departure time, or ask the enquiry counter at your boarding stand."
+      },
+      {
+        "q": "What is a trip code on a TNSTC ticket?",
+        "a": "It identifies the service you booked. Know Your Bus accepts it together with the booking date."
+      },
+      {
+        "q": "Which app tracks government buses in Chennai?",
+        "a": "Chennai One and Chennai Bus. Both show MTC city buses live, though not every bus appears."
+      },
+      {
+        "q": "What number do I call about a TNSTC booking?",
+        "a": "7825812626 is shown as the online reservation number on tnstc.in."
+      }
+    ]
+  },
 ];

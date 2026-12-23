@@ -115,6 +115,7 @@ export const GUIDES = [
         <li><strong>Intercity Route Timetables:</strong> View our dedicated <a href="/himachal-pradesh/routes">Himachal Pradesh intercity bus routes directory</a> for departure intervals, distance, travel duration, and fare comparisons.</li>
         <li><strong>24x7 Customer Enquiry:</strong> Call the central helpline at <a href="tel:${'0177-2803011'.replace(/[^0-9]/g, '')}">0177-2803011</a> for live bus running updates.</li>
       </ul>
+      <p>Already waiting? See <a href="/himachal-pradesh/hrtc-bus-tracking">how to track a HRTC bus</a>.</p>
 
       <h2>Frequency & Night Bus Operations</h2>
       <p>Major intercity corridors operate high-frequency departures with buses departing every 15 to 30 minutes during peak daytime hours (06:00 AM to 10:00 PM). Overnight sleeper and luxury express services run regularly between commercial capitals and industrial centers.</p>`,
@@ -123,5 +124,39 @@ export const GUIDES = [
       { q: 'Do HRTC buses operate 24 hours a day?', a: 'Yes, high-density intercity corridors and interstate express routes have regular 24x7 operations including night sleeper services.' },
       { q: 'What should I do if a scheduled bus is running late?', a: 'Contact the station master desk at your boarding terminal or call the central helpline at 0177-2803011.' }
     ]
-  }
+  },
+  {
+    "slug": "hrtc-bus-tracking",
+    "navLabel": "HRTC bus tracking",
+    "title": "HRTC Bus Tracking: Himachal Bus Live Location Guide",
+    "description": "HRTC bus tracking in Himachal: is there an official live map, can you track by PNR or bus number, Volvo buses, and the control room numbers that find your bus.",
+    "h1": "HRTC bus tracking: how to find a Himachal bus",
+    "bodyHtml": "\n<p><strong>Quick answer:</strong> we found no official HRTC live map for passengers. On 23 December 2026, <a href=\"https://www.hrtchp.com/\" target=\"_blank\" rel=\"noopener\">hrtchp.com</a> and the HRTC booking app listed no tracking option. The dependable way is to call: <a href=\"tel:18001808185\">1800-180-8185</a> from outside Himachal, or <a href=\"tel:1100\">1100</a> inside the state. An independent app, Marour, also offers Himachal bus tracking.</p>\n<h2>Numbers that can tell you where the bus is</h2>\n<p>These are on the HRTC customer support page. Call the place the bus started from or last passed.</p><table><tr><th>Desk</th><th>Number</th></tr><tr><td>HRTC helpline, outside Himachal</td><td><a href=\"tel:18001808185\">1800-180-8185</a></td></tr><tr><td>HRTC helpline, inside Himachal</td><td><a href=\"tel:1100\">1100</a></td></tr><tr><td>ISBT Tutikandi control room, Shimla</td><td><a href=\"tel:01772658765\">0177-2658765</a></td></tr><tr><td>ISBT Tutikandi enquiry, Shimla</td><td><a href=\"tel:01772657326\">0177-2657326</a></td></tr><tr><td>ISBT Kashmiri Gate, Delhi (HRTC)</td><td><a href=\"tel:01123868694\">011-23868694</a></td></tr><tr><td>ISBT Sector 43, Chandigarh (HRTC)</td><td><a href=\"tel:01722668943\">0172-2668943</a></td></tr></table>\n<h2>HRTC bus tracking by PNR</h2>\n<p>Ticket Enquiry on <a href=\"https://online.hrtchp.com/\" target=\"_blank\" rel=\"noopener\">online.hrtchp.com</a> is for your booking. It does not show where the bus is. Use it to confirm the boarding point and departure time, then call the stand if the bus is late.</p>\n<h2>HRTC bus tracking by vehicle number</h2>\n<p>There is no official box for a number plate. The number is still useful: tell it to the control room, along with the route and starting time, and they can ask the right depot. HRTC buses carry an HP number plate.</p>\n<h2>How to track an HRTC Volvo to Shimla, Manali or Dharamshala</h2>\n<ol><li>Before leaving home, call the stand where the Volvo starts.</li><li>If you booked on a private booking site, open the trip there on the day of travel.</li><li>Boarding on the highway? Ask the stand for the conductor's number when you call.</li><li>Someone already on the bus can share live location from their phone. In the hills, expect gaps where there is no signal.</li></ol><p><a href=\"https://www.abhibus.com/operator/784/HRTC\" target=\"_blank\" rel=\"noopener\">AbhiBus</a> says its tracking works on HRTC buses that have GPS. We have not tested it with a booking.</p>\n<h2>The Marour app: live Himachal bus tracking</h2>\n<p><a href=\"https://play.google.com/store/apps/details?id=com.marour\" target=\"_blank\" rel=\"noopener\">Marour</a> says it shows HRTC and private buses on a map with an expected arrival time, in English and Hindi. Two things to know first: it is independent, not run by HRTC or the government, and it is small, with about 500 installs. Try it, but do not miss a call to the stand because of it.</p>\n<h2>Has HRTC started GPS tracking?</h2>\n<p>Partly. In July 2025 HRTC was <a href=\"https://thenewshimachal.com/2025/07/hrtc-modernisation-drive-online-passes-gps-tracking-e-charging-and-new-revenue-plans/\" target=\"_blank\" rel=\"noopener\">reported to have launched GPS tracking on 82 buses in Shimla</a>, with a plan to cover the whole fleet. We found no public link or app that lets passengers see those buses.</p>\n<h2>Is the bus late or cancelled?</h2>\n<p>In Himachal a long delay is often the road, not the bus. Snow, landslides and one-way traffic can hold every bus on a route.</p><ol><li>Check the first and last bus times below.</li><li>Ask the stand whether <em>other</em> buses on that road are getting through.</li><li>In the monsoon and in winter, ask before you leave the hotel, not at the bus stop.</li><li>For the last bus of the day, reach the stand early. The next one may be in the morning.</li></ol><div lang=\"hi\"><h2>HRTC बस की लाइव लोकेशन कैसे देखें</h2><ol><li>HRTC का कोई सरकारी लाइव मैप हमें यात्रियों के लिए नहीं मिला।</li><li>हिमाचल के अंदर 1100 और बाहर से 1800-180-8185 पर कॉल करें।</li><li>बस का नंबर, रूट और चलने का समय बताएँ।</li><li>Marour एक निजी ऐप है, सरकारी नहीं।</li></ol></div><p><strong>About this page:</strong> this is an independent guide and we do not run a live tracker for HRTC. Apps, links and numbers were checked on 23 December 2026.</p>",
+    "faq": [
+      {
+        "q": "Can I track an HRTC bus live?",
+        "a": "We found no official HRTC live map for passengers. Call 1100 inside Himachal or 1800-180-8185 from outside. The independent Marour app also offers tracking."
+      },
+      {
+        "q": "Can I track an HRTC bus by PNR?",
+        "a": "No. Ticket Enquiry on the HRTC booking site shows your booking, not the location of the bus."
+      },
+      {
+        "q": "Can I track an HRTC bus by vehicle number?",
+        "a": "Not online. Give the number, route and starting time to the control room on 0177-2658765."
+      },
+      {
+        "q": "Is Marour an official HRTC app?",
+        "a": "No. Its listing says it is independent and not affiliated with HRTC or the Government of Himachal Pradesh."
+      },
+      {
+        "q": "What is the HRTC helpline number?",
+        "a": "1100 inside Himachal and 1800-180-8185 from outside the state."
+      },
+      {
+        "q": "How do I check an HRTC bus from Delhi?",
+        "a": "Call the HRTC desk at ISBT Kashmiri Gate on 011-23868694."
+      }
+    ]
+  },
 ];
