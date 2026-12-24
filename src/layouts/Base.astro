@@ -10,6 +10,8 @@ interface Props {
   jsonLd?: unknown[];
   htmlLang?: string;
   breadcrumbs?: { label: string; href: string }[];
+  /** Error pages: noindex, no canonical, no structured data and no ads. */
+  errorPage?: boolean;
 }
 
 const {
@@ -19,11 +21,13 @@ const {
   path,
   jsonLd = [],
   htmlLang = 'en-IN',
-  breadcrumbs = []
+  breadcrumbs = [],
+  errorPage = false
 } = Astro.props;
 const AD_CLIENT = 'ca-pub-7164999486301748';
 const GA_ID = 'G-1SWRN9GXLL';
 const canonical = `${SITE}${path}`;
+const robots = errorPage ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1';
 
 const baseJsonLd: unknown[] = [
   {
@@ -83,7 +87,7 @@ const baseJsonLd: unknown[] = [
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
 <!-- AdSense Script -->
-<script is:inline>
+{!errorPage && <script is:inline>
   // AdSense loads only on the production host: no ad requests from localhost, dev hosts,
   // *.pages.dev previews, translate proxies or the server IP (invalid-traffic risk, wasted impressions).
   (function () {
@@ -95,16 +99,16 @@ const baseJsonLd: unknown[] = [
     s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7164999486301748';
     document.head.appendChild(s);
   })();
-</script>
+</script>}
 
-<link rel="canonical" href={canonical} />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+{!errorPage && <link rel="canonical" href={canonical} />}
+<meta name="robots" content={robots} />
+<meta name="googlebot" content={robots} />
 
 <!-- OpenGraph -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="RTC Portal" />
-<meta property="og:url" content={canonical} />
+{!errorPage && <meta property="og:url" content={canonical} />}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={`${SITE}/icons/logo.svg`} />
@@ -127,7 +131,7 @@ const baseJsonLd: unknown[] = [
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
 
 <!-- JSON-LD Structured Data -->
-{baseJsonLd.map((block) => (
+{!errorPage && baseJsonLd.map((block) => (
   <script type="application/ld+json" set:html={JSON.stringify(block)} />
 ))}
 </head>

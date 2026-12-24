@@ -150,6 +150,14 @@ for (const p of corePages) {
   }
 }
 
+// Without 404.html Cloudflare Pages answers every unknown address with the home page and status 200.
+const notFound = path.join(DIST, '404.html');
+if (!fs.existsSync(notFound) || !fs.readFileSync(notFound, 'utf8').includes('content="noindex, follow"')) {
+  fail('404.html is missing or is not noindex');
+} else {
+  pass('404 page built and noindex');
+}
+
 // Utility guides: each must build and be linked from its state hub.
 const GUIDE_SOURCES = {
   'uttar-pradesh': UP_GUIDES,

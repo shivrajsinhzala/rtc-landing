@@ -48,3 +48,7 @@
 /haryana/bhiwani-bus-station-contact-number https://haryana.shivrajsinh.in/bhiwani-bus-stand 301
 /haryana/jind-bus-station-contact-number https://haryana.shivrajsinh.in/jind-bus-stand 301
 /haryana/faridabad-bus-station-contact-number https://haryana.shivrajsinh.in/faridabad-bus-stand 301
+# Pages removed earlier that Google still shows; before the 404 page they opened the home page.
+/gujarat/surendranagar-bus-station-contact-number https://gsrtc.shivrajsinh.in/surendranagar-bus-stand-contact-number 301
+/gujarat/routes/surat-to-bhavnagar-bus-time-table https://gsrtc.shivrajsinh.in/surat-bhavnagar-bus 301
+/kerala/routes/thrissur-to-guruvayoor-bus-time-table /kerala/routes/thrissur-to-guruvayur-bus-time-table 301

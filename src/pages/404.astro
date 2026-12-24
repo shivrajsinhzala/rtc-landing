@@ -1,0 +1,25 @@
+---
+// Cloudflare Pages serves this file with a real 404 status. Without it, every unknown
+// address returned the home page with status 200.
+import Base from '../layouts/Base.astro';
+import { stateList } from '../config/states.mjs';
+---
+<Base title="Page not found | RTC Portal" description="This page does not exist on RTC Portal. Find your state's bus timetables, bus stand numbers and PNR status page." path="/404" errorPage={true}>
+  <div class="wrap" style="padding-top:2.5rem;padding-bottom:3rem;">
+    <h1 style="margin-bottom:1rem;">Page not found</h1>
+    <div class="guide-body">
+      <p>There is no page at this address. The link may be old or mistyped.</p>
+      <h2>Pick your state</h2>
+      <ul>
+        {stateList.map((s) => <li><a href={`/${s.slug}`}>{s.name}</a> ({s.corporation})</li>)}
+      </ul>
+      <h2>Or go to</h2>
+      <ul>
+        <li><a href="/#national-search-input">Search bus stands and routes</a></li>
+        <li><a href="/timetables">Bus timetables</a></li>
+        <li><a href="/bus-pnr-status">Bus PNR status by state</a></li>
+        <li><a href="/emergency">Emergency numbers</a></li>
+      </ul>
+    </div>
+  </div>
+</Base>
