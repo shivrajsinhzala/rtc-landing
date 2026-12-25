@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import { STATES } from '../../../config/states.mjs';
 import { ROUTES } from '../../../data/routes.data.mjs';
+import { CHECKED, TRAVEL_DAY } from '../../../lib/portal.mjs';
 
 export function getStaticPaths() {
   const stateIds = Object.keys(STATES);
@@ -42,10 +43,14 @@ const corpDescLabel = state.corporationFull.includes(state.corporation)
   ? state.corporationFull
   : `${state.corporationFull} (${state.corporation})`;
 const isHaryana = state.id === 'haryana';
+// UPSRTC records are read from its booking portal, so they are not "indicative"
+const isUP = state.id === 'uttar-pradesh';
 const richDesc = isHaryana
   ? `Browse ${routes.length} Haryana Roadways bus routes (${topCorridors}) with highway distance, travel time, Ordinary to Volvo AC fares & depot stand links.`
   : `Browse ${routes.length} ${state.corporation} bus routes (${topCorridors}): first & last bus timings, highway distance, indicative 2026 fares & depot links.`;
-const description = richDesc.length <= 160
+const description = isUP
+  ? `${routes.length} UPSRTC bus routes (${topCorridors}) with first and last bus, buses a day and lowest fare, read from the UPSRTC booking portal.`
+  : richDesc.length <= 160
   ? richDesc
   : `${corpDescLabel} bus routes, first & last bus timings, departure frequency, and indicative 2026 fares across ${state.name}.`;
 const path = `/${state.slug}/routes`;
@@ -53,11 +58,11 @@ const path = `/${state.slug}/routes`;
 const faqs = [
   {
     q: `How many ${state.corporation} bus routes and timetables are listed for ${state.name}?`,
-    a: `This directory covers ${routes.length} major intercity and interstate ${state.corporation} corridors in ${state.name}, showing first and last bus departures, frequency, highway distance, and indicative fares.`,
+    a: `This directory covers ${routes.length} major intercity and interstate ${state.corporation} corridors in ${state.name}, showing first and last bus departures, frequency, highway distance, and ${isUP ? 'the lowest fare on the booking portal' : 'indicative fares'}.`,
   },
   {
     q: `What are the first and last ${state.corporation} bus timings on major corridors?`,
-    a: `Most high-demand ${state.corporation} trunk routes begin departures between 04:00 AM and 06:00 AM, with express and AC night services running until 10:30 PM – 11:55 PM.`,
+    a: isUP ? `It depends on the route. The table on this page shows the first and last bus UPSRTC listed on its booking portal for ${TRAVEL_DAY}.` : `Most high-demand ${state.corporation} trunk routes begin departures between 04:00 AM and 06:00 AM, with express and AC night services running until 10:30 PM – 11:55 PM.`,
   },
   {
     q: `How do I verify today's ${state.corporation} bus time table by phone?`,
@@ -113,7 +118,7 @@ const jsonLd = [
         {isHaryana ? 'Haryana Roadways Bus Routes & Fare List (2026)' : `${state.corporation} Bus Routes & 2026 Fare List`}
       </h1>
       <p class="section-subtitle" style="font-size:1.05rem;line-height:1.6;max-width:760px;">
-        Browse all <strong>{routes.length} {state.corporation}</strong> highway corridors in <strong>{state.name}</strong> with distance, travel duration, departure frequency, and indicative 2026 ticket fares.
+        Browse all <strong>{routes.length} {state.corporation}</strong> highway corridors in <strong>{state.name}</strong> with distance, travel duration, departure frequency, and {isUP ? `lowest fares, read from the UPSRTC booking portal on ${CHECKED} for ${TRAVEL_DAY}` : 'indicative 2026 ticket fares'}.
       </p>
 
       {isHaryana && (
@@ -164,7 +169,7 @@ const jsonLd = [
         {state.corporation} Route &amp; Fare Summary ({routes.length} Corridors)
       </h2>
       <p class="section-subtitle" style="margin-bottom:1rem;">
-        First bus, night departure window, interval, and indicative 2026 starting fare across {state.name} corridors:
+        {isUP ? 'First bus, last bus, number of buses listed and lowest basic fare:' : `First bus, night departure window, interval, and indicative 2026 starting fare across ${state.name} corridors:`}
       </p>
       <div class="table-container">
         <table class="depot-table">
@@ -222,12 +227,12 @@ const jsonLd = [
                 <span class="route-card-duration">{r.durationHours}</span>
               </div>
               <h3 class="route-card-corridor" style="font-size:1.15rem;">
-                {r.originCity} ⇄ {r.destinationCity}
+                {r.originCity} {isUP ? 'to' : '⇄'} {r.destinationCity}
               </h3>
               <p class="route-card-specs">
                 {r.distanceKm} km via {r.highway} · {r.frequency}
                 <br />
-                First bus: {r.firstBus} · Night service: {r.lastBus}
+                First bus: {r.firstBus} · {isUP ? 'Last bus' : 'Night service'}: {r.lastBus}
               </p>
             </div>
             <div class="route-card-footer">

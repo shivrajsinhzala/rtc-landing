@@ -1,5 +1,6 @@
 ---
 import RoutePage from '../../../layouts/RoutePage.astro';
+import UpRoutePage from '../../../layouts/UpRoutePage.astro';
 import { STATES } from '../../../config/states.mjs';
 import { ROUTES } from '../../../data/routes.data.mjs';
 
@@ -21,4 +22,6 @@ const { state, route, siblingRoutes } = Astro.props;
 const path = `/${state.slug}/routes/${route.slug}`;
 ---
 
-<RoutePage route={route} state={state} path={path} siblingRoutes={siblingRoutes} />
+{state.id === 'uttar-pradesh'
+  ? <UpRoutePage route={route} state={state} path={path} siblingRoutes={siblingRoutes} />
+  : <RoutePage route={route} state={state} path={path} siblingRoutes={siblingRoutes} />}

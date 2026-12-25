@@ -1,0 +1,210 @@
+---
+/**
+ * UPSRTC bus stand page. Phone numbers come from the corporation's directory, bus tables from
+ * the dated portal snapshot. The generic DepotPage still serves the other states.
+ */
+import Base from './Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { ROUTES } from '../data/routes.data.mjs';
+import { TRACKING } from '../data/tracking.mjs';
+import { DEPOTS, REGION_STANDS, depotSlug } from '../data/uttar-pradesh/depots.data.mjs';
+import { CHECKED, TRAVEL_DAY, clock, span, cityOf, standOf, departuresFrom } from '../lib/portal.mjs';
+
+const { state, depot, cityName, path, siblingLinks } = Astro.props as any;
+const { stands } = depot;
+const tel = (n: string) => n.replace(/[^0-9]/g, '');
+const tracking = (TRACKING as any)[state.slug];
+const isStand = depot.kind === 'stand';
+const place = isStand ? `${cityName}, ${depot.inCity}` : cityName;
+const plural = (n: number) => `${n} bus${n === 1 ? '' : 'es'}`;
+const rs = (n: number | null) => (n == null ? '' : `₹${n.toLocaleString('en-IN')}`);
+const list = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+
+const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+const groups = (depot.portal || []).map((key: string) => ({
+  key, name: isStand ? cityName : depot.portal.filter((k: string) => cityOf(k) === cityOf(key)).length > 1 ? standOf(key) : cityOf(key),
+  rows: departuresFrom(key, depot.boards).map((d: any) => ({
+    ...d, city: cityOf(d.to),
+    route: ROUTES.find((r: any) => r.stateId === state.id && same(r.originCity, cityOf(key)) && same(r.destinationCity, cityOf(d.to))),
+  })),
+})).filter((g: any) => g.rows.length);
+const rows = groups.flatMap((g: any) => g.rows);
+const main = groups[0];
+const multiBoard = !isStand && rows.some((r: any) => r.boards.length > 1);
+
+// Which stand serves which city, from the boarding stands the portal lists
+const byBoard = new Map<string, { city: string; n: number }[]>();
+if (!isStand) for (const g of groups) for (const r of g.rows) for (const b of r.boards) {
+  const k = standOf(b[0]);
+  if (!byBoard.has(k)) byBoard.set(k, []);
+  byBoard.get(k)!.push({ city: r.city, n: b[1] });
+}
+const boardRows = [...byBoard.entries()].map(([name, to]) => ({ name, to: to.sort((a, b) => b.n - a.n), n: to.reduce((x, y) => x + y.n, 0) })).sort((a, b) => b.n - a.n);
+
+const own = new Set(stands.flatMap((s: any) => s.numbers));
+const regionPages = DEPOTS.filter((d: any) => d.region === depot.region && d.city !== depot.city);
+const regionOthers = (REGION_STANDS as any)[depot.region] || [];
+const pageName = (d: any) => (d.alsoKnownAs ? d.region : d.city[0].toUpperCase() + d.city.slice(1));
+const routesHere = ROUTES.filter((r: any) => r.stateId === state.id && (same(r.originCity, depot.inCity || cityName) || same(r.destinationCity, depot.inCity || cityName)));
+
+const firstStand = stands[0];
+const firstNumber = firstStand.numbers[0];
+const landmarks: Record<string, string> = { agra: 'ISBT', aligarh: 'Satellite', chitrakoot: 'Banda', ghaziabad: 'Kaushambi', kanpur: 'Jhakarkati', lucknow: 'Charbagh', prayagraj: 'Civil Lines' };
+const titleName = isStand ? `${cityName} Bus Stand ${depot.inCity}` : landmarks[depot.city] ? `${cityName} ${landmarks[depot.city]} Bus Stand` : `${cityName} Bus Stand`;
+// These titles already rank in Google, so they are kept word for word
+const KEEP_TITLE: Record<string, string> = {
+  agra: 'Agra ISBT Bus Stand Contact Number (2026 UPSRTC)',
+  varanasi: 'Varanasi Cantt / Grami Bus Stand Contact & Enquiry Number',
+  noida: 'Noida Centre Bus Stand Contact Number (2026 UPSRTC)',
+};
+const title = KEEP_TITLE[depot.city] || [`${titleName} Contact & Enquiry Number (2026 UPSRTC)`, `${titleName} Contact Number (2026 UPSRTC)`, `${titleName} Contact & Enquiry Number`].find((t) => t.length <= 60) || `${cityName} Bus Stand Contact Number`;
+const topCities = [...new Set(rows.map((r: any) => r.city))].slice(0, 3) as string[];
+const description = [
+  `${place} bus stand enquiry number ${firstNumber} (UPSRTC)${stands.length > 1 ? ` and ${stands.length - 1} more` : ''}.${topCities.length ? ` First and last bus and fare to ${list(topCities)}.` : ''} Helpline ${state.helpline.primary}.`,
+  `${place} bus stand enquiry number ${firstNumber} (UPSRTC).${topCities.length ? ` Bus times and fare to ${list(topCities.slice(0, 2))}.` : ''}`,
+].find((d) => d.length <= 160)!;
+
+const faqs: { q: string; a: string }[] = [
+  { q: `What is the ${cityName} bus stand enquiry number?`, a: `${stands.map((s: any) => `${s.label}: ${s.numbers.join(' or ')}`).join('. ')}. If nobody answers, call the UPSRTC helpline ${state.helpline.primary}, which is open 24 hours.` },
+];
+if (main) {
+  for (const r of main.rows.slice(0, 2)) faqs.push({
+    q: `What time are buses from ${main.name} to ${r.city}?`,
+    a: `The UPSRTC portal listed ${plural(r.n)} for ${TRAVEL_DAY}. The first is at ${clock(r.first)}${r.n > 1 ? ` and the last at ${clock(r.last)}` : ''}.${r.ord ? ` The ordinary fare starts at ${rs(r.ord)}` : ''}${r.ac ? `${r.ord ? ' and the AC fare' : ' The AC fare starts'} at ${rs(r.ac)}` : ''}.`,
+  });
+  if (multiBoard) faqs.push({ q: `Which bus stand in ${cityName} should I go to?`, a: `It depends on your destination. ${boardRows.slice(0, 3).map((b) => `${b.name} has buses to ${list([...new Set(b.to.slice(0, 4).map((t) => t.city))])}`).join('. ')}.` });
+}
+faqs.push({ q: `How do I book a UPSRTC ticket from ${cityName}?`, a: `Search your date on the official portal, onlineupsrtc.co.in, or buy at the stand. Our booking guide explains each step.` });
+
+const breadcrumbs = [
+  { label: 'State RTCs', href: '/states' },
+  { label: state.name, href: `/${state.slug}` },
+  { label: `${cityName} Bus Station`, href: path },
+];
+const SITE = 'https://rtc.shivrajsinh.in';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: `${SITE}${path}`,
+    about: { '@type': 'BusStation', name: `${place} UPSRTC Bus Station`, alternateName: `${cityName} रोडवेज बस स्टैंड`, telephone: firstNumber, address: { '@type': 'PostalAddress', addressLocality: depot.inCity || cityName, addressRegion: state.name, addressCountry: 'IN' } } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: 'Home', href: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.label, item: `${SITE}${b.href}` })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+
+<Base title={title} description={description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
+  <div class="wrap up-page">
+    <header class="up-head">
+      <h1 class="section-title">{place} bus stand contact number</h1>
+      <p class="up-hindi" lang="hi">{cityName} रोडवेज बस स्टैंड पूछताछ नंबर</p>
+      <p class="up-lead">
+        UPSRTC's published enquiry number for <strong>{firstStand.label}</strong> is <strong>{firstNumber}</strong>.
+        {main && <> Below are the first and last buses and fares from {main.name} to {list([...new Set(main.rows.slice(0, 3).map((r: any) => r.city))] as string[])}.</>}
+      </p>
+    </header>
+
+    <section class="up-stands" aria-label="Bus stand phone numbers">
+      {stands.map((s: any) => (
+        <div class="up-stand">
+          <h2>{s.label}</h2>
+          {s.note && <p>{s.note}</p>}
+          {s.hours && <p>Desk hours: {s.hours}</p>}
+          <div class="up-stand-nums">
+            {s.numbers.map((n: string) => <a class="btn-dial" href={`tel:${tel(n)}`} aria-label={`Call ${s.label}, ${n}`}>{n}</a>)}
+          </div>
+          {s.page && <a class="up-more" href={`/${state.slug}/${depotSlug(s.page)}`}>Buses from {s.label.replace(' Bus Station', '')}</a>}
+        </div>
+      ))}
+      <div class="up-stand">
+        <h2>UPSRTC helpline</h2>
+        <p>Toll free, 24 hours</p>
+        <div class="up-stand-nums"><a class="btn-dial secondary" href={`tel:${tel(state.helpline.primary)}`}>{state.helpline.primary}</a></div>
+      </div>
+    </section>
+    {tracking && <p>Already waiting? Try <a href={tracking.href}>{tracking.label}</a>.</p>}
+
+    <AdSlot slotId="2791501592" label="Advertisement" />
+
+    {groups.map((g: any) => (
+      <section>
+        <h2 class="section-title">Buses from {g.name}{isStand ? ' bus stand' : ''}: times and fares</h2>
+        <div class="table-container"><table class="depot-table">
+          <thead><tr><th scope="col">To</th><th scope="col">First, last</th><th scope="col">Buses</th><th scope="col">Ordinary</th><th scope="col">AC</th></tr></thead>
+          <tbody>
+            {g.rows.map((r: any) => (
+              <tr>
+                <td class="depot-name-cell">{r.route ? <a href={`/${state.slug}/routes/${r.route.slug}`}>{r.city}</a> : r.city}</td>
+                <td class="up-num"><span>{clock(r.first)}</span>{r.n > 1 && <span>{clock(r.last)}</span>}</td><td class="up-num">{r.n}</td>
+                <td class="up-num">{r.ord ? rs(r.ord) : 'None'}</td><td class="up-num">{r.ac ? rs(r.ac) : 'None'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+        <p class="up-note">Buses on the UPSRTC booking portal for {TRAVEL_DAY}, with the lowest basic fare. These are the cities we checked, not every bus from {g.name}. Local buses that cannot be booked online are not counted.</p>
+      </section>
+    ))}
+
+    {multiBoard && (
+      <section>
+        <h2 class="section-title">Which stand for which city</h2>
+        <div class="table-container"><table class="depot-table">
+          <thead><tr><th scope="col">Board at</th><th scope="col">Buses to</th></tr></thead>
+          <tbody>{boardRows.map((b) => <tr><td class="depot-name-cell">{b.name}</td><td>{b.to.map((t) => `${t.city} (${t.n})`).join(', ')}</td></tr>)}</tbody>
+        </table></div>
+        <p class="up-note">Stand names are the boarding points printed on the portal. The number in brackets is how many buses to that city board there.</p>
+      </section>
+    )}
+
+    {isStand && rows.length > 0 && (
+      <section>
+        <h2 class="section-title">Road taken and journey time</h2>
+        <div class="table-container"><table class="depot-table">
+          <thead><tr><th scope="col">To</th><th scope="col">Often via</th><th scope="col">Typical time from {depot.inCity}</th></tr></thead>
+          <tbody>{rows.map((r: any) => <tr><td class="depot-name-cell">{r.city}</td><td>{r.via || '–'}</td><td>{span(Math.round(r.min[1] / 5) * 5)}</td></tr>)}</tbody>
+        </table></div>
+        <p>Going somewhere else? {depot.inCity} has other stands too. See <a href={`/${state.slug}/${depotSlug(depot.inCity.toLowerCase())}`}>all {depot.inCity} bus stand numbers</a>.</p>
+      </section>
+    )}
+
+    <AdSlot slotId="5213571252" label="Advertisement" lazy={true} />
+
+    {(regionPages.length > 0 || regionOthers.length > 0) && (
+      <section>
+        <h2 class="section-title">Other bus stands in the {depot.region} region</h2>
+        <div class="table-container"><table class="depot-table">
+          <thead><tr><th scope="col">Town</th><th scope="col">Enquiry number</th></tr></thead>
+          <tbody>
+            {regionPages.map((d: any) => <tr><td class="depot-name-cell"><a href={`/${state.slug}/${depotSlug(d.city)}`}>{pageName(d)}</a></td><td class="depot-number-cell"><a href={`tel:${tel(d.stands[0].numbers[0])}`}>{d.stands[0].numbers[0]}</a></td></tr>)}
+            {regionOthers.filter(([, n]: any) => !own.has(n)).map(([name, n]: any) => <tr><td class="depot-name-cell">{name}</td><td class="depot-number-cell"><a href={`tel:${tel(n)}`}>{n}</a></td></tr>)}
+          </tbody>
+        </table></div>
+      </section>
+    )}
+
+    <section>
+      <h2 class="section-title">Tickets, fares and complaints</h2>
+      <ul class="sibling-grid">
+        <li><a class="sibling-link" href="/uttar-pradesh/upsrtc-online-ticket-booking">Book a UPSRTC ticket online</a></li>
+        <li><a class="sibling-link" href="/uttar-pradesh/upsrtc-bus-fare">How the fare is worked out</a></li>
+        <li><a class="sibling-link" href="/uttar-pradesh/upsrtc-bus-timetable">UPSRTC time table</a></li>
+        <li><a class="sibling-link" href="/uttar-pradesh/upsrtc-helpline-number">Helpline and complaints</a></li>
+        {routesHere.slice(0, 8).map((r: any) => <li><a class="sibling-link" href={`/${state.slug}/routes/${r.slug}`}>{r.originCity} to {r.destinationCity} bus times</a></li>)}
+      </ul>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 class="section-title" id="faq-heading">Questions about {cityName} bus stand</h2>
+      <div class="faq-group">{faqs.map((f) => <details class="faq-item"><summary>{f.q}</summary><div class="faq-answer"><p>{f.a}</p></div></details>)}</div>
+    </section>
+
+    <section class="trust-statement-box">
+      <h2 class="trust-statement-title">Where this comes from</h2>
+      <p class="trust-statement-text">Phone numbers are from the <a href="https://upsrtc.up.gov.in/en/page/helpline-directory" rel="noopener">UPSRTC enquiry directory</a>, checked on {CHECKED}. {rows.length > 0 && <>Times and fares are from UPSRTC's booking portal, <a href="https://www.onlineupsrtc.co.in" rel="noopener">onlineupsrtc.co.in</a>, for {TRAVEL_DAY}. Other days can differ. </>}This is an independent site, not UPSRTC.</p>
+    </section>
+
+    <AdSlot slotId="4042767848" label="Advertisement" lazy={true} />
+
+    <section class="sibling-mesh">
+      <h2 class="section-title">More UP bus stands</h2>
+      <ul class="sibling-grid">{siblingLinks.map((l: any) => <li><a class="sibling-link" href={l.href}>{l.label}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>

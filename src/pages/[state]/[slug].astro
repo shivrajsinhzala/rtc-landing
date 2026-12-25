@@ -1,5 +1,6 @@
 ---
 import DepotPage from '../../layouts/DepotPage.astro';
+import UpStandPage from '../../layouts/UpStandPage.astro';
 import GuidePage from '../../layouts/GuidePage.astro';
 import { STATES } from '../../config/states.mjs';
 import { DEPOTS as UP_DEPOTS, depotSlug } from '../../data/uttar-pradesh/depots.data.mjs';
@@ -123,6 +124,8 @@ if (props.kind === 'depot') {
   };
 }
 ---
-{props.kind === 'depot'
+{props.kind === 'depot' && state.id === 'uttar-pradesh'
+  ? <UpStandPage state={state} depot={props.depot} cityName={depotView.cityName} path={depotView.path} siblingLinks={depotView.siblingLinks} />
+  : props.kind === 'depot'
   ? <DepotPage state={state} depot={props.depot} cityName={depotView.cityName} path={depotView.path} siblingLinks={depotView.siblingLinks} hubHref={`/${state.slug}`} />
   : <GuidePage state={state} guide={props.guide} path={guideView.path} otherGuides={guideView.otherGuides} depots={(props.depots || []).map((d) => ({ href: `/${state.slug}/${depotSlug(d.city)}`, name: d.alsoKnownAs ? d.region : cap(d.city), stand: d.stands[0]?.label, phone: d.stands[0]?.numbers[0] }))} />}

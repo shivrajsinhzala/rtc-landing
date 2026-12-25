@@ -1,0 +1,203 @@
+---
+/**
+ * UPSRTC route page. Every time, fare and bus count comes from the dated snapshot of the
+ * corporation's booking portal (see src/lib/portal.mjs). The generic RoutePage still serves
+ * the other states.
+ */
+import Base from './Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { ROUTES } from '../data/routes.data.mjs';
+import { TRACKING } from '../data/tracking.mjs';
+import { CHECKED, TRAVEL_DAY, clock, span, rupees, standOf, viaBetween } from '../lib/portal.mjs';
+
+const { route, state, path, siblingRoutes } = Astro.props as any;
+const { originCity, destinationCity, portal: p, classes, legs } = route;
+const tel = (n: string) => n.replace(/[^0-9]/g, '');
+const tracking = (TRACKING as any)[state.slug];
+const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+
+const reverse = ROUTES.find((r: any) => same(r.originCity, destinationCity) && same(r.destinationCity, originCity) && r.portal);
+const fromHere = ROUTES.filter((r: any) => r.stateId === state.id && same(r.originCity, originCity) && r.id !== route.id).slice(0, 8);
+const onward = ROUTES.filter((r: any) => r.stateId === state.id && same(r.originCity, destinationCity) && !same(r.destinationCity, originCity)).slice(0, 6);
+
+const ord = classes.filter((c: any) => !c.ac);
+const ac = classes.filter((c: any) => c.ac);
+const range = (list: any[]) => (list.length ? [Math.min(...list.map((c) => c.lo)), Math.max(...list.map((c) => c.hi))] : null);
+const ordRange = range(ord);
+const acRange = range(ac);
+const plural = (n: number) => `${n} bus${n === 1 ? '' : 'es'}`;
+
+const boards = p ? p.boards : [];
+const boardVia = (b: any) => viaBetween(route.fromKey, route.toKey, b[6]);
+const anyVia = boards.some((b: any) => boardVia(b));
+const drops = p ? p.drops : [];
+const list = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+
+const PERIODS = [['Midnight to 6 AM', 0, 6], ['6 AM to noon', 6, 12], ['Noon to 6 PM', 12, 18], ['6 PM to midnight', 18, 24]] as const;
+const periods = p ? PERIODS.map(([label, a, b]) => ({ label, n: p.hours.slice(a, b).reduce((x: number, y: number) => x + y, 0) })) : [];
+const peak = periods.length ? periods.reduce((a, b) => (b.n > a.n ? b : a)) : null;
+const maxHour = p ? Math.max(...p.hours) : 0;
+const hourLabel = (h: number) => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+
+const candidates = [
+  `${originCity} to ${destinationCity} Bus Time Table 2026 & Fare (UPSRTC)`,
+  `${originCity} to ${destinationCity} Bus Time Table 2026 & Ticket Fare`,
+  `${originCity} to ${destinationCity} Bus Time Table (UPSRTC)`,
+];
+const title = candidates.find((t) => t.length <= 60) || `${originCity} to ${destinationCity} Bus Time Table & Fare`;
+const description = p
+  ? `${originCity} to ${destinationCity} UPSRTC bus: ${p.n} buses a day, first ${route.firstBus}, last ${route.lastBus}. Fare from ${route.fares[0].price}${acRange ? `, AC from ₹${acRange[0].toLocaleString('en-IN')}` : ''}. Boarding stand and phone.`
+  : `${originCity} to ${destinationCity} by UP Roadways: no direct bus was on the UPSRTC portal, so change at ${legs[0].to}. Times, fares and stand phone numbers for both buses.`;
+
+const faqs: { q: string; a: string }[] = [];
+if (p) {
+  faqs.push(
+    { q: `What time is the first and last bus from ${originCity} to ${destinationCity}?`, a: `On the UPSRTC booking portal the first bus from ${originCity} to ${destinationCity} leaves at ${route.firstBus} and the last at ${route.lastBus}. In all, ${plural(p.n)} were listed for ${TRAVEL_DAY}.` },
+    { q: `What is the ${originCity} to ${destinationCity} roadways bus fare?`, a: `${ordRange ? `An ordinary non-AC seat costs ${rupees(ordRange[0], ordRange[1])}, depending on the road the bus takes.` : ''}${acRange ? ` AC buses cost ${rupees(acRange[0], acRange[1])}.` : ' No AC bus was listed.'} These are basic fares shown on the UPSRTC portal on ${CHECKED}.` },
+    { q: `Which bus stand in ${originCity} has buses to ${destinationCity}?`, a: `${boards.map((b: any) => `${standOf(b[0])} (${plural(b[1])})`).join(', ')}. The enquiry number of ${route.originStandName} is ${route.originStandPhone}.` },
+    { q: `How long does the bus take from ${originCity} to ${destinationCity}?`, a: `A typical bus takes about ${span(Math.round(p.min[1] / 5) * 5)} for ${route.distanceKm} km. The timetable depends on the route and the number of stops.` },
+  );
+} else {
+  faqs.push(
+    { q: `Is there a direct UP Roadways bus from ${originCity} to ${destinationCity}?`, a: `None was listed on the UPSRTC booking portal for ${TRAVEL_DAY}. You can travel ${originCity} to ${legs[0].to} and then ${legs[1].from} to ${destinationCity}.` },
+    { q: `What does it cost to go from ${originCity} to ${destinationCity} by UPSRTC bus?`, a: `The two ordinary buses together cost from ${route.fares[0].price}, and two AC buses from ${route.fares[1].price}, at the basic fares shown on ${CHECKED}.` },
+  );
+}
+if (reverse) faqs.push({ q: `What are the timings from ${destinationCity} back to ${originCity}?`, a: `The first bus from ${destinationCity} is at ${reverse.firstBus} and the last at ${reverse.lastBus}, with ${plural(reverse.portal.n)} listed and fares from ${reverse.fares[0].price}.` });
+faqs.push({ q: `Where do I book a ${originCity} to ${destinationCity} UPSRTC ticket?`, a: `On the official portal, onlineupsrtc.co.in, or at the bus stand. For help call the UPSRTC helpline ${state.helpline.primary}.` });
+
+const breadcrumbs = [
+  { label: 'State RTCs', href: '/states' },
+  { label: state.name, href: `/${state.slug}` },
+  { label: 'Routes', href: `/${state.slug}/routes` },
+  { label: `${originCity} to ${destinationCity}`, href: path },
+];
+const SITE = 'https://rtc.shivrajsinh.in';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: `${SITE}${path}` },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: 'Home', href: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.label, item: `${SITE}${b.href}` })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const timesFor = (kind: 'ord' | 'ac') => (p?.times?.[kind] || []) as string[];
+---
+
+<Base title={title} description={description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
+  <div class="wrap up-page">
+    <header class="up-head">
+      <h1 class="section-title">{originCity} to {destinationCity} bus time table and fare</h1>
+      <p class="up-hindi" lang="hi">{originCity} से {destinationCity} रोडवेज बस टाइम टेबल व किराया</p>
+      {p ? (
+        <p class="up-lead">
+          UPSRTC lists <strong>{plural(p.n)}</strong> from {originCity} to {destinationCity} on {TRAVEL_DAY}, from <strong>{route.firstBus}</strong> to <strong>{route.lastBus}</strong>.
+          {ordRange && <> An ordinary seat costs <strong>{rupees(ordRange[0], ordRange[1])}</strong>{acRange && <> and AC <strong>{rupees(acRange[0], acRange[1])}</strong></>}.</>}
+        </p>
+      ) : (
+        <p class="up-lead">
+          The UPSRTC booking portal showed <strong>no direct bus</strong> from {originCity} to {destinationCity} for {TRAVEL_DAY}. The workable way is to change at <strong>{legs[0].to}</strong>.
+        </p>
+      )}
+    </header>
+
+    {p && (
+      <div class="route-spec-grid">
+        <div class="route-spec-cell"><div class="route-spec-label">First bus</div><div class="route-spec-value">{route.firstBus}</div></div>
+        <div class="route-spec-cell"><div class="route-spec-label">Last bus</div><div class="route-spec-value">{route.lastBus}</div></div>
+        <div class="route-spec-cell"><div class="route-spec-label">Buses listed</div><div class="route-spec-value">{p.n}</div></div>
+        <div class="route-spec-cell"><div class="route-spec-label">Typical time</div><div class="route-spec-value">{span(Math.round(p.min[1] / 5) * 5)}</div></div>
+        <div class="route-spec-cell"><div class="route-spec-label">Distance</div><div class="route-spec-value">{route.distanceKm} km</div></div>
+      </div>
+    )}
+
+    <div class="up-calls">
+      <a class="btn-dial" href={`tel:${tel(route.originStandPhone)}`}>{route.originStandName}: {route.originStandPhone}</a>
+      <a class="btn-dial secondary" href={`tel:${tel(route.destinationStandPhone)}`}>{route.destinationStandName}: {route.destinationStandPhone}</a>
+      <a class="btn-dial secondary" href={`tel:${tel(state.helpline.primary)}`}>UPSRTC helpline: {state.helpline.primary}</a>
+    </div>
+    {tracking && <p>Already waiting? Try <a href={tracking.href}>{tracking.label}</a>.</p>}
+
+    <AdSlot slotId="2791501592" label="Advertisement" />
+
+    {legs && legs.map((l: any) => {
+      const r = ROUTES.find((x: any) => x.stateId === state.id && same(x.originCity, l.from) && same(x.destinationCity, l.to));
+      return (
+        <section>
+          <h2 class="section-title">{l.from} to {l.to}</h2>
+          <p>{plural(l.portal.n)} listed, first {l.firstBus}, last {l.lastBus}, {l.distanceKm} km. {r && <a href={`/${state.slug}/routes/${r.slug}`}>All {l.from} to {l.to} times</a>}</p>
+          <div class="table-container"><table class="depot-table">
+            <thead><tr><th scope="col">Bus type</th><th scope="col">Buses</th><th scope="col">Fare</th></tr></thead>
+            <tbody>{l.classes.map((c: any) => <tr><td class="depot-name-cell">{c.type}</td><td>{c.n}</td><td class="depot-number-cell">{rupees(c.lo, c.hi)}</td></tr>)}</tbody>
+          </table></div>
+        </section>
+      );
+    })}
+
+    {p && (
+      <>
+        <section>
+          <h2 class="section-title">Fare by bus type</h2>
+          <div class="table-container"><table class="depot-table">
+            <thead><tr><th scope="col">Bus type</th><th scope="col">Buses</th><th scope="col">Fare per seat</th></tr></thead>
+            <tbody>{classes.map((c: any) => <tr><td class="depot-name-cell">{c.type}</td><td>{c.n}</td><td class="depot-number-cell">{rupees(c.lo, c.hi)}</td></tr>)}</tbody>
+          </table></div>
+          <p class="up-note">Basic fare per seat as shown on the UPSRTC portal. {p.km[0] !== p.km[2] ? `Fares of the same bus type differ because buses take different roads (${Math.round(p.km[0])} to ${Math.round(p.km[2])} km).` : ''}</p>
+        </section>
+
+        <section>
+          <h2 class="section-title">Where to board in {originCity}</h2>
+          <div class="table-container"><table class="depot-table">
+            <thead><tr><th scope="col">Bus stand</th><th scope="col">Buses</th><th scope="col">First, last</th>{anyVia && <th scope="col">Often via</th>}</tr></thead>
+            <tbody>{boards.map((b: any) => <tr><td class="depot-name-cell">{standOf(b[0])}</td><td>{b[1]}</td><td class="up-num"><span>{clock(b[2])}</span>{b[1] > 1 && <span>{clock(b[3])}</span>}</td>{anyVia && <td>{boardVia(b) || '–'}</td>}</tr>)}</tbody>
+          </table></div>
+          <p class="up-note">In {destinationCity} the buses end at {list(drops.slice(0, 4).map((d: any) => `${standOf(d[0])} (${d[1]})`))}. More numbers: <a href={`/${state.slug}/${route.originDepotSlug}`}>{originCity} side bus stands</a> and <a href={`/${route.destinationCity === 'Jaipur' ? 'rajasthan' : state.slug}/${route.destinationDepotSlug}`}>{destinationCity} side bus stands</a>.</p>
+        </section>
+
+        <AdSlot slotId="5213571252" label="Advertisement" lazy={true} />
+
+        <section>
+          <h2 class="section-title">{originCity} to {destinationCity} departure times</h2>
+          {timesFor('ord').length + timesFor('ac').length > 0 ? (
+            <>
+              {timesFor('ord').length > 0 && <><h3>Ordinary and Rajdhani, non-AC</h3><ul class="up-times">{timesFor('ord').map((t) => <li>{clock(t)}</li>)}</ul></>}
+              {timesFor('ac').length > 0 && <><h3>AC</h3><ul class="up-times">{timesFor('ac').map((t) => <li>{clock(t)}</li>)}</ul></>}
+            </>
+          ) : (
+            <>
+              <p>With {p.n} buses listed there is no need to plan around one departure. This is how many leave in each hour.</p>
+              <ul class="up-hours">{p.hours.map((n: number, h: number) => n > 0 && (
+                <li><span>{hourLabel(h)}</span><i style={`width:${Math.max(3, Math.round((n / maxHour) * 100))}%`}></i><b>{n}</b></li>
+              ))}</ul>
+            </>
+          )}
+          {peak && <p class="up-note">Most buses, {peak.n} of {p.n}, leave between {peak.label.toLowerCase().replace(/\b(am|pm)\b/g, (x) => x.toUpperCase())}.</p>}
+        </section>
+      </>
+    )}
+
+    {(reverse || fromHere.length > 0 || onward.length > 0) && (
+      <section>
+        <h2 class="section-title">Return and connecting buses</h2>
+        <ul class="sibling-grid">
+          {reverse && <li><a class="sibling-link" href={`/${reverse.stateId}/routes/${reverse.slug}`}>{destinationCity} to {originCity}: {reverse.firstBus} to {reverse.lastBus}</a></li>}
+          {[...fromHere, ...onward].map((r: any) => <li><a class="sibling-link" href={`/${r.stateId}/routes/${r.slug}`}>{r.originCity} to {r.destinationCity}, from {r.fares[0].price}</a></li>)}
+        </ul>
+      </section>
+    )}
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 class="section-title" id="faq-heading">Questions about {originCity} to {destinationCity} buses</h2>
+      <div class="faq-group">{faqs.map((f) => <details class="faq-item"><summary>{f.q}</summary><div class="faq-answer"><p>{f.a}</p></div></details>)}</div>
+    </section>
+
+    <section class="trust-statement-box">
+      <h2 class="trust-statement-title">Where this comes from</h2>
+      <p class="trust-statement-text">Times, fares and stands were read from UPSRTC's booking portal, <a href="https://www.onlineupsrtc.co.in" rel="noopener">onlineupsrtc.co.in</a>, on {CHECKED} for travel on {TRAVEL_DAY}. Buses that UPSRTC does not put on the portal are not counted, and other days can differ, so check your own date before you travel. Phone numbers are from the <a href="https://upsrtc.up.gov.in/en/page/helpline-directory" rel="noopener">UPSRTC enquiry directory</a>{route.destinationCity === 'Jaipur' ? '; the Jaipur number is on our Rajasthan pages' : ''}. This is an independent site, not UPSRTC.</p>
+    </section>
+
+    <AdSlot slotId="1274326246" label="Advertisement" lazy={true} />
+
+    <section class="sibling-mesh">
+      <h2 class="section-title">More UP Roadways routes</h2>
+      <ul class="sibling-grid">{siblingRoutes.map((r: any) => <li><a class="sibling-link" href={`/${state.slug}/routes/${r.slug}`}>{r.originCity} to {r.destinationCity}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>

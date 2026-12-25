@@ -150,7 +150,7 @@ export const GUIDES = [
         <a href="tel:18001802877">1800-180-2877</a>.</p>`,
     faq: [
       { q: 'How do I check the UPSRTC bus timetable?', a: 'Enter your two stations and date on the official portal onlineupsrtc.co.in — it lists every scheduled service with departure time, bus class and fare. To confirm a specific departure is running today, call that bus station\'s enquiry line.' },
-      { q: 'Does UPSRTC have live bus tracking?', a: 'This site does not track live bus positions. For scheduled timings use the official portal onlineupsrtc.co.in, and for today\'s departures call the relevant bus station\'s enquiry number.' },
+      { q: 'Does UPSRTC have live bus tracking?', a: 'Yes. UPSRTC shows live bus positions on its Margdarshi site and app, by bus number. For the timetable use onlineupsrtc.co.in, and for today\'s departures call the bus station\'s enquiry number.' },
     ],
   },
   {

@@ -112,7 +112,7 @@ const topCities = depots
 const stateRoutes = ROUTES.filter((r) => r.stateId === state.id);
 const hubDescOverrides: Record<string, string> = {
   'rajasthan': `Check Rajasthan Roadways (RSRTC) bus stand enquiry numbers for Jaipur Sindhi Camp, Jodhpur, Udaipur, Ajmer & ${depots.length} divisions, plus ${stateRoutes.length} 2026 bus timings.`,
-  'uttar-pradesh': `Check UP Roadways (UPSRTC) bus stand enquiry numbers for Lucknow, Agra, Kanpur, Varanasi & ${depots.length} divisions, plus ${stateRoutes.length} 2026 Janrath & Volvo timings.`,
+  'uttar-pradesh': `Check UP Roadways (UPSRTC) bus stand enquiry numbers for Lucknow, Agra, Kanpur, Varanasi & more: ${depots.length} pages, plus ${stateRoutes.length} routes with bus times and fares.`,
 };
 const richHubDesc = hubDescOverrides[state.id]
   ?? `Check ${state.corporation} (${state.name}) bus stand enquiry numbers for ${topCities} & ${depots.length} divisions, ${stateRoutes.length} 2026 route timetables & 24x7 helpline info.`;
@@ -148,6 +148,9 @@ const breadcrumbs = [
   { label: state.name, href: path },
 ];
 
+// UP has pages for towns and single stands as well as its 20 regions
+const isUP = state.id === 'uttar-pradesh';
+const regionCount = new Set(depots.map((d) => d.region)).size;
 const totalStands = depots.reduce((acc, d) => acc + d.stands.length, 0);
 
 const jsonLd = [
@@ -194,7 +197,7 @@ const jsonLd = [
       <div class="route-spec-grid" style="margin-top:1rem;margin-bottom:1.5rem;">
         <div class="route-spec-cell">
           <div class="route-spec-label">Divisional Stations</div>
-          <div class="route-spec-value">{depots.length} Divisions</div>
+          <div class="route-spec-value">{isUP ? regionCount : depots.length} Divisions</div>
         </div>
         <div class="route-spec-cell">
           <div class="route-spec-label">Bus Terminals</div>
@@ -366,7 +369,7 @@ const jsonLd = [
                 </div>
                 <h3 class="rtc-card-title" style="font-size:1.05rem;">{name} Bus Station</h3>
                 <p style="font-size:0.82rem;color:var(--slate-muted);margin-top:0.2rem;">
-                  {d.region} Transport Division
+                  {isUP ? (d.inCity ? `Stand in ${d.inCity}` : `${d.region} region`) : `${d.region} Transport Division`}
                 </p>
               </div>
               <div class="rtc-card-meta">
