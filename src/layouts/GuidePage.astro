@@ -3,7 +3,7 @@ import Base from './Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { ROUTES } from '../data/routes.data.mjs';
 import { deriveSchedule } from '../lib/schedule.mjs';
-import { CHECKED, TRAVEL_DAY } from '../lib/portal.mjs';
+import { corpFor } from '../lib/corp.mjs';
 
 /**
  * Renders one state-level informational guide. Like DepotPage, everything is props — no state
@@ -26,6 +26,7 @@ const stateRoutes = isTimetable
       .map((r: any) => ({ ...r, sched: deriveSchedule(r) }))
       .sort((a: any, b: any) => a.originCity.localeCompare(b.originCity) || a.destinationCity.localeCompare(b.destinationCity))
   : [];
+const C = corpFor(state.slug);
 const isTracking = guide.slug.endsWith('-bus-tracking');
 const isPnr = guide.slug.endsWith('-pnr-status');
 const trackRoutes = isTracking ? ROUTES.filter((r: any) => r.stateId === state.slug).slice(0, 8) : [];
@@ -37,7 +38,7 @@ for (const r of stateRoutes) {
 const busiestOrigins = [...byOrigin.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 6);
 const earliest = stateRoutes.filter((r: any) => r.sched).sort((a: any, b: any) => a.sched.first - b.sched.first)[0];
 const totalDaily = stateRoutes.reduce((n: number, r: any) => n + (r.portal ? r.portal.n : r.sched ? r.sched.approxDaily : 0), 0);
-// UPSRTC records are counts read from the booking portal, not a pattern to extrapolate
+// Portal records (UPSRTC, RSRTC) are counts read from the booking portal, not a pattern to extrapolate
 const fromPortal = stateRoutes.some((r: any) => r.portal);
 const nightRoutes = stateRoutes.filter((r: any) => r.sched?.overnight);
 
@@ -64,7 +65,7 @@ if (guide.faq?.length) {
     {trackRoutes.length > 0 && (
       <div class="guide-body">
         <h2>First and last bus on popular {state.corporation} routes</h2>
-        <p>Before you worry about a missing bus, check that it is still due. {trackRoutes.some((r: any) => r.portal) ? `These are from the UPSRTC booking portal for ${TRAVEL_DAY}, so check your own date too.` : 'These timings are indicative, so confirm at the counter.'}</p>
+        <p>Before you worry about a missing bus, check that it is still due. {trackRoutes.some((r: any) => r.portal) ? `These are from the ${state.corporation} booking portal for ${C?.portal.TRAVEL_DAY}, so check your own date too.` : 'These timings are indicative, so confirm at the counter.'}</p>
         <table>
           <thead><tr><th scope="col">Route</th><th scope="col">First bus</th><th scope="col">Last bus</th></tr></thead>
           <tbody>
@@ -85,10 +86,10 @@ if (guide.faq?.length) {
               {state.corporation} time table: first bus, last bus and fare on {stateRoutes.length} routes
             </h2>
             <p class="section-subtitle" style="margin-bottom:0;">
-              {fromPortal ? `Read from the UPSRTC booking portal on ${CHECKED} for ${TRAVEL_DAY}: ${totalDaily.toLocaleString('en-IN')} buses in all.` : `Together these corridors carry roughly ${totalDaily.toLocaleString('en-IN')} scheduled departures a day.`}
+              {fromPortal ? `Read from the ${state.corporation} booking portal on ${C?.portal.CHECKED} for ${C?.portal.TRAVEL_DAY}: ${totalDaily.toLocaleString('en-IN')} buses in all.` : `Together these corridors carry roughly ${totalDaily.toLocaleString('en-IN')} scheduled departures a day.`}
               {earliest && ` The earliest regular departure is ${earliest.firstBus} (${earliest.originCity} to ${earliest.destinationCity}).`}
               {nightRoutes.length > 0 && ` ${nightRoutes.length} routes keep running after 9 PM or round the clock.`}
-              {' '}Tap a route for {fromPortal ? 'every fare, boarding stand and counter number' : 'departures by time of day, arrival times and counter numbers'}.
+              {' '}Tap a route for {fromPortal ? (C?.corp === 'RSRTC' ? 'every fare, departure time and enquiry number' : 'every fare, boarding stand and counter number') : 'departures by time of day, arrival times and counter numbers'}.
             </p>
           </div>
           <a class="section-link" href={`/${state.slug}/routes`} style="white-space:nowrap;">
@@ -143,7 +144,7 @@ if (guide.faq?.length) {
             </tbody>
           </table>
         </div>
-        <p style="font-size:0.82rem;color:var(--slate-muted);margin-top:0.6rem;">{fromPortal ? 'Fares are the lowest basic fare on the portal. Buses that cannot be booked online are not counted, and other days can differ.' : `Timings and fares are indicative 2026 ${state.corporation} ranges from published schedules and change with season; confirm with the depot counter before travel.`}</p>
+        <p style="font-size:0.82rem;color:var(--slate-muted);margin-top:0.6rem;">{fromPortal ? `Fares are the lowest ${C?.fareWord} on the portal. Buses that cannot be booked online are not counted, and other days can differ.` : `Timings and fares are indicative 2026 ${state.corporation} ranges from published schedules and change with season; confirm with the depot counter before travel.`}</p>
       </section>
     )}
 

@@ -26,7 +26,7 @@ const DESK = {
   bareilly: ['Bareilly Satellite Bus Station', '6389149100', 'bareilly'],
   aligarh: ['Aligarh Satellite Bus Station', '7618466466', 'aligarh'],
   noida: ['Noida Bus Station', '0120-2507864', 'noida'],
-  jaipur: ['Sindhi Camp Bus Stand, Jaipur', '0141-2207914', 'jaipur'],
+  jaipur: ['Sindhi Camp Bus Stand, Jaipur', '0141-2207902', 'jaipur'],
 };
 
 // Road shown on the cards, both directions. General geography, not from the portal.
@@ -92,7 +92,8 @@ export const UP_ROUTES = PAIRS.map(([from, to, a, b, opt = {}]) => {
     id, slug: `${id}-bus-time-table`, stateId: 'uttar-pradesh', corporation: 'UPSRTC',
     originCity, destinationCity, fromKey: from, toKey: to,
     originDepotSlug: `${originDepot}-bus-station-contact-number`, originStandName, originStandPhone,
-    destinationDepotSlug: `${destinationDepot}-bus-station-contact-number`, destinationStandName, destinationStandPhone,
+    destinationDepotSlug: `${destinationDepot}-bus-station-contact-number`,
+    destinationDepotHref: `/${destinationDepot === 'jaipur' ? 'rajasthan' : 'uttar-pradesh'}/${destinationDepot}-bus-station-contact-number`, destinationStandName, destinationStandPhone,
     highway: legs ? cityOf(opt.change) : ROAD[[from, to].sort().join('>')], legs, ...facts,
     highlights: [], description: '',
   };

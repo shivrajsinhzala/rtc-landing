@@ -68,7 +68,7 @@ export const STATES = {
     corporationFull: 'Rajasthan State Road Transport Corporation',
     brand: 'Rajasthan Roadways Bus Info',
     officialSite: 'https://transport.rajasthan.gov.in/rsrtc',
-    helpline: { primary: '1800-2000-103', label: '24x7 RSRTC passenger helpline' },
+    helpline: { primary: '1800-2000-103', label: 'RSRTC control room, 24 hours, for complaints' },
     lang: 'en',
     htmlLang: 'en-IN',
   },
