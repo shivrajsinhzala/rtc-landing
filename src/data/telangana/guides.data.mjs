@@ -1,7 +1,8 @@
 /**
  * State-level utility guides for Telangana (TGSRTC).
- * High-intent informational queries: helpline, bus fare, online booking, timetable schedule.
- * Sourced directly from official Telangana State Road Transport Corporation records (https://tgsrtc.telangana.gov.in).
+ * Contacts: https://tgsrtc.telangana.gov.in/contact-us
+ * Booking, fees and cancellation: https://www.tgsrtcbus.in/terms-and-conditions.html
+ * Read on 27 December 2026.
  */
 
 import { PNR } from '../pnr.data.mjs';
@@ -10,122 +11,120 @@ export const GUIDES = [
   {
     slug: 'tgsrtc-helpline-number',
     navLabel: 'TGSRTC helpline & customer care',
-    title: 'TGSRTC Helpline Number — 24x7 Customer Care, Enquiry & Complaints',
-    description: 'TGSRTC official helpline 040-69440000 for Telangana bus enquiries, timetable status, online booking refunds, and passenger assistance.',
-    h1: 'TGSRTC helpline number & 24x7 passenger customer care',
+    title: 'TGSRTC Helpline Number: Call Centre, Enquiry and Complaints',
+    description: 'TGSRTC call centre 040-69440000 and 040-23450033, online support email and bus stand enquiry numbers for Telangana.',
+    h1: 'TGSRTC helpline number and call centre',
     bodyHtml: `
       <div class="card">
-        <p style="margin:0 0 .5rem;font-weight:600;">TGSRTC 24x7 Statewide Passenger Customer Care</p>
+        <p style="margin:0 0 .5rem;font-weight:600;">TGSRTC Call Centre</p>
         <div class="call-btns"><a href="tel:${'040-69440000'.replace(/[^0-9]/g, '')}">Call 040-69440000</a></div>
       </div>
-      <p>The primary statewide contact line for Telangana State Road Transport Corporation (TGSRTC) — covering bus timetables, platform inquiries, trip delays, cancellation refunds, and commuter grievances — is <a href="tel:${'040-69440000'.replace(/[^0-9]/g, '')}">040-69440000</a>.</p>
+      <p>The TGSRTC call centre numbers are <a href="tel:${'040-69440000'.replace(/[^0-9]/g, '')}">040-69440000</a> and <a href="tel:${'040-23450033'.replace(/[^0-9]/g, '')}">040-23450033</a>.</p>
 
-      <h2>Key Contact Desks & Helplines</h2>
+      <h2>Contacts</h2>
       <table>
-        <tr><th>Requirement</th><th>Contact Channel / Desk</th></tr>
-        <tr><td>Statewide 24x7 passenger helpline</td><td><a href="tel:${'040-69440000'.replace(/[^0-9]/g, '')}">040-69440000</a></td></tr>
-        <tr><td>Alternative / Control room line</td><td><a href="tel:${'040-23450033'.replace(/[^0-9]/g, '')}">040-23450033</a></td></tr>
-        <tr><td>Official web portal</td><td><a href="https://tgsrtc.telangana.gov.in" target="_blank" rel="noopener">tgsrtc.telangana.gov.in</a></td></tr>
-        <tr><td>Online reservation support email</td><td>online.support@tgsrtcbus.in</td></tr>
-        <tr><td>Specific bus stand enquiry</td><td>See regional bus stand directory below</td></tr>
+        <tr><th>Requirement</th><th>Contact</th></tr>
+        <tr><td>Call centre</td><td><a href="tel:${'040-69440000'.replace(/[^0-9]/g, '')}">040-69440000</a>, <a href="tel:${'040-23450033'.replace(/[^0-9]/g, '')}">040-23450033</a></td></tr>
+        <tr><td>Online support email</td><td>online.support@tgsrtcbus.in</td></tr>
+        <tr><td>Official website</td><td><a href="https://tgsrtc.telangana.gov.in" target="_blank" rel="noopener">tgsrtc.telangana.gov.in</a></td></tr>
+        <tr><td>Bus stand enquiry</td><td><a href="/telangana">Telangana bus station directory</a></td></tr>
       </table>
 
-      <h2>How to lodge a grievance or request refund</h2>
+      <h2>Complaints and refunds</h2>
       <ol>
-        <li><strong>Call Customer Care:</strong> Dial <a href="tel:${'040-69440000'.replace(/[^0-9]/g, '')}">040-69440000</a> with your Ticket PNR or bus registration details.</li>
-        <li><strong>Online Complaint Portal:</strong> Visit the official web portal at <a href="https://tgsrtc.telangana.gov.in" target="_blank" rel="noopener">tgsrtc.telangana.gov.in</a> and register your grievance under passenger assistance.</li>
-        <li><strong>Station Master Office:</strong> At any central bus station, record your complaint in the official Complaint Register in the Station Master room.</li>
-      </ol>
-      <p>For station-specific enquiry counters, check the direct telephone numbers in our <a href="/telangana">Telangana bus station directory</a>.</p>`,
+        <li><strong>Call:</strong> Dial <a href="tel:${'040-69440000'.replace(/[^0-9]/g, '')}">040-69440000</a> and keep your ticket number ready.</li>
+        <li><strong>Write online:</strong> Use the <a href="https://www.tgsrtcbus.in/contact.html" target="_blank" rel="noopener">contact form on tgsrtcbus.in</a>. It has options for complaints and for payments and refunds.</li>
+      </ol>`,
     faq: [
-      { q: 'What is the TGSRTC customer care telephone number?', a: 'The primary customer care phone number for TGSRTC in Telangana is 040-69440000, assisted by control room line 040-23450033.' },
-      { q: 'How can I enquire about bus delays or departure platform numbers?', a: 'You can call the 24x7 control line at 040-69440000 or check the direct platform inquiry counters listed under each district bus station.' },
-      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Open Manage/Cancel on tgsrtcbus.in and enter your ticket number with the email or phone number used for booking.' }
+      { q: 'What is the TGSRTC call centre number?', a: '040-69440000 or 040-23450033.' },
+      { q: 'Is there a TGSRTC support email?', a: 'Yes, online.support@tgsrtcbus.in.' },
+      { q: 'How do I cancel my online bus ticket and get a refund?', a: 'Open Manage/Cancel on tgsrtcbus.in and enter your ticket number with the email or phone number used for booking.' },
     ]
   },
   {
     slug: 'tgsrtc-bus-fare',
     navLabel: 'TGSRTC bus fare & ticket pricing',
-    title: 'TGSRTC Bus Fare — Rates, Service Classes & Concession Rules',
-    description: 'How TGSRTC bus fares are calculated across Telangana: distance slabs, service classes, online booking charges, and passenger welfare concessions.',
-    h1: 'TGSRTC bus fare calculation, service classes & concessions',
+    title: 'TGSRTC Bus Fare: Service Classes, Online Fees and Free Travel',
+    description: 'Where to see the current TGSRTC bus fare, the extra fees on online tickets, main bus classes and the Maha Lakshmi free travel scheme.',
+    h1: 'TGSRTC bus fare, online fees and free travel',
     bodyHtml: `
-      <p>Telangana State Road Transport Corporation (TGSRTC) determines passenger bus fares based on distance slabs (per kilometer tariff) approved by the State Transport Authority of Telangana. Total payable fares reflect service class, highway toll surcharges, passenger insurance cess, and valid government welfare concessions.</p>
+      <p>To see the current fare for a journey, search the route and date on <a href="https://www.tgsrtcbus.in/" target="_blank" rel="noopener">tgsrtcbus.in</a>. The search results show the fare for each bus and do not ask you to log in.</p>
 
-      <h2>TGSRTC Bus Service Classes</h2>
+      <h2>TGSRTC bus classes</h2>
       <ul>
-        <li><strong>Palle Velugu:</strong> Green rural transport buses connecting mandals and villages across all Telangana districts.</li>
-        <li><strong>Express & Deluxe:</strong> Fast intercity buses connecting Hyderabad with Warangal, Nizamabad, Karimnagar, and Khammam.</li>
-        <li><strong>Super Luxury:</strong> Non-AC 2x2 pushback seating buses operating on primary state and national highways.</li>
-        <li><strong>Rajdhani AC:</strong> High-frequency air-conditioned intercity buses with executive pushback seating.</li>
-        <li><strong>Garuda Plus & Lahari:</strong> Multi-axle Volvo and non-AC/AC sleeper buses operating long-distance routes across South India.</li>
+        <li><strong>Village and city:</strong> Palle Velugu, City Ordinary, Metro Express, Metro Deluxe.</li>
+        <li><strong>Intercity:</strong> Express, Deluxe, Super Luxury.</li>
+        <li><strong>AC and sleeper:</strong> Rajadhani AC, Garuda Plus, Lahari.</li>
       </ul>
 
-      <h2>Welfare Concessions & Free Travel Schemes</h2>
-      <p>Maha Lakshmi Scheme provides 100% free bus travel for all domicile women, girls, and transgender persons in Palle Velugu and Express buses; subsidized student passes.</p>
+      <h2>Extra fees on online tickets</h2>
+      <p>The <a href="https://www.tgsrtcbus.in/terms-and-conditions.html" target="_blank" rel="noopener">booking terms</a> list a service charge of 2.5% on the fare, a passenger fee of Rs 5 and a safety fee of Rs 1 per passenger. Reservation and service charges are not refunded when you cancel.</p>
 
-      <h2>Important Fare Calculation Information</h2>
-      <p>Ticket fares may undergo periodic regulatory revisions to align with fuel prices and toll gate tariff changes. For exact live ticket pricing, commuters are advised to use the official fare calculator on <a href="https://tgsrtc.telangana.gov.in" target="_blank" rel="noopener">tgsrtc.telangana.gov.in</a> or review our point-to-point <a href="/telangana/routes">Telangana intercity bus route schedules</a>.</p>`,
+      <h2>Maha Lakshmi free travel</h2>
+      <p>Women, girls and transgender persons can travel free within Telangana on Palle Velugu and Express buses, as per the <a href="https://mulugu.telangana.gov.in/schemes/" target="_blank" rel="noopener">Telangana district scheme page</a>.</p>`,
     faq: [
-      { q: 'How is TGSRTC bus fare calculated?', a: 'Fares are calculated based on tariff per passenger-kilometer for the specific bus category (Ordinary, Deluxe, AC), plus toll fees and statutory passenger welfare cess.' },
-      { q: 'What travel concessions are available in Telangana buses?', a: 'Maha Lakshmi Scheme provides 100% free bus travel for all domicile women, girls, and transgender persons in Palle Velugu and Express buses; subsidized student passes.' },
-      { q: 'Do online ticket bookings attract extra convenience fees?', a: 'Online reservations made through tgsrtcbus.in may incur a nominal portal service charge or payment gateway fee.' }
+      { q: 'Where can I check the current TGSRTC fare?', a: 'Search your route and date on tgsrtcbus.in.' },
+      { q: 'Who can travel free on TGSRTC buses?', a: 'Under the Maha Lakshmi scheme, women, girls and transgender persons can travel free within Telangana on Palle Velugu and Express buses.' },
+      { q: 'Do online tickets have extra fees?', a: 'Yes. The booking terms list a 2.5% service charge, a Rs 5 passenger fee and a Rs 1 safety fee.' },
     ]
   },
   {
     slug: 'tgsrtc-online-ticket-booking',
     navLabel: 'TGSRTC online ticket booking',
     title: 'TGSRTC Online Ticket Booking — How to Reserve Bus Seats Online',
-    description: 'Step-by-step guide to reserve TGSRTC bus tickets online on tgsrtcbus.in: seat selection, digital payments, ticket download, and cancellation rules.',
+    description: 'Step-by-step guide to reserve TGSRTC bus tickets online on tgsrtcbus.in: seat selection, payment, ticket and cancellation rules.',
     h1: 'TGSRTC online bus ticket booking guide',
     bodyHtml: `
       <div class="card">
         <p style="margin:0 0 .5rem;font-weight:600;">Official Online Passenger Reservation Portal</p>
-        <div class="call-btns"><a href="https://tgsrtc.telangana.gov.in" target="_blank" rel="noopener">Visit tgsrtcbus.in</a></div>
+        <div class="call-btns"><a href="https://www.tgsrtcbus.in/" target="_blank" rel="noopener">Visit tgsrtcbus.in</a></div>
       </div>
-      <p>Passengers can reserve advance seats on TGSRTC express, deluxe, and AC bus services across Telangana through the official ticketing portal <a href="https://tgsrtc.telangana.gov.in" target="_blank" rel="noopener">tgsrtcbus.in</a> or official mobile applications.</p>
+      <p>Passengers can reserve advance seats on TGSRTC express, deluxe, and AC bus services across Telangana through the official ticketing portal <a href="https://www.tgsrtcbus.in/" target="_blank" rel="noopener">tgsrtcbus.in</a> or official mobile applications.</p>
 
       <h2>Step-by-Step Ticket Reservation Process</h2>
       <ol>
-        <li><strong>Open Official Website:</strong> Visit <a href="https://tgsrtc.telangana.gov.in" target="_blank" rel="noopener">tgsrtcbus.in</a> or launch the official mobile app.</li>
-        <li><strong>Search Journey:</strong> Select your Origin city, Destination city, and Date of Journey. Click 'Search Services'.</li>
+        <li><strong>Open Official Website:</strong> Visit <a href="https://www.tgsrtcbus.in/" target="_blank" rel="noopener">tgsrtcbus.in</a> or launch the official mobile app.</li>
+        <li><strong>Search Journey:</strong> Select your Origin city, Destination city, and Date of Journey. Click 'Search'.</li>
         <li><strong>Select Service & Seats:</strong> Filter departures by bus category (Express, Deluxe, AC Sleeper), select your preferred seat layout, and enter passenger names.</li>
         <li><strong>Digital Payment:</strong> Pay securely using UPI, Credit Card, Debit Card, or Net Banking.</li>
-        <li><strong>Download Ticket:</strong> Receive your confirmation SMS and email with PNR details. Save the e-ticket PDF on your smartphone.</li>
+        <li><strong>Keep your ticket:</strong> Save or print the e-ticket. Carry it with your photo ID.</li>
       </ol>
 
-      <h2>Cancellation & Rescheduling Guidelines</h2>
-      <p>Cancellations can be made online before the scheduled trip departure from the originating station. Cancellation fees apply as per standard transport corporation slabs based on notice duration.</p>`,
+      <h2>Cancellation rules</h2>
+      <p>You can cancel an e-ticket only up to 1 hour before the bus is due to start from its first station. The charges in the <a href="https://www.tgsrtcbus.in/terms-and-conditions.html" target="_blank" rel="noopener">booking terms</a> are:</p>
+      <table>
+        <tr><th>When you cancel</th><th>Deducted</th></tr>
+        <tr><td>More than 48 hours before</td><td>Reservation and service charges</td></tr>
+        <tr><td>48 to 24 hours before</td><td>10% of fare, plus those charges</td></tr>
+        <tr><td>24 to 2 hours before</td><td>25% of fare, plus those charges</td></tr>
+        <tr><td>Up to 1 hour before</td><td>50% of fare, plus those charges</td></tr>
+      </table>
+      <p>If TGSRTC cancels the service, cancel your ticket within 15 days of the journey date to get the refund.</p>`,
     faq: [
-      { q: 'What is the official website to book TGSRTC tickets online?', a: 'The official booking portal is tgsrtcbus.in. Avoid third-party unverified portals for direct official refunds.' },
-      { q: 'Can I travel with an m-ticket or SMS confirmation?', a: 'Yes, showing the official SMS or m-ticket on your mobile phone alongside a valid government photo ID is accepted.' },
-      { q: 'What happens if a bus service is cancelled by TGSRTC?', a: 'If a scheduled service is cancelled due to operational reasons, full ticket fare is refunded directly to your original bank account.' }
+      { q: 'What is the official website to book TGSRTC tickets online?', a: 'The official booking portal is tgsrtcbus.in.' },
+      { q: 'Can I travel with an m-ticket or SMS confirmation?', a: 'The booking terms accept the e-ticket copy, SMS or mail at boarding, with ID proof.' },
+      { q: 'What happens if a bus service is cancelled by TGSRTC?', a: 'Cancel your ticket within 15 days of the journey date to get the refund.' }
     ]
   },
   {
     slug: 'tgsrtc-bus-timetable',
     navLabel: 'TGSRTC bus timetable & schedules',
-    title: 'TGSRTC Bus Timetable — Daily Departure Schedules & Routes',
-    description: 'Directory reference for TGSRTC bus departure timings, first bus, last bus, night services, and intercity frequencies connecting Telangana.',
-    h1: 'TGSRTC bus timetable, daily schedules & route frequency',
+    title: 'TGSRTC Bus Timetable: Where to Check Departure Times',
+    description: 'How to check TGSRTC bus departure times for a route and date on the official booking site, and where to ask by phone.',
+    h1: 'TGSRTC bus timetable and departure times',
     bodyHtml: `
-      <p>Comprehensive schedule reference for Telangana State Road Transport Corporation (TGSRTC) buses operating from central bus terminals and district transport hubs across Telangana.</p>
+      <p>For departure and arrival times, search your route and date on <a href="https://www.tgsrtcbus.in/" target="_blank" rel="noopener">tgsrtcbus.in</a>. The results list each bus with its service number, times, class and fare, without a login.</p>
       <p>Already waiting? See <a href="/telangana/tgsrtc-bus-tracking">how to track the bus live</a>.</p>
 
-      <h2>Finding Bus Schedules</h2>
-      <p>Depending on whether you need terminal platform timings or point-to-point highway schedules:</p>
+      <h2>Other ways to check</h2>
       <ul>
-        <li><strong>District Station Timetables:</strong> Visit our <a href="/telangana">Telangana bus station directory</a> to view platform counters, station master numbers, and local departures.</li>
-        <li><strong>Intercity Route Timetables:</strong> View our dedicated <a href="/telangana/routes">Telangana intercity bus routes directory</a> for departure intervals, distance, travel duration, and fare comparisons.</li>
-        <li><strong>24x7 Customer Enquiry:</strong> Call the central helpline at <a href="tel:${'040-69440000'.replace(/[^0-9]/g, '')}">040-69440000</a> for live bus running updates.</li>
-      </ul>
-
-      <h2>Frequency & Night Bus Operations</h2>
-      <p>Major intercity corridors operate high-frequency departures with buses departing every 15 to 30 minutes during peak daytime hours (06:00 AM to 10:00 PM). Overnight sleeper and luxury express services run regularly between commercial capitals and industrial centers.</p>`,
+        <li><strong>Bus stand enquiry:</strong> Numbers are in the <a href="/telangana">Telangana bus station directory</a>.</li>
+        <li><strong>Route pages:</strong> See the <a href="/telangana/routes">Telangana bus routes directory</a>. Confirm times on the official site before you travel.</li>
+        <li><strong>Call centre:</strong> <a href="tel:${'040-69440000'.replace(/[^0-9]/g, '')}">040-69440000</a>.</li>
+      </ul>`,
     faq: [
-      { q: 'Where can I find daily TGSRTC bus departure timings?', a: 'Daily departure timings are published at station inquiry counters and through our verified route guides on /telangana/routes.' },
-      { q: 'Do TGSRTC buses operate 24 hours a day?', a: 'Yes, high-density intercity corridors and interstate express routes have regular 24x7 operations including night sleeper services.' },
-      { q: 'What should I do if a scheduled bus is running late?', a: 'Contact the station master desk at your boarding terminal or call the central helpline at 040-69440000.' }
+      { q: 'Where can I find TGSRTC bus departure times?', a: 'Search your route and date on tgsrtcbus.in, or ask at the bus stand.' },
+      { q: 'What should I do if a bus is running late?', a: 'Track it in the TGSRTC Gamyam app, or call 040-69440000.' },
     ]
   },
   {

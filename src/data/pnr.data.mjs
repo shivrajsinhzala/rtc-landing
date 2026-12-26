@@ -167,7 +167,7 @@ ${ol('Find the ticket number in your confirmation email or SMS.', 'Open Manage/C
 <h2>What you must carry</h2>
 <p>The site's terms ask for a copy of the e-ticket and the photo ID named on it. They also say an e-ticket cannot be passed to another person, and that TGSRTC may change a seat number. If your seat is different when you board, ask the conductor.</p>
 <h2>Failed payment or refund</h2>
-<p>The terms give online.support@tsrtcbus.in for money deducted without a ticket. Include the ticket or transaction number. The call centre is ${tel('040-69440000')}.</p>
+<p>For money deducted without a ticket, write to online.support@tgsrtcbus.in. Include the ticket or transaction number. The call centre is ${tel('040-69440000')}.</p>
 <p>To find the bus on the day, use the service number from the same ticket: see <a href="/telangana/tgsrtc-bus-tracking">TGSRTC bus tracking with Gamyam</a>.</p>
 <div lang="te"><h2>TGSRTC టికెట్ స్టేటస్ (తెలుగు)</h2>${ol('tgsrtcbus.in లో Manage/Cancel తెరవండి.', 'టికెట్ నంబర్ నమోదు చేయండి.', 'బుకింగ్ సమయంలో ఇచ్చిన ఈమెయిల్ లేదా ఫోన్ నంబర్ ఇవ్వండి.', 'Submit నొక్కండి.')}</div>
 ${about('TGSRTC')}`,

@@ -176,7 +176,7 @@ export const STATES = {
     corporationFull: 'Telangana State Road Transport Corporation',
     brand: 'TGSRTC Telangana RTC Info',
     officialSite: 'https://tgsrtc.telangana.gov.in',
-    helpline: { primary: '040-69440000', label: '24x7 TGSRTC passenger call centre' },
+    helpline: { primary: '040-69440000', label: 'TGSRTC passenger call centre' },
     lang: 'en',
     htmlLang: 'en-IN',
   },

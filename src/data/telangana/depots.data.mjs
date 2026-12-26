@@ -1,53 +1,54 @@
 /**
- * Sourced directly from Telangana State Road Transport Corporation (TGSRTC)
- * official directory and passenger helpline records (tgsrtc.telangana.gov.in).
- * 24x7 Call Centre: 040-69440000 / 040-23450033.
+ * Source: https://tgsrtc.telangana.gov.in/contact-us (Bus Stations tab).
+ * Read on 27 December 2026. The page shows no date. Only numbers listed there are kept.
+ * Call centre: 040-69440000 / 040-23450033 (same page).
  */
 
 const tel = (n) => n.replace(/[^0-9]/g, '');
 
 export const DEPOTS = [
   { city: 'hyderabad', region: 'Hyderabad', stands: [
-    { label: 'Mahatma Gandhi Bus Station (MGBS / Imlibun Terminal 1 & 2)', numbers: ['040-24614406', '040-24614407'] },
-    { label: 'Jubilee Bus Station (JBS Secunderabad / Northbound)', numbers: ['040-27802203', '040-27802204'] },
-    { label: 'TGSRTC Central Reservation Counter & Parcel Office', numbers: ['040-69440000'] },
+    { label: 'Mahatma Gandhi Bus Station (MGBS / Imlibun Terminal 1 & 2)', numbers: ['9959226257', '9959224911'] },
+    { label: 'Jubilee Bus Station (JBS Secunderabad / Northbound)', numbers: ['040-27802203', '9959226246'] },
+    { label: 'TGSRTC Call Centre', numbers: ['040-69440000', '040-23450033'] },
   ] },
   { city: 'warangal', region: 'Warangal', stands: [
-    { label: 'Hanamkonda Bus Station (Warangal West)', numbers: ['0870-2441400', '0870-2441401'] },
-    { label: 'Warangal Central Bus Station (Railway Station Road)', numbers: ['0870-2562400'] },
+    { label: 'Hanamkonda Bus Station (Warangal West)', numbers: ['7382926136'] },
+    { label: 'Warangal-1 Bus Station', numbers: ['9959226056'] },
+    { label: 'Warangal-2 Bus Station', numbers: ['9959226057'] },
   ] },
   { city: 'nizamabad', region: 'Nizamabad', stands: [
-    { label: 'Nizamabad TGSRTC Central Bus Station', numbers: ['08462-224400', '08462-224401'] },
+    { label: 'Nizamabad TGSRTC Central Bus Station', numbers: ['9959226022'] },
   ] },
   { city: 'karimnagar', region: 'Karimnagar', stands: [
-    { label: 'Karimnagar TGSRTC Central Bus Station (Terminal 1 & 2)', numbers: ['0878-2242400', '0878-2242401'] },
+    { label: 'Karimnagar TGSRTC Central Bus Station (Terminal 1 & 2)', numbers: ['9959225931'] },
   ] },
   { city: 'khammam', region: 'Khammam', stands: [
-    { label: 'Khammam TGSRTC Central Bus Station', numbers: ['08742-224400', '08742-224401'] },
+    { label: 'Khammam Old Bus Station', numbers: ['9959225979'] },
   ] },
   { city: 'nalgonda', region: 'Nalgonda', stands: [
-    { label: 'Nalgonda TGSRTC Central Bus Station', numbers: ['08682-224400', '08682-224401'] },
+    { label: 'Nalgonda TGSRTC Central Bus Station', numbers: ['9490053652'] },
   ] },
   { city: 'mahabubnagar', region: 'Mahabubnagar', alsoKnownAs: 'Palamoor', stands: [
-    { label: 'Mahabubnagar TGSRTC Central Bus Station', numbers: ['08542-242400', '08542-242401'] },
+    { label: 'Mahabubnagar TGSRTC Central Bus Station', numbers: ['9959226295'] },
   ] },
   { city: 'adilabad', region: 'Adilabad', stands: [
-    { label: 'Adilabad TGSRTC Bus Station', numbers: ['08732-224400', '08732-224401'] },
+    { label: 'Adilabad TGSRTC Bus Station', numbers: ['8331033707'] },
   ] },
   { city: 'ramagundam', region: 'Peddapalli', alsoKnownAs: 'Godavarikhani', stands: [
-    { label: 'Godavarikhani / Ramagundam TGSRTC Bus Station', numbers: ['08728-255400'] },
+    { label: 'Godavarikhani / Ramagundam TGSRTC Bus Station', numbers: ['9441335701'] },
   ] },
   { city: 'suryapet', region: 'Suryapet', stands: [
-    { label: 'Suryapet TGSRTC Hi-Tech Bus Station (NH-65)', numbers: ['08684-222400', '08684-222401'] },
+    { label: 'Suryapet TGSRTC Hi-Tech Bus Station (NH-65)', numbers: ['7382943819'] },
   ] },
   { city: 'mancherial', region: 'Mancherial', stands: [
-    { label: 'Mancherial TGSRTC Bus Station', numbers: ['08736-252400'] },
+    { label: 'Mancherial TGSRTC Bus Station', numbers: ['8331033700'] },
   ] },
   { city: 'siddipet', region: 'Siddipet', stands: [
-    { label: 'Siddipet TGSRTC Integrated Bus Stand', numbers: ['08457-222400'] },
+    { label: 'Siddipet TGSRTC Integrated Bus Stand', numbers: ['9491510310'] },
   ] },
   { city: 'miryalaguda', region: 'Nalgonda', alsoKnownAs: 'Miryalaguda', stands: [
-    { label: 'Miryalaguda TGSRTC Bus Station', numbers: ['08689-242400'] },
+    { label: 'Miryalaguda TGSRTC Bus Station', numbers: ['9063159818'] },
   ] },
 ];
 
