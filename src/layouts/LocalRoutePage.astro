@@ -1,0 +1,109 @@
+---
+/**
+ * Route page for a pair the booking portal sells no seat on. It says so and helps the reader get the
+ * time from the stand. No time or fare is shown because no official source for them was read.
+ */
+import Base from './Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { ROUTES } from '../data/routes.data.mjs';
+import { TRACKING } from '../data/tracking.mjs';
+import { DEPOTS } from '../data/telangana/depots.data.mjs';
+import { corpFor } from '../lib/corp.mjs';
+
+const { route, state, path, siblingRoutes } = Astro.props as any;
+const { originCity, destinationCity } = route;
+const C = corpFor(state.id) as any;
+const { CHECKED, TRAVEL_DAY } = C.portal;
+const tel = (n: string) => n.replace(/[^0-9]/g, '');
+const tracking = (TRACKING as any)[state.slug];
+const standsOf = (city: string) => DEPOTS.find((d: any) => d.city === city.toLowerCase())?.stands || [];
+const bookable = ROUTES.filter((r: any) => r.portal && r.stateId === state.id && [r.originCity, r.destinationCity].some((c) => c === originCity || c === destinationCity));
+
+const title = `${originCity} to ${destinationCity} Bus Time Table 2026 (${C.corp})`;
+const description = `${originCity} to ${destinationCity} ${C.corp} bus timings: these buses are not sold online. Call ${route.originStandName} on ${route.originStandPhone} for today's first and last bus.`;
+const faqs = [
+  { q: `How do I find ${originCity} to ${destinationCity} bus timings for today?`, a: `Call ${route.originStandName} on ${route.originStandPhone} and ask for the next bus and the last bus. The ${C.corp} call centre is ${state.helpline.primary}.` },
+  { q: `Can I book a ${originCity} to ${destinationCity} bus online?`, a: `We found no bookable bus on ${C.bookingSite} for ${TRAVEL_DAY}. You buy the ticket on the bus.` },
+  { q: `Is the bus free for women from ${originCity} to ${destinationCity}?`, a: 'Women, girls and transgender persons can travel free within Telangana on Palle Velugu and Express buses under the Maha Lakshmi scheme. Deluxe and higher buses need a ticket.' },
+  { q: `Which number do I call for buses back from ${destinationCity} to ${originCity}?`, a: `${route.destinationStandName}: ${route.destinationStandPhone}.` },
+];
+const breadcrumbs = [
+  { label: 'State RTCs', href: '/states' },
+  { label: state.name, href: `/${state.slug}` },
+  { label: 'Routes', href: `/${state.slug}/routes` },
+  { label: `${originCity} to ${destinationCity}`, href: path },
+];
+const SITE = 'https://rtc.shivrajsinh.in';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: `${SITE}${path}` },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: 'Home', href: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.label, item: `${SITE}${b.href}` })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+
+<Base title={title} description={description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
+  <div class="wrap up-page">
+    <header class="up-head">
+      <h1 class="section-title">{originCity} to {destinationCity} bus time table</h1>
+      <p class="up-hindi" lang={C.localLang}>{C.localRoute(originCity, destinationCity)}</p>
+      <p class="up-lead">{C.corp} does not sell seats online for {originCity} to {destinationCity}, so its website shows no times. For today's first, next and last bus, call <strong>{route.originStandName}</strong> on <strong>{route.originStandPhone}</strong>.</p>
+    </header>
+
+    <div class="up-calls">
+      <a class="btn-dial" href={`tel:${tel(route.originStandPhone)}`}>{route.originStandName}: {route.originStandPhone}</a>
+      <a class="btn-dial secondary" href={`tel:${tel(route.destinationStandPhone)}`}>{route.destinationStandName}: {route.destinationStandPhone}</a>
+      <a class="btn-dial secondary" href={`tel:${tel(state.helpline.primary)}`}>{C.corp} call centre: {state.helpline.primary}</a>
+    </div>
+    {tracking && <p>Already waiting? Try <a href={tracking.href}>{tracking.label}</a>.</p>}
+
+    <AdSlot slotId="2791501592" label="Advertisement" />
+
+    <section>
+      <h2 class="section-title">What to ask when you call</h2>
+      <ul>
+        <li>The next bus to {destinationCity}, and which platform it leaves from.</li>
+        <li>The last direct bus, so you are not stuck in the evening.</li>
+        <li>Whether it is Express or Palle Velugu. Express makes fewer stops.</li>
+        <li>If there is no direct bus soon, which town to change at.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">Bus stand numbers at both ends</h2>
+      <div class="table-container"><table class="depot-table">
+        <thead><tr><th scope="col">Bus stand</th><th scope="col">Enquiry number</th></tr></thead>
+        <tbody>{[...standsOf(originCity), ...standsOf(destinationCity)].map((s: any) => <tr><td class="depot-name-cell">{s.label}</td><td class="depot-number-cell">{s.numbers.map((n: string) => <a href={`tel:${tel(n)}`}>{n}</a>)}</td></tr>)}</tbody>
+      </table></div>
+      <p>More on each stand: <a href={route.originDepotHref}>{originCity}</a> and <a href={route.destinationDepotHref}>{destinationCity}</a>.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Ticket and free travel</h2>
+      <p>Pay the conductor on the bus. Women, girls and transgender persons can travel free within Telangana on Palle Velugu and Express buses under the Maha Lakshmi scheme. See <a href={`/${state.slug}/${C.guides.fare}`}>{C.corp} fares and concessions</a>.</p>
+    </section>
+
+    <AdSlot slotId="5213571252" label="Advertisement" lazy={true} />
+
+    <section>
+      <h2 class="section-title">Routes from these cities with times and fares</h2>
+      <ul class="sibling-grid">{bookable.map((r: any) => <li><a class="sibling-link" href={`/${r.stateId}/routes/${r.slug}`}>{r.originCity} to {r.destinationCity}, from {r.fares[0].price}</a></li>)}</ul>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 class="section-title" id="faq-heading">Questions about {originCity} to {destinationCity} buses</h2>
+      <div class="faq-group">{faqs.map((f) => <details class="faq-item"><summary>{f.q}</summary><div class="faq-answer"><p>{f.a}</p></div></details>)}</div>
+    </section>
+
+    <section class="trust-statement-box">
+      <h2 class="trust-statement-title">Where this comes from</h2>
+      <p class="trust-statement-text">We searched <a href={C.bookingUrl} rel="noopener">{C.bookingSite}</a> on {CHECKED} for {TRAVEL_DAY} and it listed no bus to book on this route. Phone numbers are from the <a href={C.directoryUrl} rel="noopener">{C.directoryName}</a>. This is an independent site, not {C.corp}.</p>
+    </section>
+
+    <AdSlot slotId="1274326246" label="Advertisement" lazy={true} />
+
+    <section class="sibling-mesh">
+      <h2 class="section-title">More {C.roadways} routes</h2>
+      <ul class="sibling-grid">{siblingRoutes.map((r: any) => <li><a class="sibling-link" href={`/${state.slug}/routes/${r.slug}`}>{r.originCity} to {r.destinationCity}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>

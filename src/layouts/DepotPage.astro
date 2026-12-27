@@ -236,7 +236,7 @@ const faqs = [
   },
   {
     q: `What should I do if the ${cityName} bus stand phone line is busy or not answering?`,
-    a: `Local stand landlines and station master numbers are often busy during peak morning and evening departure banks. If ${primaryNumber} does not connect, call the 24x7 ${state.corporation} central helpline at ${state.helpline.primary}, Highway Helpline 1033 for en-route breakdowns, or National Emergency 112.`
+    a: `Local stand landlines and station master numbers are often busy during peak morning and evening departure banks. If ${primaryNumber} does not connect, call the ${state.corporation} passenger helpline at ${state.helpline.primary}. For a breakdown on a national highway dial 1033. Use 112 only in a real emergency, not for bus enquiries.`
   },
 ];
 
@@ -511,13 +511,13 @@ const jsonLd = [
                 </div>
                 <h3 class="route-card-corridor" style="font-size:1.15rem;">{r.originCity} ⇄ {r.destinationCity}</h3>
                 <p class="route-card-specs">
-                  {r.distanceKm} km · {r.frequency}
+                  {r.distanceKm ? `${r.distanceKm} km · ` : ''}{r.frequency}
                   <br />
                   First departure: {r.firstBus} · Last: {r.lastBus}
                 </p>
               </div>
               <div class="route-card-footer">
-                <span class="route-card-fare">From {r.fares[0].price}</span>
+                <span class="route-card-fare">{r.fares[0] ? `From ${r.fares[0].price}` : 'Pay on the bus'}</span>
                 <span class="route-card-action">View timetable</span>
               </div>
             </a>
@@ -585,7 +585,7 @@ const jsonLd = [
     <section class="trust-statement-box" aria-label="Station Master Notice">
       <h3 class="trust-statement-title">Station Master Counter Notice</h3>
       <p class="trust-statement-text">
-        Telephone numbers listed above are compiled from published records of {state.corporation} for the {depot.region} division. In case local platform enquiry desks are engaged during peak departure rush, dial the 24×7 toll-free passenger customer service line at <strong>{state.helpline.primary}</strong> or National Emergency at <strong>112</strong>.
+        Telephone numbers listed above are compiled from published records of {state.corporation} for the {depot.region} division. In case local platform enquiry desks are engaged during peak departure rush, call the {state.corporation} passenger helpline at <strong>{state.helpline.primary}</strong>. For a breakdown on a national highway dial <strong>1033</strong>. Use <strong>112</strong> only in a real emergency, not for bus enquiries.
       </p>
     </section>
 

@@ -48,7 +48,7 @@ export function makePortal(PORTAL, { cityOf, standOf, classOf, isAC, viaBetween 
     }
     const classes = [...byName.values()].sort((a, b) => (a.lo ?? Infinity) - (b.lo ?? Infinity) || a.ac - b.ac);
     return {
-      portal: p, classes, distanceKm: Math.round(p.km[1]), durationHours: typicalHours(p),
+      portal: p, classes, distanceKm: p.km ? Math.round(p.km[1]) : null, durationHours: typicalHours(p),
       frequency: `${p.n} buses a day`, firstBus: clock(p.first), lastBus: clock(p.last),
       fares: classes.filter((c) => c.lo != null).map((c) => ({ type: c.type, price: `₹${c.lo.toLocaleString('en-IN')}` })),
     };

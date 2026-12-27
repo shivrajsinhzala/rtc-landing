@@ -59,6 +59,8 @@ const titleName = isStand ? `${cityName} Bus Stand ${depot.inCity}` : landmarks[
 const KEEP_TITLE: Record<string, string> = {
   agra: 'Agra ISBT Bus Stand Contact Number (2026 UPSRTC)',
   varanasi: 'Varanasi Cantt / Grami Bus Stand Contact & Enquiry Number',
+  hyderabad: 'Hyderabad Mahatma Gandhi Bus Stand Contact & Enquiry Number',
+  warangal: 'Warangal Hanamkonda Bus Stand Contact Number (2026 TGSRTC)',
   noida: 'Noida Centre Bus Stand Contact Number (2026 UPSRTC)',
 };
 const title = KEEP_TITLE[depot.city] || [`${titleName} Contact & Enquiry Number (2026 ${C.corp})`, `${titleName} Contact Number (2026 ${C.corp})`, `${titleName} Contact & Enquiry Number`].find((t) => t.length <= 60) || `${cityName} Bus Stand Contact Number`;
@@ -88,7 +90,7 @@ const breadcrumbs = [
 const SITE = 'https://rtc.shivrajsinh.in';
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: `${SITE}${path}`,
-    about: { '@type': 'BusStation', name: `${place} ${C.corp} Bus Station`, alternateName: `${cityName} रोडवेज बस स्टैंड`, telephone: firstNumber, address: { '@type': 'PostalAddress', addressLocality: depot.inCity || cityName, addressRegion: state.name, addressCountry: 'IN' } } },
+    about: { '@type': 'BusStation', name: `${place} ${C.corp} Bus Station`, alternateName: C.localStandName ? C.localStandName(cityName) : `${cityName} रोडवेज बस स्टैंड`, telephone: firstNumber, address: { '@type': 'PostalAddress', addressLocality: depot.inCity || cityName, addressRegion: state.name, addressCountry: 'IN' } } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: 'Home', href: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.label, item: `${SITE}${b.href}` })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
@@ -98,7 +100,7 @@ const jsonLd = [
   <div class="wrap up-page">
     <header class="up-head">
       <h1 class="section-title">{place} bus stand contact number</h1>
-      <p class="up-hindi" lang="hi">{cityName} रोडवेज बस स्टैंड पूछताछ नंबर</p>
+      {C.localStand ? <p class="up-hindi" lang={C.localLang}>{C.localStand(cityName)}</p> : <p class="up-hindi" lang="hi">{cityName} रोडवेज बस स्टैंड पूछताछ नंबर</p>}
       <p class="up-lead">
         {C.corp}'s published enquiry number for <strong>{firstStand.label}</strong> is <strong>{firstNumber}</strong>.
         {main && <> Below are the first and last buses and fares from {main.name} to {list([...new Set(main.rows.slice(0, 3).map((r: any) => r.city))] as string[])}.</>}
@@ -153,7 +155,7 @@ const jsonLd = [
           <thead><tr><th scope="col">Board at</th><th scope="col">Buses to</th></tr></thead>
           <tbody>{boardRows.map((b) => <tr><td class="depot-name-cell">{b.name}</td><td>{b.to.map((t) => `${t.city} (${t.n})`).join(', ')}</td></tr>)}</tbody>
         </table></div>
-        <p class="up-note">Stand names are the boarding points printed on the portal. The number in brackets is how many buses to that city board there.</p>
+        <p class="up-note">Stand names are the boarding points printed on the portal. The number in brackets is how many buses to that city board there.{C.boardNote && ` ${C.boardNote}`}</p>
       </section>
     )}
 

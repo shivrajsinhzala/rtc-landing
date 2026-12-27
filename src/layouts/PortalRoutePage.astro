@@ -55,16 +55,16 @@ const candidates = [
 ];
 const title = candidates.find((t) => t.length <= 60) || `${originCity} to ${destinationCity} Bus Time Table & Fare`;
 const description = p
-  ? `${originCity} to ${destinationCity} ${C.corp} bus: ${p.n} buses a day, first ${route.firstBus}, last ${route.lastBus}. Fare from ${route.fares[0].price}${acRange ? `, AC from ₹${acRange[0].toLocaleString('en-IN')}` : ''}. Boarding stand and phone.`
+  ? `${originCity} to ${destinationCity} ${C.corp} bus: ${p.n} ${p.n === 1 ? 'bus' : 'buses'} ${C.countWord || 'a day'}${p.n === 1 ? ` at ${route.firstBus}` : `, first ${route.firstBus}, last ${route.lastBus}`}. Fare from ${route.fares[0].price}${acRange ? `, AC from ₹${acRange[0].toLocaleString('en-IN')}` : ''}. Boarding stand and phone.`
   : `${originCity} to ${destinationCity} by ${C.roadways}: no direct bus was on the ${C.corp} portal, so change at ${legs[0].to}. Times, fares and stand phone numbers for both buses.`;
 
 const faqs: { q: string; a: string }[] = [];
 if (p) {
   faqs.push(
-    { q: `What time is the first and last bus from ${originCity} to ${destinationCity}?`, a: `On the ${C.corp} booking portal the first bus from ${originCity} to ${destinationCity} leaves at ${route.firstBus} and the last at ${route.lastBus}. In all, ${plural(p.n)} were listed for ${TRAVEL_DAY}.` },
-    { q: `What is the ${originCity} to ${destinationCity} roadways bus fare?`, a: `${ordRange ? `${/^[aeiou]/.test(C.seat) ? 'An' : 'A'} ${C.seat} seat costs ${rupees(ordRange[0], ordRange[1])}${ordRange[0] === ordRange[1] ? '' : ', depending on the bus type and road'}.` : ''}${acRange ? ` AC buses cost ${rupees(acRange[0], acRange[1])}.` : ' No AC bus was listed.'} These are ${C.fareWord}s shown on the ${C.corp} portal on ${CHECKED}.` },
-    { q: `Which bus stand in ${originCity} has buses to ${destinationCity}?`, a: `${boards.length ? `${boards.map((b: any) => `${standOf(b[0])} (${plural(b[1])})`).join(', ')}.` : `The ${C.corp} portal does not name the stand, so ask the enquiry desk before you go.`} The enquiry number of ${route.originStandName} is ${route.originStandPhone}.` },
-    { q: `How long does the bus take from ${originCity} to ${destinationCity}?`, a: `A typical bus takes about ${span(Math.round(p.min[1] / 5) * 5)} for ${route.distanceKm} km. The timetable depends on the route and the number of stops.` },
+    { q: `What time is the first and last bus from ${originCity} to ${destinationCity}?`, a: p.n === 1 ? `The ${C.corp} booking portal listed one bus for ${TRAVEL_DAY}, at ${route.firstBus}.${route.localNote ? ` ${route.localNote.replace('These are the buses you can book online. ', '')}` : ''}` : `On the ${C.corp} booking portal the first bus from ${originCity} to ${destinationCity} leaves at ${route.firstBus} and the last at ${route.lastBus}. In all, ${plural(p.n)} were listed for ${TRAVEL_DAY}.` },
+    { q: `What is the ${originCity} to ${destinationCity} ${C.fareQuestion || 'roadways'} bus fare?`, a: `${ordRange ? `${/^[aeiou]/.test(C.seat) ? 'An' : 'A'} ${C.seat} seat costs ${rupees(ordRange[0], ordRange[1])}${ordRange[0] === ordRange[1] ? '' : ', depending on the bus type and road'}.` : ''}${acRange ? ` AC buses cost ${rupees(acRange[0], acRange[1])}.` : ' No AC bus was listed.'} These are ${C.fareWord}s shown on the ${C.corp} portal on ${CHECKED}.` },
+    { q: `Which bus stand in ${originCity} has buses to ${destinationCity}?`, a: `${boards.length ? `${boards.map((b: any) => `${standOf(b[0])} (${plural(b[1])})`).join(', ')}.${C.boardNote && boards.length > 1 ? ` ${C.boardNote}` : ''}` : `The ${C.corp} portal does not name the stand, so ask the enquiry desk before you go.`} The enquiry number of ${route.originStandName} is ${route.originStandPhone}.` },
+    { q: `How long does the bus take from ${originCity} to ${destinationCity}?`, a: `A typical bus takes about ${span(Math.round(p.min[1] / 5) * 5)}${route.distanceKm ? ` for ${route.distanceKm} km` : ''}. The timetable depends on the route and the number of stops.` },
   );
 } else {
   faqs.push(
@@ -94,11 +94,12 @@ const timesFor = (kind: 'ord' | 'ac') => (p?.times?.[kind] || []) as string[];
   <div class="wrap up-page">
     <header class="up-head">
       <h1 class="section-title">{originCity} to {destinationCity} bus time table and fare</h1>
-      <p class="up-hindi" lang="hi">{originCity} से {destinationCity} रोडवेज बस टाइम टेबल व किराया</p>
+      {C.localRoute ? <p class="up-hindi" lang={C.localLang}>{C.localRoute(originCity, destinationCity)}</p> : <p class="up-hindi" lang="hi">{originCity} से {destinationCity} रोडवेज बस टाइम टेबल व किराया</p>}
       {p ? (
         <p class="up-lead">
-          {C.corp} lists <strong>{plural(p.n)}</strong> from {originCity} to {destinationCity} on {TRAVEL_DAY}, from <strong>{route.firstBus}</strong> to <strong>{route.lastBus}</strong>.
+          {C.corp} lists <strong>{plural(p.n)}</strong> from {originCity} to {destinationCity} on {TRAVEL_DAY}{p.n === 1 ? <> at <strong>{route.firstBus}</strong></> : <>, from <strong>{route.firstBus}</strong> to <strong>{route.lastBus}</strong></>}.
           {ordRange && <> {/^[aeiou]/.test(C.seatShort) ? 'An' : 'A'} {C.seatShort} seat costs <strong>{rupees(ordRange[0], ordRange[1])}</strong>{acRange && <> and AC <strong>{rupees(acRange[0], acRange[1])}</strong></>}.</>}
+          {route.localNote && ` ${route.localNote}`}
         </p>
       ) : (
         <p class="up-lead">
@@ -113,13 +114,13 @@ const timesFor = (kind: 'ord' | 'ac') => (p?.times?.[kind] || []) as string[];
         <div class="route-spec-cell"><div class="route-spec-label">Last bus</div><div class="route-spec-value">{route.lastBus}</div></div>
         <div class="route-spec-cell"><div class="route-spec-label">Buses listed</div><div class="route-spec-value">{p.n}</div></div>
         <div class="route-spec-cell"><div class="route-spec-label">Typical time</div><div class="route-spec-value">{span(Math.round(p.min[1] / 5) * 5)}</div></div>
-        <div class="route-spec-cell"><div class="route-spec-label">Distance</div><div class="route-spec-value">{route.distanceKm} km</div></div>
+        {route.distanceKm && <div class="route-spec-cell"><div class="route-spec-label">Distance</div><div class="route-spec-value">{route.distanceKm} km</div></div>}
       </div>
     )}
 
     <div class="up-calls">
       <a class="btn-dial" href={`tel:${tel(route.originStandPhone)}`}>{route.originStandName}: {route.originStandPhone}</a>
-      <a class="btn-dial secondary" href={`tel:${tel(route.destinationStandPhone)}`}>{route.destinationStandName}: {route.destinationStandPhone}</a>
+      {route.destinationStandPhone && <a class="btn-dial secondary" href={`tel:${tel(route.destinationStandPhone)}`}>{route.destinationStandName}: {route.destinationStandPhone}</a>}
       <a class="btn-dial secondary" href={`tel:${tel(state.helpline.primary)}`}>{C.corp} helpline: {state.helpline.primary}</a>
     </div>
     {tracking && <p>Already waiting? Try <a href={tracking.href}>{tracking.label}</a>.</p>}
@@ -148,7 +149,7 @@ const timesFor = (kind: 'ord' | 'ac') => (p?.times?.[kind] || []) as string[];
             <thead><tr><th scope="col">Bus type</th><th scope="col">Buses</th><th scope="col">Fare per seat</th></tr></thead>
             <tbody>{classes.map((c: any) => <tr><td class="depot-name-cell">{c.type}</td><td>{c.n}</td><td class="depot-number-cell">{c.lo == null ? 'See the portal' : rupees(c.lo, c.hi)}</td></tr>)}</tbody>
           </table></div>
-          <p class="up-note">{C.fareNote} {p.km[0] !== p.km[2] ? `Fares of the same bus type differ because buses take different roads (${Math.round(p.km[0])} to ${Math.round(p.km[2])} km).` : ''}</p>
+          <p class="up-note">{C.fareNote} {p.km && p.km[0] !== p.km[2] ? `Fares of the same bus type differ because buses take different roads (${Math.round(p.km[0])} to ${Math.round(p.km[2])} km).` : ''}</p>
         </section>
 
         {boards.length > 0 && <section>
@@ -157,7 +158,8 @@ const timesFor = (kind: 'ord' | 'ac') => (p?.times?.[kind] || []) as string[];
             <thead><tr><th scope="col">Bus stand</th><th scope="col">Buses</th><th scope="col">First, last</th>{anyVia && <th scope="col">Often via</th>}</tr></thead>
             <tbody>{boards.map((b: any) => <tr><td class="depot-name-cell">{standOf(b[0])}</td><td>{b[1]}</td><td class="up-num"><span>{clock(b[2])}</span>{b[1] > 1 && <span>{clock(b[3])}</span>}</td>{anyVia && <td>{boardVia(b) || '–'}</td>}</tr>)}</tbody>
           </table></div>
-          <p class="up-note">In {destinationCity} the buses end at {list(drops.slice(0, 4).map((d: any) => `${standOf(d[0])} (${d[1]})`))}. More numbers: <a href={originHref}>{originCity} side bus stands</a> and <a href={destinationHref}>{destinationCity} side bus stands</a>.</p>
+          <p class="up-note">{drops.length > 0 && `In ${destinationCity} the buses end at ${list(drops.slice(0, 4).map((d: any) => `${standOf(d[0])} (${d[1]})`))}. `}{C.boardNote && boards.length > 1 && `${C.boardNote} `} More numbers: <a href={originHref}>{originCity} side bus stands</a>{destinationHref && <> and <a href={destinationHref}>{destinationCity} side bus stands</a></>}.</p>
+          {route.boardNote && <p class="up-note">{route.boardNote}</p>}
         </section>}
         {vias.length > 0 && (
           <section>
@@ -194,7 +196,7 @@ const timesFor = (kind: 'ord' | 'ac') => (p?.times?.[kind] || []) as string[];
               ))}</ul>
             </>
           )}
-          {peak && <p class="up-note">Most buses, {peak.n} of {p.n}, leave between {peak.label.toLowerCase().replace(' to ', ' and ').replace(/\b(am|pm)\b/g, (x) => x.toUpperCase())}.</p>}
+          {peak && p.n > 4 && <p class="up-note">Most buses, {peak.n} of {p.n}, leave between {peak.label.toLowerCase().replace(' to ', ' and ').replace(/\b(am|pm)\b/g, (x) => x.toUpperCase())}.</p>}
         </section>
       </>
     )}
@@ -204,7 +206,7 @@ const timesFor = (kind: 'ord' | 'ac') => (p?.times?.[kind] || []) as string[];
         <h2 class="section-title">Return and connecting buses</h2>
         <ul class="sibling-grid">
           {reverse && <li><a class="sibling-link" href={`/${reverse.stateId}/routes/${reverse.slug}`}>{destinationCity} to {originCity}: {reverse.firstBus} to {reverse.lastBus}</a></li>}
-          {[...fromHere, ...onward].map((r: any) => <li><a class="sibling-link" href={`/${r.stateId}/routes/${r.slug}`}>{r.originCity} to {r.destinationCity}, from {r.fares[0].price}</a></li>)}
+          {[...fromHere, ...onward].map((r: any) => <li><a class="sibling-link" href={`/${r.stateId}/routes/${r.slug}`}>{r.originCity} to {r.destinationCity}{r.fares[0] && `, from ${r.fares[0].price}`}</a></li>)}
         </ul>
       </section>
     )}
@@ -216,7 +218,7 @@ const timesFor = (kind: 'ord' | 'ac') => (p?.times?.[kind] || []) as string[];
 
     <section class="trust-statement-box">
       <h2 class="trust-statement-title">Where this comes from</h2>
-      <p class="trust-statement-text">Times{boards.length > 0 || legs ? ', fares and stands' : ' and fares'} were read from {C.corp}'s booking portal, <a href={C.bookingUrl} rel="noopener">{C.bookingSite}</a>, on {CHECKED} for travel on {TRAVEL_DAY}. Buses that {C.corp} does not put on the portal are not counted, and other days can differ, so check your own date before you travel. Phone numbers are from the <a href={C.directoryUrl} rel="noopener">{C.directoryName}</a>{state.id === 'uttar-pradesh' && route.destinationCity === 'Jaipur' ? '; the Jaipur number is on our Rajasthan pages' : ''}. This is an independent site, not {C.corp}.</p>
+      <p class="trust-statement-text">Times{boards.length > 0 || legs ? ', fares and stands' : ' and fares'} were read from {C.corp}'s booking portal, <a href={C.bookingUrl} rel="noopener">{C.bookingSite}</a>, on {CHECKED} for travel on {TRAVEL_DAY}. {C.extraSource && `${C.extraSource} `}Buses that {C.corp} does not put on the portal are not counted, and other days can differ, so check your own date before you travel. Phone numbers are from the <a href={C.directoryUrl} rel="noopener">{C.directoryName}</a>{state.id === 'uttar-pradesh' && route.destinationCity === 'Jaipur' ? '; the Jaipur number is on our Rajasthan pages' : ''}. This is an independent site, not {C.corp}.</p>
     </section>
 
     <AdSlot slotId="1274326246" label="Advertisement" lazy={true} />

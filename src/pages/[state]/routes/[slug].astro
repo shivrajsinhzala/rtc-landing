@@ -1,5 +1,6 @@
 ---
 import RoutePage from '../../../layouts/RoutePage.astro';
+import LocalRoutePage from '../../../layouts/LocalRoutePage.astro';
 import PortalRoutePage from '../../../layouts/PortalRoutePage.astro';
 import { corpFor } from '../../../lib/corp.mjs';
 import { STATES } from '../../../config/states.mjs';
@@ -23,6 +24,6 @@ const { state, route, siblingRoutes } = Astro.props;
 const path = `/${state.slug}/routes/${route.slug}`;
 ---
 
-{corpFor(state.id)
+{route.localOnly ? <LocalRoutePage route={route} state={state} path={path} siblingRoutes={siblingRoutes} /> : corpFor(state.id)
   ? <PortalRoutePage route={route} state={state} path={path} siblingRoutes={siblingRoutes} />
   : <RoutePage route={route} state={state} path={path} siblingRoutes={siblingRoutes} />}

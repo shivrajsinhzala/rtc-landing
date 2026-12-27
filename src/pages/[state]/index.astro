@@ -152,6 +152,7 @@ const breadcrumbs = [
 const isUP = state.id === 'uttar-pradesh';
 // RSRTC lists its toll free number for complaints, not for bus timings
 const isRJ = state.id === 'rajasthan';
+const isTG = state.id === 'telangana';
 const regionCount = new Set(depots.map((d) => d.region)).size;
 const totalStands = depots.reduce((acc, d) => acc + d.stands.length, 0);
 
@@ -198,15 +199,15 @@ const jsonLd = [
       <!-- Key Stats Spec Strip -->
       <div class="route-spec-grid" style="margin-top:1rem;margin-bottom:1.5rem;">
         <div class="route-spec-cell">
-          <div class="route-spec-label">{isRJ ? 'City pages' : 'Divisional Stations'}</div>
-          <div class="route-spec-value">{isRJ ? `${depots.length} cities` : `${isUP ? regionCount : depots.length} Divisions`}</div>
+          <div class="route-spec-label">{isRJ || isTG ? 'City pages' : 'Divisional Stations'}</div>
+          <div class="route-spec-value">{isRJ || isTG ? `${depots.length} cities` : `${isUP ? regionCount : depots.length} Divisions`}</div>
         </div>
         <div class="route-spec-cell">
           <div class="route-spec-label">{isRJ ? 'Enquiry desks' : 'Bus Terminals'}</div>
           <div class="route-spec-value">{isRJ ? `${totalStands} listed` : `${totalStands} Stands`}</div>
         </div>
         <div class="route-spec-cell">
-          <div class="route-spec-label">{isRJ ? 'Control room, 24 hours' : '24×7 Passenger Helpline'}</div>
+          <div class="route-spec-label">{isRJ ? 'Control room, 24 hours' : isTG ? 'Call centre' : '24×7 Passenger Helpline'}</div>
           <div class="route-spec-value" style="color:var(--primary-blue);">{state.helpline.primary}</div>
         </div>
         <div class="route-spec-cell">
@@ -218,8 +219,8 @@ const jsonLd = [
       <!-- Quick Action Helpline Strip -->
       <div class="dial-action-strip" style="margin:1rem 0;">
         <div class="dial-strip-header">
-          <div class="dial-strip-title">{isRJ ? 'RSRTC control room, Jaipur' : `${state.corporation} Statewide Central Customer Service`}</div>
-          <div class="dial-strip-sub">{isRJ ? 'Toll free, open 24 hours. RSRTC lists it for complaints; for bus times call the stand.' : '24×7 toll-free inquiry desk for bus timings, grievance, and station control'}</div>
+          <div class="dial-strip-title">{isRJ ? 'RSRTC control room, Jaipur' : state.id === 'telangana' ? 'TGSRTC call centre' : `${state.corporation} Statewide Central Customer Service`}</div>
+          <div class="dial-strip-sub">{isRJ ? 'Toll free, open 24 hours. RSRTC lists it for complaints; for bus times call the stand.' : state.id === 'telangana' ? 'Number from TGSRTC’s contact page. The second line is 040-23450033.' : '24×7 toll-free inquiry desk for bus timings, grievance, and station control'}</div>
         </div>
         <div class="call-button-group">
           <a class="btn-dial" href={`tel:${state.helpline.primary.replace(/[^0-9]/g, '')}`}>
@@ -309,13 +310,13 @@ const jsonLd = [
                 </div>
                 <h3 class="route-card-corridor" style="font-size:1.15rem;">{r.originCity} ⇄ {r.destinationCity}</h3>
                 <p class="route-card-specs">
-                  {r.distanceKm} km{r.highway ? ` via ${r.highway}` : ''} · {r.frequency}
+                  {r.distanceKm ? `${r.distanceKm} km${r.highway ? ` via ${r.highway}` : ''} · ` : ''}{r.frequency}
                   <br />
-                  First bus: {r.firstBus} · {isRJ ? 'Last bus' : 'Night'}: {r.lastBus}
+                  First bus: {r.firstBus} · {isRJ || stateRoutes[0].portal ? 'Last bus' : 'Night'}: {r.lastBus}
                 </p>
               </div>
               <div class="route-card-footer">
-                <span class="route-card-fare">From {r.fares[0].price}</span>
+                <span class="route-card-fare">{r.fares[0] ? `From ${r.fares[0].price}` : 'Pay on the bus'}</span>
                 <span class="route-card-action">View timetable</span>
               </div>
             </a>
@@ -371,7 +372,7 @@ const jsonLd = [
                 </div>
                 <h3 class="rtc-card-title" style="font-size:1.05rem;">{name} Bus Station</h3>
                 <p style="font-size:0.82rem;color:var(--slate-muted);margin-top:0.2rem;">
-                  {isUP ? (d.inCity ? `Stand in ${d.inCity}` : `${d.region} region`) : isRJ ? 'Enquiry number, bus times and fares' : `${d.region} Transport Division`}
+                  {isUP ? (d.inCity ? `Stand in ${d.inCity}` : `${d.region} region`) : isRJ || isTG ? 'Enquiry number, bus times and fares' : `${d.region} Transport Division`}
                 </p>
               </div>
               <div class="rtc-card-meta">
@@ -420,7 +421,7 @@ const jsonLd = [
     <section class="trust-statement-box" aria-label="Verification Notice">
       <h3 class="trust-statement-title">Public Directory Verification Notice</h3>
       <p class="trust-statement-text">
-        RTC Portal is an independent public directory compiled from published state transport records. Phone lines and inquiry counter staffing are maintained directly by {state.corporation}. During peak travel hours or festival rushes, local depot numbers may be busy; {isRJ ? 'the RSRTC control room, which takes complaints, is open 24 hours on' : 'in such cases, commuters are advised to call the 24×7 central toll-free helpline at'} <strong>{state.helpline.primary}</strong>.
+        RTC Portal is an independent public directory compiled from published state transport records. Phone lines and inquiry counter staffing are maintained directly by {state.corporation}. During peak travel hours or festival rushes, local depot numbers may be busy; {isRJ ? 'the RSRTC control room, which takes complaints, is open 24 hours on' : isTG ? 'in such cases, call the TGSRTC call centre on' : 'in such cases, commuters are advised to call the 24×7 central toll-free helpline at'} <strong>{state.helpline.primary}</strong>.
       </p>
     </section>
 

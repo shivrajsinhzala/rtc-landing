@@ -73,7 +73,7 @@ const allSearchEntries = [
   ...ROUTES.map((r) => ({
     category: 'Intercity Routes',
     title: `${r.originCity} to ${r.destinationCity}`,
-    sub: `${r.corporation} · ${r.frequency} · Fares from ${r.fares[0].price}`,
+    sub: `${r.corporation} · ${r.frequency}${r.fares[0] ? ` · Fares from ${r.fares[0].price}` : ''}`,
     url: `/${r.stateId}/routes/${r.slug}`,
     action: 'View timetable',
     keywords: `${r.originCity} ${r.destinationCity} bus time table timings ticket price fare schedule express ${r.highway}`.toLowerCase(),
@@ -268,11 +268,11 @@ const quickRef = ROUTES.find((r) => r.slug === 'delhi-to-agra-bus-time-table')!;
               </div>
               <h3 class="route-card-corridor">{r.originCity} ⇄ {r.destinationCity}</h3>
               <p class="route-card-specs">
-                {r.distanceKm} km · {r.frequency} · First bus {r.firstBus}, last {r.lastBus}
+                {r.distanceKm ? `${r.distanceKm} km · ` : ''}{r.frequency} · First bus {r.firstBus}, last {r.lastBus}
               </p>
             </div>
             <div class="route-card-footer">
-              <span class="route-card-fare">From {r.fares[0].price}</span>
+              <span class="route-card-fare">{r.fares[0] ? `From ${r.fares[0].price}` : 'Pay on the bus'}</span>
               <span class="route-card-action">View timetable</span>
             </div>
           </a>

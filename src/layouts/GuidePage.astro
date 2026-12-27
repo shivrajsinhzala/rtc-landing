@@ -59,7 +59,7 @@ if (guide.faq?.length) {
     <h1 set:html={guide.h1} style="margin-top:0.5rem;margin-bottom:1.5rem;" />
     
     <div class:list={{ 'guide-body': isTracking || isPnr }}>
-      <Fragment set:html={guide.bodyHtml} />
+      <div class="guide-body" set:html={guide.bodyHtml} />
     </div>
 
     {trackRoutes.length > 0 && (
@@ -133,12 +133,12 @@ if (guide.faq?.length) {
             <tbody>
               {stateRoutes.map((r: any) => (
                 <tr class="timetable-route-row" data-search={`${r.originCity} ${r.destinationCity} ${r.highway || ''} ${r.corporation || ''}`.toLowerCase()}>
-                  <td class="depot-name-cell"><a href={`/${r.stateId}/routes/${r.slug}`} style="font-weight:600;color:var(--primary-blue);">{r.originCity} → {r.destinationCity}</a><br /><span style="font-size:0.78rem;color:var(--slate-muted);">{r.distanceKm} km</span></td>
+                  <td class="depot-name-cell"><a href={`/${r.stateId}/routes/${r.slug}`} style="font-weight:600;color:var(--primary-blue);">{r.originCity} → {r.destinationCity}</a>{r.distanceKm && <><br /><span style="font-size:0.78rem;color:var(--slate-muted);">{r.distanceKm} km</span></>}</td>
                   <td style="font-variant-numeric:tabular-nums;">{r.firstBus}</td>
                   <td style="font-variant-numeric:tabular-nums;">{r.lastBus}</td>
                   <td style="font-size:0.85rem;">{r.frequency}</td>
                   <td style="font-size:0.85rem;">{r.durationHours}</td>
-                  <td style="font-weight:700;color:var(--success);">{r.fares[0]?.price}</td>
+                  <td style="font-weight:700;color:var(--success);">{r.fares[0]?.price || 'On the bus'}</td>
                 </tr>
               ))}
             </tbody>
@@ -156,7 +156,7 @@ if (guide.faq?.length) {
             <h3 style="font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:0.35rem;">From {city}</h3>
             <p style="color:var(--slate-muted);font-size:0.92rem;line-height:1.65;margin:0;">
               {list.map((r: any, i: number) => (
-                <span>{i > 0 ? '; ' : ''}<a href={`/${r.stateId}/routes/${r.slug}`}>to {r.destinationCity}</a> {r.firstBus}–{r.lastBus}, {r.frequency.toLowerCase()}</span>
+                <span>{i > 0 ? '; ' : ''}<a href={`/${r.stateId}/routes/${r.slug}`}>to {r.destinationCity}</a> {r.fares[0] ? `${r.firstBus}–${r.lastBus}, ${r.frequency.toLowerCase()}` : 'not sold online'}</span>
               ))}.
             </p>
           </div>
@@ -230,3 +230,14 @@ if (guide.faq?.length) {
     }
   </script>
 </Base>
+
+<style is:global>
+  .guide-body h2 { margin: 1.75rem 0 0.6rem; font-size: 1.4rem; line-height: 1.3; }
+  .guide-body h3 { margin: 1.25rem 0 0.5rem; line-height: 1.35; }
+  .guide-body p { margin: 0 0 0.9rem; line-height: 1.65; }
+  .guide-body ul, .guide-body ol { margin: 0 0 1rem; padding-left: 1.4rem; line-height: 1.65; }
+  .guide-body li + li { margin-top: 0.4rem; }
+  .guide-body table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: 0.95rem; line-height: 1.5; }
+  .guide-body th, .guide-body td { padding: 0.6rem 0.65rem; border: 1px solid #e2e8f0; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .guide-body th { background: #f1f5f9; }
+</style>

@@ -75,13 +75,13 @@ const stateCodes: Record<string, string> = {
               </div>
               <h2 class="route-card-corridor" style="font-size:1.15rem;">{r.originCity} ⇄ {r.destinationCity}</h2>
               <p class="route-card-specs">
-                {r.distanceKm} km via {r.highway} · {r.frequency}
+                {r.distanceKm ? `${r.distanceKm} km${r.highway ? ` via ${r.highway}` : ''} · ` : ''}{r.frequency}
                 <br />
                 First departure: {r.firstBus} · Night service: {r.lastBus}
               </p>
             </div>
             <div class="route-card-footer">
-              <span class="route-card-fare">From {r.fares[0].price}</span>
+              <span class="route-card-fare">{r.fares[0] ? `From ${r.fares[0].price}` : 'Pay on the bus'}</span>
               <span class="route-card-action">View timetable</span>
             </div>
           </a>

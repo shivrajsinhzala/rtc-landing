@@ -6,6 +6,14 @@
  */
 
 import { PNR } from '../pnr.data.mjs';
+import { TG_ROUTES } from './routes.data.mjs';
+import { CHECKED, TRAVEL_DAY, departuresFrom } from '../../lib/tgsrtc.mjs';
+import { clock } from '../../lib/portal-core.mjs';
+
+const link = (r) => `<a href="/telangana/routes/${r.slug}">${r.originCity} to ${r.destinationCity}</a>`;
+// Buses that leave between 9 PM and 5 AM, counted from the portal snapshot
+const night = TG_ROUTES.filter((r) => r.portal).map((r) => ({ r, n: r.portal.hours.reduce((s, x, h) => s + (h >= 21 || h < 5 ? x : 0), 0) })).filter((x) => x.n >= 5).sort((a, b) => b.n - a.n).slice(0, 10);
+const stands = ['MGBS', 'JBS, Secunderabad', 'Uppal', 'KPHB, Kukatpally', 'LB Nagar'].map((s) => ({ s, to: departuresFrom('Hyderabad', s).filter((d) => d.n >= 5).slice(0, 8) })).filter((x) => x.to.length);
 
 export const GUIDES = [
   {
@@ -44,11 +52,11 @@ export const GUIDES = [
   {
     slug: 'tgsrtc-bus-fare',
     navLabel: 'TGSRTC bus fare & ticket pricing',
-    title: 'TGSRTC Bus Fare: Service Classes, Online Fees and Free Travel',
+    title: 'TGSRTC Bus Fare — Rates, Service Classes & Concession Rules',
     description: 'Where to see the current TGSRTC bus fare, the extra fees on online tickets, main bus classes and the Maha Lakshmi free travel scheme.',
     h1: 'TGSRTC bus fare, online fees and free travel',
     bodyHtml: `
-      <p>To see the current fare for a journey, search the route and date on <a href="https://www.tgsrtcbus.in/" target="_blank" rel="noopener">tgsrtcbus.in</a>. The search results show the fare for each bus and do not ask you to log in.</p>
+      <p>To see the current fare for a journey, search the route and date on <a href="https://www.tgsrtcbus.in/" target="_blank" rel="noopener">tgsrtcbus.in</a>. The search results show the fare for each bus and do not ask you to log in. The lowest fare on each main route is in our <a href="/telangana/tgsrtc-bus-timetable">TGSRTC time table</a>.</p>
 
       <h2>TGSRTC bus classes</h2>
       <ul>
@@ -109,21 +117,44 @@ export const GUIDES = [
   {
     slug: 'tgsrtc-bus-timetable',
     navLabel: 'TGSRTC bus timetable & schedules',
-    title: 'TGSRTC Bus Timetable: Where to Check Departure Times',
-    description: 'How to check TGSRTC bus departure times for a route and date on the official booking site, and where to ask by phone.',
-    h1: 'TGSRTC bus timetable and departure times',
+    title: 'TGSRTC Bus Timetable — Daily Departure Schedules & Routes',
+    description: 'TGSRTC (TSRTC) bus timings: first bus, last bus, night buses and fares on Telangana routes, which Hyderabad stand to use, and how to check any town.',
+    h1: 'TGSRTC bus timetable, daily schedules & route frequency',
     bodyHtml: `
-      <p>For departure and arrival times, search your route and date on <a href="https://www.tgsrtcbus.in/" target="_blank" rel="noopener">tgsrtcbus.in</a>. The results list each bus with its service number, times, class and fare, without a login.</p>
+      <p>The table on this page gives the first bus, last bus, number of buses and lowest fare on ${TG_ROUTES.filter((r) => r.portal).length} TGSRTC (earlier TSRTC) routes. We read them from the official booking site, <a href="https://www.tgsrtcbus.in/" target="_blank" rel="noopener">tgsrtcbus.in</a>, on ${CHECKED} for ${TRAVEL_DAY}.</p>
       <p>Already waiting? See <a href="/telangana/tgsrtc-bus-tracking">how to track the bus live</a>.</p>
 
-      <h2>Other ways to check</h2>
+      <h2>Check today's bus timings for any two towns</h2>
+      <ol>
+        <li>Open <a href="https://www.tgsrtcbus.in/" target="_blank" rel="noopener">tgsrtcbus.in</a> and pick the two towns and the date. No login is needed.</li>
+        <li>Each bus is listed with its service number, departure and arrival time, bus type, seats left and fare.</li>
+        <li>Tap "Boarding &amp; Dropping Points" to see the time at each stop, which matters in Hyderabad where one bus can call at several stands.</li>
+        <li>No result? Local buses are not sold online. Call the <a href="/telangana">bus stand of the starting town</a>.</li>
+      </ol>
+
+      <h2>Which TGSRTC buses are not in the online time table</h2>
+      <p>The booking site mostly lists Deluxe, Super Luxury, Rajadhani AC and Lahari buses. Short trips between nearby towns and villages usually run as Palle Velugu or Express buses, and you buy that ticket on the bus. So a short route can show very few buses online even when buses run through the day. For those timings ask at the bus stand.</p>
+
+      <h2>Which Hyderabad bus stand to go to</h2>
+      <table>
+        <tr><th>Stand</th><th>Most buses to</th></tr>
+        ${stands.map((x) => `<tr><td>${x.s}</td><td>${x.to.map((d) => `${d.to} (${d.n})`).join(', ')}</td></tr>`).join('')}
+      </table>
+      <p>The number is how many bookable buses call there in the day. One bus can call at more than one stand.</p>
+
+      <h2>Night buses</h2>
+      <p>These routes have the most bookable buses leaving between 9 PM and 5 AM:</p>
       <ul>
-        <li><strong>Bus stand enquiry:</strong> Numbers are in the <a href="/telangana">Telangana bus station directory</a>.</li>
-        <li><strong>Route pages:</strong> See the <a href="/telangana/routes">Telangana bus routes directory</a>. Confirm times on the official site before you travel.</li>
-        <li><strong>Call centre:</strong> <a href="tel:${'040-69440000'.replace(/[^0-9]/g, '')}">040-69440000</a>.</li>
-      </ul>`,
+        ${night.map((x) => `<li>${link(x.r)}: ${x.n} night buses, last at ${clock(x.r.portal.last)}</li>`).join('')}
+      </ul>
+
+      <h2>Ask by phone</h2>
+      <p>TGSRTC call centre: <a href="tel:04069440000">040-69440000</a> or <a href="tel:04023450033">040-23450033</a>. Bus stand numbers are in the <a href="/telangana">Telangana bus station directory</a>.</p>`,
     faq: [
-      { q: 'Where can I find TGSRTC bus departure times?', a: 'Search your route and date on tgsrtcbus.in, or ask at the bus stand.' },
+      { q: 'Where can I check TGSRTC bus timings for today?', a: 'Search the two towns and the date on tgsrtcbus.in. It shows departure, arrival, bus type and fare without a login.' },
+      { q: 'Is the TSRTC time table the same as the TGSRTC time table?', a: 'Yes. TSRTC was renamed TGSRTC, and the buses are the same service.' },
+      { q: 'Why does the site show no bus between two nearby towns?', a: 'Local Palle Velugu and many Express buses cannot be booked online, so they are not listed. Ask at the bus stand of the starting town.' },
+      { q: 'Do TGSRTC buses run at night?', a: `Yes, on the main routes. ${night[0].r.originCity} to ${night[0].r.destinationCity} had ${night[0].n} bookable buses between 9 PM and 5 AM on ${TRAVEL_DAY}.` },
       { q: 'What should I do if a bus is running late?', a: 'Track it in the TGSRTC Gamyam app, or call 040-69440000.' },
     ]
   },
