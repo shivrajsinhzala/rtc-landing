@@ -132,6 +132,9 @@ export const GUIDES = [
         <li>No result? Local buses are not sold online. Call the <a href="/telangana">bus stand of the starting town</a>.</li>
       </ol>
 
+      <h2>Hyderabad city bus timings</h2>
+      <p>City buses are not on the booking site. See <a href="/telangana/hyderabad-city-bus">Hyderabad city bus routes and timings</a> for numbers such as 300, 219, 8A and 10H, with the first and last bus and every stop.</p>
+
       <h2>Which TGSRTC buses are not in the online time table</h2>
       <p>The booking site mostly lists Deluxe, Super Luxury, Rajadhani AC and Lahari buses. Short trips between nearby towns and villages usually run as Palle Velugu or Express buses, and you buy that ticket on the bus. So a short route can show very few buses online even when buses run through the day. For those timings ask at the bus stand.</p>
 

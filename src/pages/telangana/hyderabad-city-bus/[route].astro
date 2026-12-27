@@ -1,0 +1,160 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { TRACKING } from '../../../data/tracking.mjs';
+import { BUSES, ATTRIBUTION, DATA_MONTH, HUB, hrefOf, clock, short, gap, alsoAt } from '../../../data/telangana/citybus.data.mjs';
+
+export function getStaticPaths() {
+  return BUSES.map((r: any) => ({ params: { route: `${r.slug}-bus-route-timings` }, props: { r } }));
+}
+const { r } = Astro.props as any;
+const [out, back] = r.dirs;
+const A = short(out.from), B = short(out.to);
+const path = hrefOf(r);
+const tracking = (TRACKING as any).telangana;
+const title = [`${r.no} Bus Route Hyderabad: ${A} to ${B} Timings`, `${r.no} Bus Route: ${A} to ${B} Timings`, `${r.no} Bus Route: ${A} to ${B.replace(/ (Women's|Medical) College/, '')} Timings`, `${r.no} Bus Route Timings, Hyderabad`].find((t) => t.length <= 60)!;
+const description = [
+  `${r.no} bus timings in Hyderabad: ${A} to ${B} first bus ${clock(out.dep[0])}, last ${clock(out.dep.at(-1))}. All ${out.stops.length} stops, return times and buses to change to.`,
+  `${r.no} bus timings: ${A} to ${B}, first bus ${clock(out.dep[0])}, last ${clock(out.dep.at(-1))}. All stops and return times.`,
+].find((d) => d.length <= 160)!;
+const peak = gap(out.dep, 8, 11), noon = gap(out.dep, 11, 16), night = gap(out.dep, 20, 22);
+const every = (g: number | null) => (g == null ? 'none listed' : g === 1 ? 'about every minute' : `about every ${g} min`);
+const mid = out.stops[Math.floor(out.stops.length / 2)];
+
+const hoursOf = (d: any) => { const m = new Map<number, number[]>(); for (const t of d.dep) { const h = Math.floor(t / 60); m.set(h, [...(m.get(h) || []), t % 60]); } return [...m.entries()]; };
+const hourLabel = (h: number) => `${h % 12 || 12} ${h % 24 < 12 ? 'AM' : 'PM'}`;
+
+// Stops shared with other listed buses, most useful first
+const changes = [...new Map(out.stops.map(([s]: any) => [s, alsoAt(s, r)])).entries()].filter(([, l]: any) => l.length) as [string, any[]][];
+const related = [...new Map(changes.flatMap(([, l]) => l).map((x: any) => [x.no, x])).values()].slice(0, 12) as any[];
+
+const faqs = [
+  { q: `What time is the first and last ${r.no} bus from ${A}?`, a: `From ${out.from} the first listed bus is at ${clock(out.dep[0])} and the last at ${clock(out.dep.at(-1))}.` },
+  { q: `What time is the first and last ${r.no} bus from ${B}?`, a: `From ${back.from} the first listed bus is at ${clock(back.dep[0])} and the last at ${clock(back.dep.at(-1))}.` },
+  { q: `How often does the ${r.no} bus run?`, a: `From ${A}, ${every(peak)} between 8 and 11 AM, and ${every(noon)} between 11 AM and 4 PM. Traffic can bunch buses together.` },
+  { q: `How long does the ${r.no} bus take from ${A} to ${B}?`, a: `The timetable gives about ${out.min} minutes for ${Math.round(out.km)} km. Allow more in the morning and evening rush.` },
+  { q: `Does the ${r.no} bus go to ${short(mid[0])}?`, a: `Yes. ${mid[0]} is on the ${A} to ${B} run, about ${mid[1]} minutes from ${A}.` },
+];
+const breadcrumbs = [
+  { label: 'State RTCs', href: '/states' }, { label: 'Telangana', href: '/telangana' },
+  { label: 'Hyderabad city bus', href: HUB }, { label: `Bus ${r.no}`, href: path },
+];
+const SITE = 'https://rtc.shivrajsinh.in';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: `${SITE}${path}` },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: 'Home', href: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.label, item: `${SITE}${b.href}` })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const maps = (d: any) => `https://www.google.com/maps/dir/?api=1&origin=${d.a.join(',')}&destination=${d.b.join(',')}&travelmode=transit`;
+---
+
+<Base title={title} description={description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
+  <div class="wrap up-page">
+    <header class="up-head">
+      <h1 class="section-title">{r.no} bus route: {A} to {B} timings and stops</h1>
+      <p class="up-hindi" lang="te">హైదరాబాద్ {r.no} నంబర్ బస్సు సమయాలు, స్టాప్‌లు</p>
+      <p class="up-lead">Hyderabad city bus <strong>{r.no}</strong> runs between {out.from} and {out.to}. From {A} the first bus is at <strong>{clock(out.dep[0])}</strong> and the last at <strong>{clock(out.dep.at(-1))}</strong>. From {B} they are at <strong>{clock(back.dep[0])}</strong> and <strong>{clock(back.dep.at(-1))}</strong>.</p>
+    </header>
+
+    <div class="route-spec-grid">
+      <div class="route-spec-cell"><div class="route-spec-label">Full trip</div><div class="route-spec-value">About {out.min} min</div></div>
+      <div class="route-spec-cell"><div class="route-spec-label">Distance</div><div class="route-spec-value">{Math.round(out.km)} km</div></div>
+      <div class="route-spec-cell"><div class="route-spec-label">Stops</div><div class="route-spec-value">{out.stops.length}</div></div>
+      <div class="route-spec-cell"><div class="route-spec-label">Morning gap</div><div class="route-spec-value">{peak ? `${peak} min` : '–'}</div></div>
+    </div>
+
+    <div class="up-calls">
+      <a class="btn-dial" href="#stops">See all stops</a>
+      <a class="btn-dial secondary" href={maps(out)} target="_blank" rel="noopener">{A} to {B} on Google Maps</a>
+      <a class="btn-dial secondary" href="tel:04069440000">TGSRTC: 040-69440000</a>
+    </div>
+    {tracking && <p>Waiting at the stop? Try <a href={tracking.href}>{tracking.label}</a>.</p>}
+
+    <AdSlot slotId="2791501592" label="Advertisement" />
+
+    <section>
+      <h2 class="section-title">First bus, last bus and how often</h2>
+      <div class="table-container"><table class="depot-table">
+        <thead><tr><th scope="col">From</th><th scope="col">First, last</th><th scope="col">8–11 AM</th><th scope="col">4–8 PM</th></tr></thead>
+        <tbody>{r.dirs.map((d: any) => <tr><td class="depot-name-cell">{d.from}</td><td class="up-num"><span>{clock(d.dep[0])}</span><span>{clock(d.dep.at(-1))}</span></td><td>{gap(d.dep, 8, 11) ? `Every ${gap(d.dep, 8, 11)} min` : 'None'}</td><td>{gap(d.dep, 16, 20) ? `Every ${gap(d.dep, 16, 20)} min` : 'None'}</td></tr>)}</tbody>
+      </table></div>
+      <p class="up-note">These are averages for buses that run the full route. {night ? `After 8 PM expect one ${every(night)} from ${A}.` : ''} The file has one timetable for all seven days, so Sundays and holidays can have fewer buses.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">{r.no} bus time table</h2>
+      {r.dirs.map((d: any, i: number) => (
+        <details class="faq-item" open={i === 0}>
+          <summary>From {d.from} to {short(d.to)}</summary>
+          <div class="table-container cb-times"><table class="depot-table">
+            <thead><tr><th scope="col">Hour</th><th scope="col">{d.dep.length > 260 ? 'Buses in the hour' : 'Minutes past the hour'}</th></tr></thead>
+            <tbody>{hoursOf(d).map(([h, l]) => <tr><td class="depot-name-cell up-num">{hourLabel(h)}</td><td>{d.dep.length > 260 ? `${l.length}` : l.map((x) => String(x).padStart(2, '0')).join('  ')}</td></tr>)}</tbody>
+          </table></div>
+        </details>
+      ))}
+    </section>
+
+    <AdSlot slotId="5213571252" label="Advertisement" lazy={true} />
+
+    <section id="stops">
+      <h2 class="section-title">{r.no} bus stops</h2>
+      {r.dirs.map((d: any, i: number) => (
+        <details class="faq-item" open={i === 0}>
+          <summary>{short(d.from)} to {short(d.to)}: {d.stops.length} stops</summary>
+          <ol class="cb-stops">{d.stops.map(([s, m]: any, j: number) => <li><span>{s}</span><b>{j === 0 ? 'Start' : `${m} min`}</b></li>)}</ol>
+        </details>
+      ))}
+      <p class="up-note">Minutes are from the first stop, by the timetable. The two directions can use different roads, so check your side before you wait.</p>
+    </section>
+
+    {r.other.length > 0 && (
+      <section>
+        <h2 class="section-title">Shorter and different {r.no} runs</h2>
+        <p>Some buses with this number do not run the full route. Check the board or ask the conductor.</p>
+        <div class="table-container"><table class="depot-table">
+          <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Trips</th><th scope="col">First, last</th></tr></thead>
+          <tbody>{r.other.map((o: any) => <tr><td class="depot-name-cell">{o[0]}</td><td>{o[1]}</td><td>{o[2]}</td><td class="up-num"><span>{clock(o[3])}</span><span>{clock(o[4])}</span></td></tr>)}</tbody>
+        </table></div>
+      </section>
+    )}
+
+    {changes.length > 0 && (
+      <section>
+        <h2 class="section-title">Where to change buses</h2>
+        <div class="table-container"><table class="depot-table">
+          <thead><tr><th scope="col">Stop</th><th scope="col">Other buses there</th></tr></thead>
+          <tbody>{changes.slice(0, 14).map(([s, l]) => <tr><td class="depot-name-cell">{s}</td><td>{l.map((x: any, k: number) => <>{k > 0 && ', '}<a href={hrefOf(x)}>{x.no}</a></>)}</td></tr>)}</tbody>
+        </table></div>
+        <p class="up-note">Only the bus numbers on this site are shown. More buses stop at these places.</p>
+      </section>
+    )}
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 class="section-title" id="faq-heading">Questions about bus {r.no}</h2>
+      <div class="faq-group">{faqs.map((f) => <details class="faq-item"><summary>{f.q}</summary><div class="faq-answer"><p>{f.a}</p></div></details>)}</div>
+    </section>
+
+    <section class="trust-statement-box">
+      <h2 class="trust-statement-title">Where this comes from</h2>
+      <p class="trust-statement-text">{ATTRIBUTION} Timetable file of {DATA_MONTH}, from the <a href="https://tgsrtc.telangana.gov.in/open-data" rel="noopener">TGSRTC open data page</a>. It has no fares, and routes can change after that date. This is an independent site, not TGSRTC.</p>
+    </section>
+
+    <AdSlot slotId="1274326246" label="Advertisement" lazy={true} />
+
+    <section class="sibling-mesh">
+      <h2 class="section-title">Other Hyderabad buses</h2>
+      <ul class="sibling-grid"><li><a class="sibling-link" href={HUB}>All Hyderabad city bus numbers</a></li>{(related.length ? related : BUSES.filter((x: any) => x.no !== r.no).slice(0, 8)).map((x: any) => <li><a class="sibling-link" href={hrefOf(x)}>{x.no}: {short(x.dirs[0].from)} to {short(x.dirs[0].to)}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  #stops { scroll-margin-top: 6rem; }
+  .cb-times { margin: 0.5rem 0 1rem; }
+  .cb-times td:last-child { font-variant-numeric: tabular-nums; line-height: 1.7; white-space: pre-wrap; }
+  .cb-stops { list-style: none; margin: 0.5rem 0 1rem; padding: 0 1rem 0 1.6rem; }
+  .cb-stops li { position: relative; display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; font-size: 0.95rem; border-left: 2px solid var(--primary-blue); padding-left: 1.1rem; }
+  .cb-stops li::before { content: ''; position: absolute; left: -7px; top: 0.85rem; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--primary-blue); box-sizing: border-box; }
+  .cb-stops li:first-child::before, .cb-stops li:last-child::before { background: var(--primary-blue); }
+  .cb-stops b { font-weight: 500; font-size: 0.85rem; color: #5B6B82; white-space: nowrap; }
+</style>

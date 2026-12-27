@@ -126,6 +126,7 @@ const jsonLd = [
       </div>
     </section>
     {tracking && <p>Already waiting? Try <a href={tracking.href}>{tracking.label}</a>.</p>}
+    {depot.city === 'hyderabad' && <p>Going within the city? See <a href="/telangana/hyderabad-city-bus">Hyderabad city bus routes and timings</a>.</p>}
 
     <AdSlot slotId="2791501592" label="Advertisement" />
 

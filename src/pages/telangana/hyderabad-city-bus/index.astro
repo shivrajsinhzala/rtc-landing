@@ -1,0 +1,88 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { TRACKING } from '../../../data/tracking.mjs';
+import { BUSES, STOPS, ATTRIBUTION, DATA_MONTH, HUB, hrefOf, clock, short, gap } from '../../../data/telangana/citybus.data.mjs';
+
+const tracking = (TRACKING as any).telangana;
+const title = 'Hyderabad City Bus Timings: Routes, Stops, First & Last Bus';
+const description = `Hyderabad city bus timings for ${BUSES.length} TGSRTC bus numbers such as 300, 219, 8A and 10H: first bus, last bus, how often they run and every stop.`;
+const hubs = [...STOPS.entries()].filter(([, l]) => l.length >= 4).sort((a, b) => b[1].length - a[1].length).slice(0, 14) as [string, any[]][];
+const late = [...BUSES].map((r: any) => ({ r, d: r.dirs.reduce((x: any, y: any) => (y.dep.at(-1) > x.dep.at(-1) ? y : x)) })).sort((a, b) => b.d.dep.at(-1) - a.d.dep.at(-1)).slice(0, 6);
+const early = [...BUSES].map((r: any) => ({ r, d: r.dirs.reduce((x: any, y: any) => (y.dep[0] < x.dep[0] ? y : x)) })).sort((a, b) => a.d.dep[0] - b.d.dep[0]).slice(0, 6);
+const faqs = [
+  { q: 'Which is the busiest city bus number in Hyderabad?', a: `In the ${DATA_MONTH} timetable, bus ${BUSES[0].no} between ${short(BUSES[0].dirs[0].from)} and ${short(BUSES[0].dirs[0].to)} has the most trips.` },
+  { q: 'What time do city buses start in Hyderabad?', a: `Many routes start between 4 and 5:30 AM. The earliest on this page is bus ${early[0].r.no} from ${early[0].d.from} at ${clock(early[0].d.dep[0])}.` },
+  { q: 'What time is the last city bus in Hyderabad?', a: `Most routes stop between 9 and 11 PM. The latest on this page is bus ${late[0].r.no} from ${late[0].d.from} at ${clock(late[0].d.dep.at(-1))}.` },
+  { q: 'How do I track a Hyderabad city bus live?', a: 'Use the TGSRTC Gamyam app and choose City. It shows Metro Express, Metro Deluxe, Metro Luxury and Pushpak buses.' },
+];
+const breadcrumbs = [{ label: 'State RTCs', href: '/states' }, { label: 'Telangana', href: '/telangana' }, { label: 'Hyderabad city bus', href: HUB }];
+const SITE = 'https://rtc.shivrajsinh.in';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url: `${SITE}${HUB}` },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: 'Home', href: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.label, item: `${SITE}${b.href}` })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+
+<Base title={title} description={description} path={HUB} jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
+  <div class="wrap up-page">
+    <header class="up-head">
+      <h1 class="section-title">Hyderabad city bus timings and routes</h1>
+      <p class="up-hindi" lang="te">హైదరాబాద్ సిటీ బస్సు సమయాలు, రూట్లు</p>
+      <p class="up-lead">First bus, last bus and every stop for {BUSES.length} busy TGSRTC city bus numbers. Tap a number for its full time table.</p>
+    </header>
+    {tracking && <p>Waiting at the stop? Try <a href={tracking.href}>{tracking.label}</a>.</p>}
+
+    <AdSlot slotId="2791501592" label="Advertisement" />
+
+    <section>
+      <h2 class="section-title">Bus numbers with first and last bus</h2>
+      <div class="table-container"><table class="depot-table">
+        <thead><tr><th scope="col">Bus</th><th scope="col">Route</th><th scope="col">First, last</th><th scope="col">8–11 AM</th></tr></thead>
+        <tbody>{BUSES.map((r: any) => { const d = r.dirs[0]; const g = gap(d.dep, 8, 11); return (
+          <tr><td class="depot-name-cell"><a href={hrefOf(r)}>{r.no}</a></td><td>{short(d.from)} to {short(d.to)}</td><td class="up-num"><span>{clock(d.dep[0])}</span><span>{clock(d.dep.at(-1))}</span></td><td>{g ? `${g} min` : 'None'}</td></tr>); })}</tbody>
+      </table></div>
+      <p class="up-note">Times are from the first place named in the route. The last column is the average gap between buses in the morning.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Which bus stops where</h2>
+      <div class="table-container"><table class="depot-table">
+        <thead><tr><th scope="col">Stop</th><th scope="col">Buses</th></tr></thead>
+        <tbody>{hubs.map(([s, l]) => <tr><td class="depot-name-cell">{s}</td><td>{l.map((x: any, k: number) => <>{k > 0 && ', '}<a href={hrefOf(x)}>{x.no}</a></>)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="up-note">Only the numbers on this page are shown. More buses stop at these places.</p>
+    </section>
+
+    <AdSlot slotId="5213571252" label="Advertisement" lazy={true} />
+
+    <section>
+      <h2 class="section-title">Early and late buses</h2>
+      <div class="table-container"><table class="depot-table">
+        <thead><tr><th scope="col">Bus</th><th scope="col">From</th><th scope="col">Leaves</th></tr></thead>
+        <tbody>
+          {early.map((x) => <tr><td class="depot-name-cell"><a href={hrefOf(x.r)}>{x.r.no}</a></td><td>{x.d.from}</td><td class="up-num">First {clock(x.d.dep[0])}</td></tr>)}
+          {late.map((x) => <tr><td class="depot-name-cell"><a href={hrefOf(x.r)}>{x.r.no}</a></td><td>{x.d.from}</td><td class="up-num">Last {clock(x.d.dep.at(-1))}</td></tr>)}
+        </tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Going outside Hyderabad</h2>
+      <p>For buses to other cities see <a href="/telangana/hyderabad-bus-station-contact-number">MGBS and JBS numbers and bus times</a> or the <a href="/telangana/tgsrtc-bus-timetable">TGSRTC time table</a>.</p>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 class="section-title" id="faq-heading">Questions about Hyderabad city buses</h2>
+      <div class="faq-group">{faqs.map((f) => <details class="faq-item"><summary>{f.q}</summary><div class="faq-answer"><p>{f.a}</p></div></details>)}</div>
+    </section>
+
+    <section class="trust-statement-box">
+      <h2 class="trust-statement-title">Where this comes from</h2>
+      <p class="trust-statement-text">{ATTRIBUTION} Timetable file of {DATA_MONTH}, from the <a href="https://tgsrtc.telangana.gov.in/open-data" rel="noopener">TGSRTC open data page</a>. It has no fares, and routes can change after that date. This is an independent site, not TGSRTC.</p>
+    </section>
+
+    <AdSlot slotId="1274326246" label="Advertisement" lazy={true} />
+  </div>
+</Base>
