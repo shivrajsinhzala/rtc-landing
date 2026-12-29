@@ -17,7 +17,9 @@ const description = [
   `${r.no} bus timings in Hyderabad: ${A} to ${B} first bus ${clock(out.dep[0])}, last ${clock(out.dep.at(-1))}. All ${out.stops.length} stops, return times and buses to change to.`,
   `${r.no} bus timings: ${A} to ${B}, first bus ${clock(out.dep[0])}, last ${clock(out.dep.at(-1))}. All stops and return times.`,
 ].find((d) => d.length <= 160)!;
-const peak = gap(out.dep, 8, 11), noon = gap(out.dep, 11, 16), night = gap(out.dep, 20, 22);
+const peak = gap(out.dep, 8, 11), noon = gap(out.dep, 11, 16);
+// Buses thin out fast at night, so give counts per hour, not an average gap
+const nightRows = r.dirs.map((d: any) => { const n = (a: number, b: number) => d.dep.filter((m: number) => m >= a * 60 && m < b * 60).length; return { from: d.from, last: d.dep.at(-1), c: [n(20, 21), n(21, 22), n(22, 27)] }; });
 const every = (g: number | null) => (g == null ? 'none listed' : g === 1 ? 'about every minute' : `about every ${g} min`);
 const mid = out.stops[Math.floor(out.stops.length / 2)];
 
@@ -78,7 +80,13 @@ const maps = (d: any) => `https://www.google.com/maps/dir/?api=1&origin=${d.a.jo
         <thead><tr><th scope="col">From</th><th scope="col">First, last</th><th scope="col">8–11 AM</th><th scope="col">4–8 PM</th></tr></thead>
         <tbody>{r.dirs.map((d: any) => <tr><td class="depot-name-cell">{d.from}</td><td class="up-num"><span>{clock(d.dep[0])}</span><span>{clock(d.dep.at(-1))}</span></td><td>{gap(d.dep, 8, 11) ? `Every ${gap(d.dep, 8, 11)} min` : 'None'}</td><td>{gap(d.dep, 16, 20) ? `Every ${gap(d.dep, 16, 20)} min` : 'None'}</td></tr>)}</tbody>
       </table></div>
-      <p class="up-note">These are averages for buses that run the full route. {night ? `After 8 PM expect one ${every(night)} from ${A}.` : ''} The file has one timetable for all seven days, so Sundays and holidays can have fewer buses.</p>
+      <p class="up-note">These are averages for buses that run the full route. The file has one timetable for all seven days, so Sundays and holidays can have fewer buses.</p>
+      <h3>Buses after 8 PM</h3>
+      <div class="table-container"><table class="depot-table">
+        <thead><tr><th scope="col">From</th><th scope="col">8–9 PM</th><th scope="col">9–10 PM</th><th scope="col">After 10</th></tr></thead>
+        <tbody>{nightRows.map((x: any) => <tr><td class="depot-name-cell">{x.from}</td>{x.c.map((n: number) => <td>{n || 'None'}</td>)}</tr>)}</tbody>
+      </table></div>
+      <p class="up-note">Number of full-route buses that leave in each hour. The last one from {A} is at {clock(out.dep.at(-1))}, and from {B} at {clock(back.dep.at(-1))}.</p>
     </section>
 
     <section>
