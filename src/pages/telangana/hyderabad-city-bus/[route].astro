@@ -86,7 +86,7 @@ const maps = (d: any) => `https://www.google.com/maps/dir/?api=1&origin=${d.a.jo
         <thead><tr><th scope="col">From</th><th scope="col">8–9 PM</th><th scope="col">9–10 PM</th><th scope="col">After 10</th></tr></thead>
         <tbody>{nightRows.map((x: any) => <tr><td class="depot-name-cell">{x.from}</td>{x.c.map((n: number) => <td>{n || 'None'}</td>)}</tr>)}</tbody>
       </table></div>
-      <p class="up-note">Number of full-route buses that leave in each hour. The last one from {A} is at {clock(out.dep.at(-1))}, and from {B} at {clock(back.dep.at(-1))}.</p>
+      <p class="up-note">Number of full-route buses that leave in each hour. The last one from {A} is at {clock(out.dep.at(-1))}, and from {B} at {clock(back.dep.at(-1))}.{r.dirs.some((d: any) => d.dep.at(-1) >= 1440) && ' Buses after midnight leave on the next calendar day.'}</p>
     </section>
 
     <section>
