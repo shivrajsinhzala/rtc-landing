@@ -131,7 +131,7 @@ const maps = (d: any) => `https://www.google.com/maps/dir/?api=1&origin=${d.a.jo
         <h2 class="section-title">Where to change buses</h2>
         <div class="table-container"><table class="depot-table">
           <thead><tr><th scope="col">Stop</th><th scope="col">Other buses there</th></tr></thead>
-          <tbody>{changes.slice(0, 14).map(([s, l]) => <tr><td class="depot-name-cell">{s}</td><td>{l.map((x: any, k: number) => <>{k > 0 && ', '}<a href={hrefOf(x)}>{x.no}</a></>)}</td></tr>)}</tbody>
+          <tbody>{changes.slice(0, 14).map(([s, l]) => <tr><td class="depot-name-cell">{s}</td><td>{l.slice(0, 10).map((x: any, k: number) => <>{k > 0 && ', '}<a href={hrefOf(x)}>{x.no}</a></>)}{l.length > 10 && ` and ${l.length - 10} more`}</td></tr>)}</tbody>
         </table></div>
         <p class="up-note">Only the bus numbers on this site are shown. More buses stop at these places.</p>
       </section>

@@ -30,7 +30,7 @@ const jsonLd = [
     <header class="up-head">
       <h1 class="section-title">Hyderabad city bus timings and routes</h1>
       <p class="up-hindi" lang="te">హైదరాబాద్ సిటీ బస్సు సమయాలు, రూట్లు</p>
-      <p class="up-lead">First bus, last bus and every stop for {BUSES.length} busy TGSRTC city bus numbers. Tap a number for its full time table.</p>
+      <p class="up-lead">First bus, last bus and every stop for {BUSES.length} TGSRTC city bus numbers. Tap a number for its full time table.</p>
     </header>
     {tracking && <p>Waiting at the stop? Try <a href={tracking.href}>{tracking.label}</a>.</p>}
 
@@ -38,10 +38,14 @@ const jsonLd = [
 
     <section>
       <h2 class="section-title">Bus numbers with first and last bus</h2>
-      <div class="table-container"><table class="depot-table">
+      <label class="cb-find" for="cb-q">Find your bus number or place
+        <input id="cb-q" type="search" placeholder="300 or Mehdipatnam" autocomplete="off" />
+      </label>
+      <p id="cb-count" class="up-note" role="status"></p>
+      <div class="table-container"><table class="depot-table" id="cb-list">
         <thead><tr><th scope="col">Bus</th><th scope="col">Route</th><th scope="col">First, last</th><th scope="col">8–11 AM</th></tr></thead>
         <tbody>{BUSES.map((r: any) => { const d = r.dirs[0]; const g = gap(d.dep, 8, 11); return (
-          <tr><td class="depot-name-cell"><a href={hrefOf(r)}>{r.no}</a></td><td>{short(d.from)} to {short(d.to)}</td><td class="up-num"><span>{clock(d.dep[0])}</span><span>{clock(d.dep.at(-1))}</span></td><td>{g ? `${g} min` : 'None'}</td></tr>); })}</tbody>
+          <tr data-no={r.no.toLowerCase()} data-stops={[...new Set(r.dirs.flatMap((y: any) => y.stops.map((z: any) => z[0].toLowerCase())))].join('|')}><td class="depot-name-cell"><a href={hrefOf(r)}>{r.no}</a></td><td>{short(d.from)} to {short(d.to)}</td><td class="up-num"><span>{clock(d.dep[0])}</span><span>{clock(d.dep.at(-1))}</span></td><td>{g ? `${g} min` : 'None'}</td></tr>); })}</tbody>
       </table></div>
       <p class="up-note">Times are from the first place named in the route. The last column is the average gap between buses in the morning.</p>
     </section>
@@ -50,7 +54,7 @@ const jsonLd = [
       <h2 class="section-title">Which bus stops where</h2>
       <div class="table-container"><table class="depot-table">
         <thead><tr><th scope="col">Stop</th><th scope="col">Buses</th></tr></thead>
-        <tbody>{hubs.map(([s, l]) => <tr><td class="depot-name-cell">{s}</td><td>{l.map((x: any, k: number) => <>{k > 0 && ', '}<a href={hrefOf(x)}>{x.no}</a></>)}</td></tr>)}</tbody>
+        <tbody>{hubs.map(([s, l]) => <tr><td class="depot-name-cell">{s}</td><td>{l.slice(0, 14).map((x: any, k: number) => <>{k > 0 && ', '}<a href={hrefOf(x)}>{x.no}</a></>)}{l.length > 14 && ` and ${l.length - 14} more`}</td></tr>)}</tbody>
       </table></div>
       <p class="up-note">Only the numbers on this page are shown. More buses stop at these places.</p>
     </section>
@@ -86,3 +90,25 @@ const jsonLd = [
     <AdSlot slotId="1274326246" label="Advertisement" lazy={true} />
   </div>
 </Base>
+
+<style>
+  .cb-find { display: block; font-weight: 600; margin: 0 0 0.5rem; }
+  .cb-find input { display: block; width: 100%; max-width: 26rem; margin-top: 0.4rem; padding: 0.7rem 0.9rem; font: inherit; font-weight: 400; font-size: 1rem; border: 1px solid #94A3B8; border-radius: 8px; background: #fff; color: inherit; }
+</style>
+<script>
+  const q = document.querySelector<HTMLInputElement>('#cb-q')!;
+  const count = document.querySelector('#cb-count')!;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('#cb-list tbody tr')];
+  const find = () => {
+    const v = q.value.trim().toLowerCase();
+    // A number matches from its start; a place matches any stop on the route
+    let n = 0;
+    for (const r of rows) {
+      const ok = !v || r.dataset.no!.startsWith(v) || (/[a-z]{3}/.test(v) && r.dataset.stops!.includes(v));
+      r.hidden = !ok; if (ok) n++;
+    }
+    count.textContent = !v ? '' : n ? `${n} bus ${n === 1 ? 'number' : 'numbers'} found` : 'No bus found. Try another number or place name.';
+  };
+  q.addEventListener('input', find);
+  find();
+</script>
